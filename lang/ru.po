@@ -1,0 +1,168 @@
+# Hotline Miami, мова ru (R8.9): лише тексти, яких немає в порту Updated, — екран карт пам'яті, пункти меню. Решта береться з копії гри
+# користувача (tools/loc/port.py). msgid — ключ рядка гри, як у uk.po.
+msgid ""
+msgstr "Language: ru\nContent-Type: text/plain; charset=UTF-8\n"
+
+#: scrScoreDraw:67
+msgid "ea0627d8"
+msgstr "ТЫ ПОЛУЧИЛ {}pts"
+
+#: scrGetMessage:1288
+msgid "668c977f"
+msgstr "Кажется, я знаю, что тебе"
+
+#: scrGetMessage:1289
+msgid "6e926e75"
+msgstr "нужно... Минутку."
+
+#: objTitle Step:140
+msgid "d7a5bfa3"
+msgstr "РАЗРЕШЕНИЕ 240P"
+
+#: objTitle Step:140
+msgid "048d1696"
+msgstr "РАЗРЕШЕНИЕ 480I"
+
+#: objTitle Step:141
+msgid "e5a394a0"
+msgstr "КАРТА ПАМЯТИ"
+
+#: objTitle Step:142
+msgid "8ee7f8b1"
+msgstr "ДОСТИЖЕНИЯ"
+
+#: objTitle Step:143
+msgid "bc6690e6"
+msgstr "ЯЗЫК EN"
+
+#: card.c:63
+msgid "9901b4b4"
+msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ ИГРУ"
+
+#: card.c:86
+msgid "0635517d"
+msgstr "НЕТ КАРТЫ ПАМЯТИ"
+
+#: card.c:87
+msgid "9dfc0491"
+msgstr "НЕТ КАРТЫ ПАМЯТИ В СЛОТЕ {}"
+
+#: card.c:88
+msgid "0a4e572f"
+msgstr "МАЛО МЕСТА: НУЖНО {} КБ"
+
+#: card.c:89
+msgid "c4a861e9"
+msgstr "В СЛОТЕ {} ДРУГОЕ СОХРАНЕНИЕ"
+
+#: card.c:90
+msgid "f61bedbd"
+msgstr "НЕ УДАЕТСЯ ПРОЧИТАТЬ КАРТУ В СЛОТЕ {}"
+
+#: card.c:91
+msgid "1422dd95"
+msgstr "НЕ УДАЕТСЯ ЗАПИСАТЬ НА КАРТУ В СЛОТЕ {}"
+
+#: card.c:133
+msgid "55bb707c"
+msgstr "НЕТ КАРТЫ"
+
+#: card.c:133
+msgid "9bc68c45"
+msgstr "КАРТА PLAYSTATION 2 НЕ ОТФОРМАТИРОВАНА"
+
+#: card.c:133
+msgid "8c3b56a6"
+msgstr "СОХРАНЕНИЕ"
+
+#: card.c:133
+msgid "c9b4dc12"
+msgstr "КАРТА НЕ ОТВЕЧАЕТ, ВСТАВЬ ЕЕ ЗАНОВО"
+
+#: card.c:135
+msgid "34ae3912"
+msgstr "НЕТ МЕСТА, ОСВОБОДИ {} КБ"
+
+#: card.c:136
+msgid "85079b3a"
+msgstr "НОВОЕ СОХРАНЕНИЕ, СВОБОДНО {} КБ"
+
+#: card.c:136
+msgid "b18b134a"
+msgstr "НОВОЕ СОХРАНЕНИЕ, СВОБОДНО {} КБ, ВЫБРАНА"
+
+#: card.c:137
+msgid "8ecffcec"
+msgstr "СОХРАНЕНИЕ, УРОВНЕЙ: {} ИЗ {}"
+
+#: card.c:137
+msgid "df5f67ec"
+msgstr "СОХРАНЕНИЕ, УРОВНЕЙ: {} ИЗ {}, ВЫБРАНА"
+
+#: card.c:141
+msgid "046f2c97"
+msgstr "ВЫБЕРИ, КУДА СОХРАНЯТЬ ИГРУ"
+
+#: card.c:141
+msgid "6692b804"
+msgstr "НА ОБЕИХ КАРТАХ ЕСТЬ СОХРАНЕНИЕ, ВЫБЕРИ ОДНО"
+
+#: card.c:141
+msgid "27c6a5d3"
+msgstr "ВСТАВЬ КАРТУ, ИНАЧЕ ИГРА НЕ СОХРАНИТСЯ"
+
+#: card.c:232
+msgid "2fe99ac6"
+msgstr "В СЛОТЕ {} УЖЕ ЕСТЬ СОХРАНЕНИЕ"
+
+#: card.c:235
+msgid "a78eb71f"
+msgstr "ПРОДОЛЖИТЬ ИГРУ С ЭТОЙ КАРТЫ"
+
+#: card.c:236
+msgid "33dbb973"
+msgstr "СОХРАНЕНИЕ НА ЭТОЙ КАРТЕ БУДЕТ ПОТЕРЯНО"
+
+#: card.c:238
+msgid "1ad6a496"
+msgstr "ЗАГРУЗИТЬ"
+
+#: card.c:239
+msgid "c6f3d37b"
+msgstr "ПЕРЕЗАПИСАТЬ"
+
+#: card.c:247
+msgid "6988fe63"
+msgstr "СЛОТ 2"
+
+#: card.c:247
+msgid "6a88fff6"
+msgstr "СЛОТ 1"
+
+#: card.c:248
+msgid "47894122"
+msgstr "НЕ СОХРАНЯТЬ"
+
+#: achieve.c:373
+msgid "7c212e63"
+msgstr "ОТКРЫТО {} ИЗ {}"
+
+#: achieve.c:381
+msgid "912ac872"
+msgstr "{} ИЗ {}"
+
+#: objScoreStats Create:37 (рядок порту заходить на цифри)
+msgid "c47bfd5b"
+msgstr "ЗА ВРЕМЯ:"
+
+#: scrXboxMenuStart:82 (рядок порту ширший за екран)
+msgid "7558ad63"
+msgstr "ЗВУК МОНО"
+
+#: scrXboxMenuStart:82
+msgid "fc46ac68"
+msgstr "ЗВУК СТЕРЕО"
+
+#: scrShowDate:11 (у порту «23 апреля», а ця глава — 23 травня)
+msgid "6a4e4fd6"
+msgstr "{} мая {} г."

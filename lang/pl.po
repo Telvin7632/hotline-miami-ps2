@@ -1,0 +1,164 @@
+# Hotline Miami, мова pl (R8.9): лише тексти, яких немає в порту Updated, — екран карт пам'яті, пункти меню. Решта береться з копії гри
+# користувача (tools/loc/port.py). msgid — ключ рядка гри, як у uk.po.
+msgid ""
+msgstr "Language: pl\nContent-Type: text/plain; charset=UTF-8\n"
+
+#: scrScoreDraw:67
+msgid "ea0627d8"
+msgstr "ZDOBYWASZ {}pkt"
+
+#: scrGetMessage:1288
+msgid "668c977f"
+msgstr "Chyba wiem, czego"
+
+#: scrGetMessage:1289
+msgid "6e926e75"
+msgstr "chcesz... Chwileczkę."
+
+#: objTitle Step:140
+msgid "d7a5bfa3"
+msgstr "ROZDZIELCZOŚĆ 240P"
+
+#: objTitle Step:140
+msgid "048d1696"
+msgstr "ROZDZIELCZOŚĆ 480I"
+
+#: objTitle Step:141
+msgid "e5a394a0"
+msgstr "KARTA PAMIĘCI"
+
+#: objTitle Step:142
+msgid "8ee7f8b1"
+msgstr "OSIĄGNIĘCIA"
+
+#: objTitle Step:143
+msgid "bc6690e6"
+msgstr "JĘZYK EN"
+
+#: card.c:63
+msgid "9901b4b4"
+msgstr "NIE UDAŁO SIĘ ZAPISAĆ POSTĘPÓW"
+
+#: card.c:86
+msgid "0635517d"
+msgstr "BRAK KARTY PAMIĘCI"
+
+#: card.c:87
+msgid "9dfc0491"
+msgstr "BRAK KARTY PAMIĘCI W GNIEŹDZIE {}"
+
+#: card.c:88
+msgid "0a4e572f"
+msgstr "ZA MAŁO MIEJSCA: POTRZEBA {} KB"
+
+#: card.c:89
+msgid "c4a861e9"
+msgstr "W GNIEŹDZIE {} JEST INNY ZAPIS"
+
+#: card.c:90
+msgid "f61bedbd"
+msgstr "NIE MOŻNA ODCZYTAĆ KARTY W GNIEŹDZIE {}"
+
+#: card.c:91
+msgid "1422dd95"
+msgstr "NIE MOŻNA ZAPISAĆ NA KARCIE W GNIEŹDZIE {}"
+
+#: card.c:133
+msgid "55bb707c"
+msgstr "BRAK KARTY"
+
+#: card.c:133
+msgid "9bc68c45"
+msgstr "NIESFORMATOWANA KARTA PLAYSTATION 2"
+
+#: card.c:133
+msgid "8c3b56a6"
+msgstr "ZAPIS GRY"
+
+#: card.c:133
+msgid "c9b4dc12"
+msgstr "KARTA NIE ODPOWIADA, WŁÓŻ JĄ PONOWNIE"
+
+#: card.c:135
+msgid "34ae3912"
+msgstr "BRAK MIEJSCA, ZWOLNIJ {} KB"
+
+#: card.c:136
+msgid "85079b3a"
+msgstr "NOWY ZAPIS, WOLNE {} KB"
+
+#: card.c:136
+msgid "b18b134a"
+msgstr "NOWY ZAPIS, WOLNE {} KB, W UŻYCIU"
+
+#: card.c:137
+msgid "8ecffcec"
+msgstr "ZAPIS GRY, POZIOMY: {} Z {}"
+
+#: card.c:137
+msgid "df5f67ec"
+msgstr "ZAPIS GRY, POZIOMY: {} Z {}, W UŻYCIU"
+
+#: card.c:141
+msgid "046f2c97"
+msgstr "WYBIERZ, GDZIE ZAPISYWAĆ POSTĘPY"
+
+#: card.c:141
+msgid "6692b804"
+msgstr "NA OBU KARTACH JEST ZAPIS, WYBIERZ JEDEN"
+
+#: card.c:141
+msgid "27c6a5d3"
+msgstr "WŁÓŻ KARTĘ, INACZEJ STRACISZ POSTĘPY"
+
+#: card.c:232
+msgid "2fe99ac6"
+msgstr "W GNIEŹDZIE {} JEST JUŻ ZAPIS"
+
+#: card.c:235
+msgid "a78eb71f"
+msgstr "KONTYNUUJ GRĘ Z TEJ KARTY"
+
+#: card.c:236
+msgid "33dbb973"
+msgstr "ZAPIS NA TEJ KARCIE ZOSTANIE UTRACONY"
+
+#: card.c:238
+msgid "1ad6a496"
+msgstr "WCZYTAJ"
+
+#: card.c:239
+msgid "c6f3d37b"
+msgstr "ZASTĄP"
+
+#: card.c:247
+msgid "6988fe63"
+msgstr "GNIAZDO 2"
+
+#: card.c:247
+msgid "6a88fff6"
+msgstr "GNIAZDO 1"
+
+#: card.c:248
+msgid "47894122"
+msgstr "NIE ZAPISUJ"
+
+#: achieve.c:373
+msgid "7c212e63"
+msgstr "ODBLOKOWANO {} Z {}"
+
+#: achieve.c:381
+msgid "912ac872"
+msgstr "{} Z {}"
+
+#: objScoreStats Create:37 (рядок порту заходить на цифри)
+msgid "c47bfd5b"
+msgstr "BONUS CZASU:"
+
+#: objThrowingWeapon, список бонусів (рядок порту ширший за екран)
+msgid "01f23dd2"
+msgstr "Zabójstwo rzutem"
+
+#: objMaskMenu Create:73 (у порту слово, а решта мов — «???»: у порожнистому шрифті назв масок немає «ę»)
+msgid "6d93fd69"
+msgstr "???"

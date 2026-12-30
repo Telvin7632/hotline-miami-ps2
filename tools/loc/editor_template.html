@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Переклад Hotline Miami</title>
+<style>
+:root{--bg:#14121a;--panel:#1e1b27;--line:#332e42;--text:#e9e4f2;--dim:#978fa8;--acc:#ff4fa3;--ok:#53d8a4;--bad:#ff8a5c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 "Segoe UI",system-ui,sans-serif;height:100vh;display:grid;grid-template:auto 1fr/300px 1fr}
+header{grid-column:1/3;display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{font-size:16px}#stat{color:var(--dim);margin-left:auto}#stat b{color:var(--ok);font-size:15px}
+button,select,input[type=search]{background:#2a2636;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 11px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.main{background:var(--acc);color:#1a0610;border-color:var(--acc);font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+nav{overflow:auto;border-right:1px solid var(--line);padding:8px}
+nav button{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;text-align:left;background:none;border:0;padding:6px 8px;border-radius:6px}
+nav button:hover{background:#262232}nav button[aria-current=true]{background:#33294a}
+nav small{color:var(--dim);font-variant-numeric:tabular-nums}nav .done small{color:var(--ok)}
+main{overflow:auto;padding:14px 18px 60vh}
+h2{font-size:14px;color:var(--dim);font-weight:500;margin:20px 0 8px;overflow-wrap:anywhere}h2:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.2fr) 420px;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.en p{margin:0 0 6px;padding:5px 0;min-height:34px;white-space:pre-wrap;overflow-wrap:anywhere}.en small{color:var(--dim)}
+textarea{width:100%;display:block;margin-bottom:6px;resize:none;height:34px;background:#0e0c13;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit}
+textarea.warn{border-color:var(--bad)}canvas{background:#000;border-radius:4px;max-width:100%;image-rendering:pixelated;display:block}
+.note{color:var(--dim);font-size:13px;margin-top:4px;min-height:18px}.note.bad{color:var(--bad)}
+@media(max-width:1150px){.row{grid-template-columns:1fr 1.2fr}.pv{grid-column:1/3}}
+</style></head><body>
+<header><b>Переклад</b><button id="open">Відкрити uk.po</button><button id="save" class="main">Зберегти uk.po</button>
+<select id="flt" aria-label="Що показувати"><option value="all">усі рядки</option><option value="todo">без перекладу</option><option value="bad">не вміщуються</option></select>
+<input type="search" id="q" placeholder="Пошук у тексті й перекладі"><span id="stat"></span><input type="file" id="file" accept=".po" hidden></header>
+<nav id="nav" aria-label="Розділи"></nav><main id="main"></main>
+<script>
+const DATA=/*DATA*/null;
+const $=s=>document.querySelector(s),KEY="hm-uk-po";
+let tr={},handle=null,dirty=false,cur=0;
+try{tr={...DATA.tr,...JSON.parse(localStorage.getItem(KEY)||"null")}}catch(e){tr={...DATA.tr}}
+// ---- шрифти гри
+const enc={};{const d=new TextDecoder("windows-1251");for(let i=0;i<256;i++)enc[d.decode(new Uint8Array([i]))]=i}
+for(const n in DATA.fonts){const f=DATA.fonts[n];f.img=new Image();f.img.onload=()=>{f.ok=1;if(--left===0)show(cur)};f.img.src=f.png}
+let left=Object.keys(DATA.fonts).length;
+const BTN={X:"✕",O:"○",L1:"L1",L2:"L2",LS:"L",START:"▷",R1:"R1",R2:"R2",R3:"R3"};
+function cells(s){const o=[];for(const m of s.replace(/['‘ʼ]/g,"’").matchAll(/\{([A-Z0-9]*)\}|[\s\S]/g))o.push(m[1]===undefined?{c:m[0]}:m[1]===""?[{c:"1"},{c:"2"}]:{b:m[1]});return o.flat()}
+const ww=(f,s)=>cells(s).reduce((w,x)=>w+(x.b?16:f.g[enc[x.c]??32][4]),0);
+function paint(f,lines,lim,align){const lh=f.h,W=Math.max(lim||0,...lines.map(l=>ww(f,l)),40)+8,c=document.createElement("canvas"),z=W*2>840?1:2;
+ c.width=W;c.height=lh*lines.length+6;c.style.width=W*z*.5*(z===2?1:2)+"px";if(W<=210)c.style.width=W*2+"px";const g=c.getContext("2d");
+ lines.forEach((l,i)=>{let x=4+(align==="c"?Math.floor((W-8-ww(f,l))/2):0);for(const q of cells(l)){if(q.b){g.fillStyle="#6fd";g.font="bold 9px sans-serif";g.fillText(BTN[q.b]||q.b,x+1,i*lh+lh*.7);x+=16;continue}
+  const k=f.g[enc[q.c]??32];if(k[2]&&f.ok)g.drawImage(f.img,k[0],k[1],k[2],k[3],x+k[5],i*lh+2,k[2],k[3]);x+=k[4]}});
+ if(lim){g.fillStyle="#ff4fa3";g.fillRect(lim+4,0,1,c.height)}return c}
+// репліка — як у грі: два рядки, а довше за 300 — перенос обох разом, до трьох рядків
+function wrap(f,s,mx){const out=[];for(const part of s.split("#")){let l="";for(const w of part.split(" ")){const t=l?l+" "+w:w;if(l&&ww(f,t)>mx){out.push(l);l=w}else l=t}out.push(l)}return out}
+// переклад, ширший за своє місце, гра ділить на два рядки (src/gm/lang.c: gm_two_rows)
+function two(f,s,r){const lim=r.one||r.max;if(!r.two||s.includes("#")||ww(f,s)<=lim)return[s];let best=null,word=0;
+ for(let i=1;i<s.length-1;i++){const cut=s[i]===" "?i:r.two===2&&s[i]==="-"?i+1:0;if(!cut)continue;
+  const a=s.slice(0,cut),b=s.slice(i+1),w=Math.max(ww(f,a),ww(f,b)),k=w>r.max?2:i-word<=2?1:0;if(!best||k<best.k||k===best.k&&w<best.w)best={k,w,l:[a,b]};word=i+1}
+ return best?best.l:[s]}
+const fin=(e,s)=>e.up||!/[a-z]/.test(e.text)&&/[A-Z]/.test(e.text)?s.toUpperCase():s;
+function preview(es,v){const r=DATA.roles[es[0].role]||DATA.roles[""],f=DATA.fonts[r.font];let ls,bad="";const t=es.map((e,i)=>fin(e,v[i]||""));
+ if(r.talk){ls=t.some(x=>ww(f,x)>300)?wrap(f,t.filter(Boolean).join(" "),300):t;if(ls.length>3)bad=`${ls.length} рядки: у грі вміщується 3`}
+ else{ls=t[0].split("#");if(ls.length<2)ls=two(f,t[0],r);const lim=ls.length<2&&r.one||r.max,w=Math.max(...ls.map(l=>ww(f,l)));if(r.max&&w>lim&&!es[0].unused)bad=`${w} пікселів, вміщується ${lim}`}
+ const miss=[...new Set(t.join("").replace(/\{[A-Z0-9]*\}/g,"").replace(/['‘ʼ]/g,"’").split("").filter(c=>!(c in enc)))];if(miss.length)bad="у шрифті немає: "+miss.join(" ");
+ es.forEach((e,i)=>{if(!v[i])return;const a=(e.text.match(/\{[^}]*\}/g)||[]).sort().join(),b=(v[i].match(/\{[^}]*\}/g)||[]).sort().join();if(a!==b)bad=`мають лишитися позначки: ${a||"жодної"}`});
+ return{c:paint(f,ls,r.talk?300:r.max,r.talk?"l":"c"),bad}}
+// ---- розділи: репліки однієї сцени поруч, рядки 1 і 2 — разом
+const groups=[],byName={};for(const e of DATA.rows){const n=e.group;(byName[n]??=(groups.push({n,rows:[]}),groups.at(-1))).rows.push(e)}
+for(const g of groups){g.msgs=[];for(let i=0;i<g.rows.length;i++){const e=g.rows[i],x=g.rows[i+1];if(e.role==="line1"&&x&&x.role==="line2"&&x.block===e.block){g.msgs.push([e,x]);i++}else g.msgs.push([e])}}
+const total=DATA.rows.length,has=e=>!!tr[e.key];
+function stat(){const n=DATA.rows.filter(has).length;$("#stat").innerHTML=`перекладено <b>${n}</b> з ${total}${dirty?" · не збережено у файл":""}`;
+ [...$("#nav").children].forEach((b,i)=>{const d=groups[i].rows.filter(has).length;b.lastChild.textContent=`${d}/${groups[i].rows.length}`;b.className=d===groups[i].rows.length?"done":""})}
+function nav(){$("#nav").replaceChildren(...groups.map((g,i)=>{const b=document.createElement("button");b.append(document.createElement("span"),document.createElement("small"));b.firstChild.textContent=g.n;b.onclick=()=>{$("#q").value="";show(i)};return b}))}
+function put(e,v){v=v.replace(/\n/g,"#");if(v)tr[e.key]=v;else delete tr[e.key];dirty=true;localStorage.setItem(KEY,JSON.stringify(tr));stat()}
+function show(i){cur=i;[...$("#nav").children].forEach((b,k)=>b.setAttribute("aria-current",k===i));
+ const q=$("#q").value.trim().toLowerCase(),f=$("#flt").value,box=document.createDocumentFragment();let last=null,n=0;
+ const ms=q?groups.flatMap(g=>g.msgs):groups[i].msgs;
+ for(const es of ms){if(q&&!es.some(e=>(e.text+" "+(tr[e.key]||"")).toLowerCase().includes(q)))continue;
+  if(f==="todo"&&es.every(has))continue;if(f==="bad"&&!(es.some(has)&&preview(es,es.map(e=>tr[e.key]||"")).bad))continue;if(++n>400)break;
+  const h=(q?es[0].group+" ":"")+(es[0].block||es[0].where.split(":")[0]);if(h!==last){const t=document.createElement("h2");t.textContent=last=h;box.append(t)}
+  const r=document.createElement("div");r.className="row";const en=document.createElement("div"),ed=document.createElement("div"),pv=document.createElement("div"),note=document.createElement("div");en.className="en";pv.className="pv";note.className="note";
+  const ta=es.map(e=>{const p=document.createElement("p");p.textContent=e.text;en.append(p);const t=document.createElement("textarea");t.spellcheck=true;t.lang="uk";t.value=tr[e.key]||"";t.setAttribute("aria-label","Переклад: "+e.text);t.oninput=()=>{put(e,t.value);draw()};
+   t.onkeydown=k=>{if(k.key==="Enter"&&!k.shiftKey){k.preventDefault();const a=[...document.querySelectorAll("textarea")];a[a.indexOf(t)+1]?.focus()}};ed.append(t);return t});
+  const s=document.createElement("small");s.textContent=es[0].where+(es[0].uses>1?` · у грі ${es[0].uses} рази`:"");en.append(s);ed.append(note);
+  const draw=()=>{const v=ta.map(t=>t.value.replace(/\n/g,"#")),any=v.some(Boolean),p=preview(es,any?v:es.map(e=>e.text));pv.replaceChildren(p.c);pv.style.opacity=any?1:.35;note.textContent=any?p.bad:"";note.className="note"+(p.bad?" bad":"");ta.forEach(t=>t.classList.toggle("warn",any&&!!p.bad))};
+  draw();r.append(en,ed,pv);box.append(r)}
+ if(!n){const p=document.createElement("p");p.textContent=f==="todo"?"Тут усе перекладено.":"Нічого не знайдено.";box.append(p)}
+ $("#main").replaceChildren(box);if(!q)$("#main").scrollTop=0;stat()}
+// ---- uk.po
+const Q=s=>'"'+s.replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"';
+function dump(){let o=DATA.head;const seen=new Set;for(const e of DATA.rows)if(tr[e.key]){seen.add(e.key);o+=`\n#: ${e.where}\nmsgid "${e.key}"\nmsgstr ${Q(tr[e.key])}\n`}
+ for(const k of Object.keys(tr).sort())if(!seen.has(k)&&tr[k])o+=`\nmsgid "${k}"\nmsgstr ${Q(tr[k])}\n`;return o}
+function load(t){const o={};let k=null,f=null;for(const l of t.split(/\r?\n/)){const m=l.match(/^\s*(?:(msgid|msgstr)\s+)?"(.*)"\s*$/);if(!m)continue;const v=m[2].replace(/\\(.)/g,(_,c)=>c==="n"?"\n":c);
+ if(m[1]==="msgid"){k=v;f="i"}else if(m[1]==="msgstr"){f="s";if(k)o[k]=v}else if(f==="s"&&k)o[k]+=v}
+ for(const x in o)if(!/^[0-9a-f]{8}$/.test(x)||!o[x])delete o[x];return o}
+function took(t){tr=load(t);localStorage.setItem(KEY,JSON.stringify(tr));dirty=false;show(cur)}
+$("#open").onclick=async()=>{if(window.showOpenFilePicker)try{[handle]=await showOpenFilePicker({types:[{accept:{"text/x-po":[".po"]}}]});took(await(await handle.getFile()).text())}catch(e){if(e.name!=="AbortError")$("#file").click()}else $("#file").click()};
+$("#file").onchange=async e=>{if(e.target.files[0])took(await e.target.files[0].text())};
+$("#save").onclick=async()=>{const t=dump();try{if(!handle&&window.showSaveFilePicker)handle=await showSaveFilePicker({suggestedName:"uk.po"});if(handle){const w=await handle.createWritable();await w.write(t);await w.close();dirty=false;return stat()}}catch(e){if(e.name==="AbortError")return;handle=null}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/x-po"}));a.download="uk.po";a.click();dirty=false;stat()};
+$("#flt").onchange=()=>show(cur);let tm;$("#q").oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>show(cur),200)};
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();$("#save").click()}});
+nav();show(0);
+</script></body></html>

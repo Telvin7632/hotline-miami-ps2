@@ -1,0 +1,7 @@
+tutorial_combat        f08abeae
+metro_kill             ca8db768
+downstairs             b47bc6c7
+alley_hobo_rec         4fe8a1b1
+rmPoliceHQFloor3       8d6d7848
+rmHouse4Right          23c05a31
+rmHouse3Basement       58dd6216

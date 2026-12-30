@@ -1,0 +1,156 @@
+# Hotline Miami, мова es (R8.9): лише тексти, яких немає в порту Updated, — екран карт пам'яті, пункти меню. Решта береться з копії гри
+# користувача (tools/loc/port.py). msgid — ключ рядка гри, як у uk.po.
+msgid ""
+msgstr "Language: es\nContent-Type: text/plain; charset=UTF-8\n"
+
+#: scrScoreDraw:67
+msgid "ea0627d8"
+msgstr "HAS GANADO {}pts"
+
+#: scrGetMessage:1288
+msgid "668c977f"
+msgstr "Creo que ya sé lo que"
+
+#: scrGetMessage:1289
+msgid "6e926e75"
+msgstr "quieres... Un momento."
+
+#: objTitle Step:140
+msgid "d7a5bfa3"
+msgstr "RESOLUCIÓN 240P"
+
+#: objTitle Step:140
+msgid "048d1696"
+msgstr "RESOLUCIÓN 480I"
+
+#: objTitle Step:141
+msgid "e5a394a0"
+msgstr "TARJETA DE MEMORIA"
+
+#: objTitle Step:142
+msgid "8ee7f8b1"
+msgstr "LOGROS"
+
+#: objTitle Step:143
+msgid "bc6690e6"
+msgstr "IDIOMA EN"
+
+#: card.c:63
+msgid "9901b4b4"
+msgstr "ERROR AL GUARDAR EL PROGRESO"
+
+#: card.c:86
+msgid "0635517d"
+msgstr "NO HAY TARJETA DE MEMORIA"
+
+#: card.c:87
+msgid "9dfc0491"
+msgstr "NO HAY TARJETA DE MEMORIA EN LA RANURA {}"
+
+#: card.c:88
+msgid "0a4e572f"
+msgstr "ESPACIO INSUFICIENTE: SE NECESITAN {} KB"
+
+#: card.c:89
+msgid "c4a861e9"
+msgstr "HAY OTRA PARTIDA GUARDADA EN LA RANURA {}"
+
+#: card.c:90
+msgid "f61bedbd"
+msgstr "NO SE PUEDE LEER LA TARJETA DE LA RANURA {}"
+
+#: card.c:91
+msgid "1422dd95"
+msgstr "NO SE PUEDE ESCRIBIR EN LA TARJETA DE LA RANURA {}"
+
+#: card.c:133
+msgid "55bb707c"
+msgstr "SIN TARJETA"
+
+#: card.c:133
+msgid "9bc68c45"
+msgstr "TARJETA DE PLAYSTATION 2 SIN FORMATO"
+
+#: card.c:133
+msgid "8c3b56a6"
+msgstr "PARTIDA GUARDADA"
+
+#: card.c:133
+msgid "c9b4dc12"
+msgstr "LA TARJETA NO RESPONDE, VUELVE A INSERTARLA"
+
+#: card.c:135
+msgid "34ae3912"
+msgstr "SIN ESPACIO, LIBERA {} KB"
+
+#: card.c:136
+msgid "85079b3a"
+msgstr "PARTIDA NUEVA, {} KB LIBRES"
+
+#: card.c:136
+msgid "b18b134a"
+msgstr "PARTIDA NUEVA, {} KB LIBRES, EN USO"
+
+#: card.c:137
+msgid "8ecffcec"
+msgstr "PARTIDA GUARDADA, {} DE {} NIVELES"
+
+#: card.c:137
+msgid "df5f67ec"
+msgstr "PARTIDA GUARDADA, {} DE {} NIVELES, EN USO"
+
+#: card.c:141
+msgid "046f2c97"
+msgstr "ELIGE DÓNDE GUARDAR TU PROGRESO"
+
+#: card.c:141
+msgid "6692b804"
+msgstr "LAS DOS TARJETAS TIENEN UNA PARTIDA, ELIGE UNA"
+
+#: card.c:141
+msgid "27c6a5d3"
+msgstr "INSERTA UNA TARJETA O PERDERÁS TU PROGRESO"
+
+#: card.c:232
+msgid "2fe99ac6"
+msgstr "LA RANURA {} YA TIENE UNA PARTIDA GUARDADA"
+
+#: card.c:235
+msgid "a78eb71f"
+msgstr "CONTINUAR LA PARTIDA DE ESTA TARJETA"
+
+#: card.c:236
+msgid "33dbb973"
+msgstr "SE PERDERÁ LA PARTIDA DE ESTA TARJETA"
+
+#: card.c:238
+msgid "1ad6a496"
+msgstr "CARGAR"
+
+#: card.c:239
+msgid "c6f3d37b"
+msgstr "SOBRESCRIBIR"
+
+#: card.c:247
+msgid "6988fe63"
+msgstr "RANURA 2"
+
+#: card.c:247
+msgid "6a88fff6"
+msgstr "RANURA 1"
+
+#: card.c:248
+msgid "47894122"
+msgstr "NO GUARDAR"
+
+#: achieve.c:373
+msgid "7c212e63"
+msgstr "{} DE {} DESBLOQUEADOS"
+
+#: achieve.c:381
+msgid "912ac872"
+msgstr "{} DE {}"
+
+#: objScoreStats Create:37 (рядок порту заходить на цифри)
+msgid "c47bfd5b"
+msgstr "BONIF. TIEMPO"

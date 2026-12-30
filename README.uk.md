@@ -1,0 +1,73 @@
+# Hotline Miami для PlayStation 2
+
+*[In English](README.md)*
+
+Неофіційний некомерційний порт Hotline Miami (2012) на PlayStation 2, мовою C, з PS2SDK і gsKit.
+
+**Файлів гри тут немає.** Версію для PS2 ти збираєш сам із власної копії Hotline Miami, купленої у Steam.
+
+Проєкт не пов'язаний із Dennaton Games, Devolver Digital, Abstraction Games чи Sony.
+
+## Стан
+
+Автор пройшов гру на справжній консолі від початку до титрів. Є:
+
+- усі рівні, епілог і обидва бонусні рівні;
+- керування та зміни в грі з оновленої версії Steam;
+- музика, звук, вібрація, збереження на карту пам'яті, досягнення всередині гри;
+- дев'ять мов: англійська, французька, португальська, іспанська, російська, німецька, польська, японська, українська;
+- 480i, а для кінескопних телевізорів — 240p.
+
+На справжній консолі в середньому 59 кадрів на секунду, виміряно за 4.5 години гри.
+
+## Як пограти
+
+Є [збирач для Windows](https://github.com/Telvin7632/hotline-miami-ps2/releases), для якого не потрібно нічого програмувати. Він бере твою копію зі Steam і робить теку для флешки або образ диска. У посібнику все від збирання до частих проблем: [docs/user/GUIDE.uk.md](docs/user/GUIDE.uk.md).
+
+Потрібна Hotline Miami зі Steam (версія для Windows) і PS2, що запускає сторонні програми, або емулятор PCSX2.
+
+Будь ласка, не викладай і не поширюй зібрану гру чи образи диска: у них є сама гра.
+
+## Як це влаштовано
+
+Логіку гри не переписано вручну.
+
+1. `tools/gm7dec` читає `HotlineMiami_Original.exe` — гру на GameMaker 7.0 — і дістає скрипти, спрайти, кімнати та звуки.
+2. `tools/gmlc` вносить зміни оновленої версії й переводить скрипти GML у C.
+3. `src/gm` поводиться як раннер GameMaker 7.0. `src/platform/ps2` малює через Graphics Synthesizer і грає звук на IOP.
+
+Окремий інтерпретатор тих самих скриптів на Python проходить кожну кімнату двома ботами й на кожному кадрі порівнює весь стан гри з портом.
+
+## Збірка з коду
+
+Потрібно: Linux або WSL, Python 3 з Pillow, GCC, SDL2 і ffmpeg. Для консолі ще [ps2dev](https://github.com/ps2dev/ps2dev) у `/usr/local/ps2dev`.
+
+```bash
+mkdir -p raw_dump/music
+cp "<Steam>/steamapps/common/hotline_miami/HotlineMiami_Original.exe" raw_dump/
+cp "<Steam>/steamapps/common/hotline_miami/"*.ogg raw_dump/music/
+python3 -I tools/unpack_wad.py "<Steam>/steamapps/common/hotline_miami/HotlineMiami_GL.wad"
+python3 -I tools/gm7dec/steam_icons.py --fetch   # значки досягнень, з відкритого сервера Steam
+tools/build_all.sh                  # дані, код, тести, збірки для ПК і PS2 (--no-ps2 — лише ПК)
+./build/pc/hm_sdl --scale 0.75      # гра у вікні
+```
+
+Програма для консолі — `build/ps2/hm_engine.elf`. Усе про запуск і перевірку — [docs/TOOLS.md](docs/TOOLS.md).
+
+## Документи
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — будова, межі пам'яті, правила коду
+- [docs/TOOLS.md](docs/TOOLS.md) — збірка, тести, запуск на ПК, у PCSX2 і на консолі
+- [docs/DEVIATIONS.md](docs/DEVIATIONS.md) — усі відомі відмінності від оригіналу та їхні причини
+- [docs/PITFALLS.md](docs/PITFALLS.md), [docs/PERFORMANCE.md](docs/PERFORMANCE.md) — пастки PS2 і виміри
+- [docs/GM7_RUNNER.md](docs/GM7_RUNNER.md), [docs/EXE_FORMAT.md](docs/EXE_FORMAT.md), [docs/UPDATED_PORT.md](docs/UPDATED_PORT.md) — результати дослідження
+
+## Про помилки
+
+Створи Issue і напиши, як запускав гру, на якому рівні та що робив. Не додавай файлів гри, образів диска чи зібраної гри.
+
+## Ліцензія
+
+Copyright (C) 2026 Telvin7632. Код — під GNU General Public License, лише версія 2: [LICENSE](LICENSE). Чужі частини — у [THIRD_PARTY.md](THIRD_PARTY.md).
+
+Ліцензія стосується цього проєкту, а не Hotline Miami. Гра, її малюнки, музика й тексти належать їхнім власникам. Короткі цитати зі скриптів гри є там, де правка має знайти в них своє місце.

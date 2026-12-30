@@ -1,0 +1,162 @@
+# Makefile.ps2 — новий рушій на PS2 (R1.7): транспільований код гри + рантайм GM + платформа gsKit.
+#
+#   make -f Makefile.ps2 -j16           — build/ps2/hm_engine.elf
+#   make -f Makefile.ps2 DEBUG=1        — з HM_DEBUG (налагоджувальні комбінації кнопок) → build/ps2_debug/
+#   make -f Makefile.ps2 packed         — ще й build/ps2/hm_packed.elf: стиснутий, для флешки й диска
+#   make -f Makefile.ps2 nmcheck        — перевірка на double-хелпери (docs/ARCHITECTURE.md, розділ 4)
+#   make -f Makefile.ps2 clean
+#
+# Потрібно: build/game/ (make -f Makefile.pc gen) і середовище PS2DEV/PS2SDK/GSKIT (docs/TOOLS.md, розділ 1).
+# Об'єкти — у build/ps2*/ (поза git), дерево джерел не засмічується.
+
+# DEBUG=0 / CRT=0 / DOUBLE=0 — те саме, що не задано ($(if ...) вважає «0» істиною)
+override DEBUG := $(filter-out 0,$(DEBUG))
+override CRT := $(filter-out 0,$(CRT))
+
+EE_PREFIX ?= mips64r5900el-ps2-elf-
+EE_CC     := $(EE_PREFIX)gcc
+EE_NM     := $(EE_PREFIX)nm
+EE_SIZE   := $(EE_PREFIX)size
+
+# CRT=1 — типовий режим екрана CRT (240p, D-78) → build/ps2_crt/ (build/ps2_crt_debug/ з DEBUG=1)
+# EXT_ART=1 (типово в release): текстури після заставок — не в ELF, а в art.bin поруч (data.S, res_load.c); EXT_ART=0 — усе в ELF. DEBUG
+# типово самодостатня: збережена збірка (hm_playNN.elf) не залежить від файла поруч; з EXT_ART=1 — build/ps2_debug_art/
+EXT_ART ?= $(if $(DEBUG),0,1)
+override EXT_ART := $(filter-out 0,$(EXT_ART))
+OUT     := build/ps2$(if $(CRT),_crt,)$(if $(DEBUG),_debug$(if $(EXT_ART),_art,),$(if $(EXT_ART),,_full))
+ELF     := $(OUT)/hm_engine.elf
+
+GAME_C  := $(wildcard build/game/*.c)
+RT_C    := src/gm/alloc_log.c src/gm/value.c src/gm/runtime.c src/gm/builtins.c src/gm/vfs.c src/gm/external.c src/gm/draw.c src/gm/padmap.c src/gm/padmap_core.c src/gm/paths.c src/gm/path_core.c src/gm/objgrid.c src/gm/blobz.c src/gm/sound.c src/gm/card.c src/gm/achieve.c src/gm/cowmask.c src/gm/updrest.c src/gm/lang.c src/gm/hsv.c
+PLAT_C  := src/platform/ps2/main_ps2.c src/platform/ps2/plat_gs.c src/platform/ps2/pad_ps2.c \
+           src/platform/ps2/texstore.c src/platform/ps2/soft_surf.c src/platform/ps2/soft_fx.c src/platform/ps2/ram_split.c \
+           $(if $(DEBUG),src/platform/ps2/sampler.c src/platform/ps2/perfctr.c src/platform/ps2/blit_selftest.c src/platform/pc/script_input.c \
+                         src/platform/pc/debug_carry.c src/platform/pc/debug_objlog.c src/platform/pc/input_record.c,) \
+           src/platform/ps2/snd_ps2.c src/platform/ps2/boot_dev.c src/platform/ps2/screen_mode.c src/platform/ps2/mc_save.c src/platform/ps2/mc_ps2.c src/platform/ps2/res_load.c
+OBJS    := $(patsubst %.c,$(OUT)/%.o,$(GAME_C) $(RT_C) $(PLAT_C)) $(OUT)/src/platform/ps2/data.o $(OUT)/src/platform/ps2/snd_irx.o $(OUT)/src/platform/ps2/mc_icon.o $(OUT)/sbv_patches.o $(OUT)/mc_lib.o $(OUT)/cdvd_lib.o \
+           $(if $(DEBUG),$(OUT)/src/platform/ps2/scenarios.o,)
+# налагоджувальна збірка: рядкова інформація для рантайму й платформи (tools/ps2_prof.py --lines через addr2line);
+# -g не змінює згенерований код, секції .debug_* у RAM PS2 не завантажуються
+$(if $(DEBUG),$(patsubst %.c,$(OUT)/%.o,$(RT_C) $(PLAT_C)): CFLAGS += -g,)
+# R1.9.1: закріплене розміщення гарячого коду — функції рантайму й платформи в окремих секціях, гарячі (список
+# src/platform/ps2/hot_funcs.txt) — першими в .text, далі вирівнювання на 8 КБ (tools/ps2_linkfile.py)
+$(patsubst %.c,$(OUT)/%.o,$(RT_C) $(PLAT_C)): CFLAGS += -ffunction-sections
+# R1.9.2: runtime.c — без межі бюджету вбудовування (рішення закріплені в коді, див. початок runtime.c): інакше будь-яка
+# зміна розміру файлу перетасовує вбудовування в гарячих функціях
+$(OUT)/src/gm/runtime.o: CFLAGS += --param inline-unit-growth=1000
+LINKFILE := $(OUT)/hm_linkfile.ld
+
+INCS    := -I$(PS2SDK)/ee/include -I$(PS2SDK)/common/include -I$(PS2SDK)/ports/include -I$(GSKIT)/include \
+           -Isrc/gm -Ibuild/game -Isrc/platform/ps2 -Isrc/platform/pc
+CFLAGS  := -D_EE -DGM_INST_INLINE -G0 -O3 -ffast-math -fsingle-precision-constant -std=gnu99 -Wall \
+           -Wno-unused-label -Wno-unused-variable -Wno-unused-but-set-variable $(if $(DEBUG),-DHM_DEBUG,) \
+           $(if $(CRT),-DHM_SCREEN_DEFAULT=PS2_SCREEN_CRT,) $(if $(EXT_ART),-DHM_EXT_ART,)
+LDFLAGS := -T$(LINKFILE) -L$(PS2SDK)/ee/lib -L$(PS2SDK)/ports/lib -L$(GSKIT)/lib -Wl,-zmax-page-size=128
+LIBS    := -lgskit -ldmakit -lpad -lz -lm -lc -lkernel
+
+all: $(ELF) sound-files
+
+# звук (R7): модуль IOP — в ELF; банк ефектів і музика читаються з теки ELF (host:, mass:) — поруч жорсткі
+# посилання на build/game (символічних Windows через \\wsl.localhost не відкриває, тож PCSX2 їх не бачив би)
+IOP_OUT := build/ps2_iop
+$(IOP_OUT)/hmsnd.irx: $(wildcard src/platform/ps2/iop/*) $(wildcard src/platform/snd/*)
+	$(MAKE) --no-print-directory -C src/platform/ps2/iop OUT=$(CURDIR)/$(IOP_OUT)
+$(OUT)/src/platform/ps2/snd_irx.o: src/platform/ps2/snd_irx.S $(IOP_OUT)/hmsnd.irx
+	@mkdir -p $(dir $@)
+	$(EE_CC) -D_EE -G0 -Wa,-I$(IOP_OUT),-I$(PS2SDK)/iop/irx -c $< -o $@
+# libpatches зібрано з LTO, як і gsKit: в одному проході LTO вона зсувала б код gsKit, тому — окремим звичайним об'єктом
+$(OUT)/sbv_patches.o: $(PS2SDK)/ee/lib/libpatches.a
+	@mkdir -p $(dir $@)
+	$(EE_CC) -r -nostdlib -O2 -flinker-output=nolto-rel -Wl,-u,sbv_patch_enable_lmb -o $@ $<
+# libmc (D-91) — так само
+$(OUT)/mc_lib.o: $(PS2SDK)/ee/lib/libmc.a
+	@mkdir -p $(dir $@)
+	$(EE_CC) -r -nostdlib -O2 -flinker-output=nolto-rel -Wl,-u,mcInit -o $@ $<
+# libcdvd (R9: запуск із диска) — так само
+$(OUT)/cdvd_lib.o: $(PS2SDK)/ee/lib/libcdvd.a
+	@mkdir -p $(dir $@)
+	$(EE_CC) -r -nostdlib -O2 -flinker-output=nolto-rel -Wl,-u,sceCdInit,-u,sceCdMmode,-u,sceCdGetDiskType,-u,sceCdDiskReady -o $@ $<
+sound-files:
+	@mkdir -p $(OUT)/music
+	@ln -f build/game/sfx.bin $(OUT)/sfx.bin
+	@$(if $(EXT_ART),ln -f build/game/art.bin $(OUT)/art.bin,true)
+	@for f in build/game/music/*.hms; do [ ! -e "$$f" ] || ln -f "$$f" $(OUT)/music/; done
+
+$(ELF): $(OBJS) $(LINKFILE)
+	$(EE_CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS) $(LIBS)
+	$(EE_SIZE) $@
+
+# стиснутий ELF для флешки й диска (R9): tools/pack_elf.py; на ПК (host:) — звичайний hm_engine.elf
+packed: $(OUT)/hm_packed.elf
+$(OUT)/hm_packed.elf: $(ELF) sound-files tools/pack_elf.py $(wildcard tools/ps2pack/*)
+	python3 -I tools/pack_elf.py $(ELF) $@
+
+# R1.9.2: холодний порядок runtime.o — src/platform/ps2/cold_runtime.txt (tools/ps2_coldlist.py), розміри секцій
+# з runtime.o; --cold-order — об'єкти рантайму в порядку компонування (секції тих, що перед runtime.o, — перед блоком)
+COLD_LIST := src/platform/ps2/cold_runtime.txt
+# новий код рантайму після 8e227bc — у кінець .text (--cold-tail), щоб не зсувати код платформи за ним
+COLD_TAIL := objgrid.o blobz.o ram_split.o soft_fx.o sound.o snd_ps2.o screen_mode.o mc_save.o mc_ps2.o card.o boot_dev.o lang.o hsv.o res_load.o $(if $(DEBUG),blit_selftest.o,)
+# нові об'єкти бібліотек (deflate — blobz.c) — теж у кінець, щоб не зсувати решту бібліотек
+LIB_TAIL := libz.a:deflate.c.o libz.a:trees.c.o \
+            $(addprefix libkernel.a:,SifExecModuleBuffer.o _SifLoadModuleBuffer.o SifAllocIopHeap.o SifFreeIopHeap.o SifInitIopHeap.o \
+            sceSifCheckStatRpc.o sceSifDmaStat.o sceSifGetOtherData.o SifIopReset.o SifIopSync.o) sbv_patches.o mc_lib.o cdvd_lib.o
+# звук (R7): сталі й таблиці — за даними гри
+RO_TAIL := soft_fx.o sound.o snd_ps2.o screen_mode.o mc_save.o mc_ps2.o card.o boot_dev.o lang.o hsv.o res_load.o $(if $(DEBUG),blit_selftest.o,)
+PINS := src/platform/ps2/layout_pins.txt
+$(LINKFILE): Makefile.ps2 $(PS2SDK)/ee/startup/linkfile src/platform/ps2/hot_funcs.txt $(COLD_LIST) $(PINS) tools/ps2_linkfile.py \
+             $(OUT)/src/gm/runtime.o
+	@mkdir -p $(dir $@)
+	python3 -I tools/ps2_linkfile.py $(if $(DEBUG),--debug,) --cold $(COLD_LIST) --cold-obj $(OUT)/src/gm/runtime.o \
+	    --cold-order "$(notdir $(RT_C:.c=.o))" --cold-tail "$(COLD_TAIL)" --lib-tail "$(LIB_TAIL)" --rodata-tail "$(RO_TAIL)" \
+	    --pins $(PINS) --pins-order "$(notdir $(PLAT_C:.c=.o))" \
+	    $(PS2SDK)/ee/startup/linkfile src/platform/ps2/hot_funcs.txt $@
+
+HDRS := src/gm/gm.h src/gm/rt.h src/gm/path_core.h src/gm/gm_data.h src/gm/gm_tables.h src/gm/gm_platform.h \
+        src/platform/ps2/plat_ps2.h src/platform/ps2/soft_surf.h src/platform/ps2/texstore.h src/gm/blobz.h src/platform/ps2/ram_split.h
+
+# -MMD -MP: залежності від усіх заголовків (gm_ids.h, gm_inst*.h …), не лише зі списку HDRS
+$(OUT)/%.o: %.c $(HDRS)
+	@mkdir -p $(dir $@)
+	$(EE_CC) $(CFLAGS) $(INCS) -MMD -MP -c $< -o $@
+	$(CST_RENAME)
+
+# R1.9.2: константи float рушія — окрема секція (tools/ps2_linkfile.py: --pins). .rodata.cst4 компонувальник зливає в один
+# пул з константами гри, і кожна нова константа в GML зсувала їх (вони читаються на кожній вершині)
+$(patsubst %.c,$(OUT)/%.o,$(filter-out %/sound.c %/snd_ps2.c,$(RT_C) $(PLAT_C))): CST_RENAME = $(EE_PREFIX)objcopy --rename-section \
+    .rodata.cst4=.rodata.hm_cst,alloc,load,readonly,data,contents $@
+
+-include $(OBJS:.o=.d)
+
+$(OUT)/src/platform/ps2/data.o: src/platform/ps2/data.S build/game/textures_ps2.bin build/game/masks_z.bin
+	@mkdir -p $(dir $@)
+	$(EE_CC) -D_EE -G0 $(if $(EXT_ART),-DHM_EXT_ART,) -c $< -o $@
+
+# значок збереження на Memory Card (D-91)
+build/game/mc_icon.sys build/game/mc_icon.z &: tools/gmlc/pack_mc_icon.py
+	python3 -I $<
+$(OUT)/src/platform/ps2/mc_icon.o: src/platform/ps2/mc_icon.S build/game/mc_icon.sys build/game/mc_icon.z
+	@mkdir -p $(dir $@)
+	$(EE_CC) -D_EE -G0 -c $< -o $@
+
+# сценарії вводу в налагоджувальній збірці (--scenario): див. scenarios.S
+$(OUT)/src/platform/ps2/scenarios.o: src/platform/ps2/scenarios.S $(wildcard tools/scenarios/*.txt)
+	@mkdir -p $(dir $@)
+	$(EE_CC) -D_EE -G0 -c $< -o $@
+
+# docs/ARCHITECTURE.md, розділ 4: посилання наших об'єктів на double-хелпери (і на перетворення float ↔ 64 біти,
+# які в libgcc для EE рахуються через double). Перевіряються невизначені символи (nm -u), а не весь вивід:
+# шаблон «df3» інакше збігається з адресами. У фінальному ELF лишаються хелпери з dtoa у libc (%f у printf
+# newlib) — ми %f не використовуємо.
+nmcheck: $(ELF)
+	@! $(EE_NM) -u $(OBJS) | grep -E '__extendsfdf2|__truncdfsf2|df3$$|df2$$|__fixsfdi|__fixunssfdi|__floatdisf|__floatundisf' \
+	  && echo "nmcheck: double-хелперів немає"
+
+
+# Записи вводу й збереження гри з консолі (--record і --save пишуть host: у теку збірки) — спершу в build/ps2link/rec/: повторити гру автора не можна.
+# Файл із тим самим ім'ям, але іншим вмістом там не затирається (резервна копія ім'я.~N~).
+clean:
+	@for f in $(wildcard build/ps2*/*.rec build/ps2*/*.dat build/ps2*/*.dat.vol); do d=build/ps2link/rec/$$(basename $$f); cmp -s $$f $$d && continue; \
+	  mkdir -p build/ps2link/rec && cp -p --backup=numbered $$f $$d && echo "clean: запис збережено: $$d" || exit 1; done
+	rm -rf build/ps2 build/ps2_debug build/ps2_crt build/ps2_crt_debug build/ps2_debug_art build/ps2_full build/ps2_iop
+
+.PHONY: all clean nmcheck sound-files packed

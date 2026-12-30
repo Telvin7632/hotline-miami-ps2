@@ -1,0 +1,168 @@
+# Hotline Miami, мова ja (R8.9): лише тексти, яких немає в порту Updated, — екран карт пам'яті, пункти меню. Решта береться з копії гри
+# користувача (tools/loc/port.py). msgid — ключ рядка гри, як у uk.po.
+msgid ""
+msgstr "Language: ja\nContent-Type: text/plain; charset=UTF-8\n"
+
+#: scrScoreDraw:67
+msgid "ea0627d8"
+msgstr "{}pts ゲット"
+
+#: scrGetMessage:1288
+msgid "668c977f"
+msgstr "欲しいものは わかってる…"
+
+#: scrGetMessage:1289
+msgid "6e926e75"
+msgstr "ちょっと 待ってくれ"
+
+#: objTitle Step:140
+msgid "d7a5bfa3"
+msgstr "解像度 240P"
+
+#: objTitle Step:140
+msgid "048d1696"
+msgstr "解像度 480I"
+
+#: objTitle Step:141
+msgid "e5a394a0"
+msgstr "メモリーカード"
+
+#: objTitle Step:142
+msgid "8ee7f8b1"
+msgstr "トロフィー"
+
+#: objTitle Step:143
+msgid "bc6690e6"
+msgstr "ことば EN"
+
+#: card.c:63
+msgid "9901b4b4"
+msgstr "セーブに失敗しました"
+
+#: card.c:86
+msgid "0635517d"
+msgstr "メモリーカードがありません"
+
+#: card.c:87
+msgid "9dfc0491"
+msgstr "スロット{}にメモリーカードがありません"
+
+#: card.c:88
+msgid "0a4e572f"
+msgstr "空き容量が足りません： {}KB 必要"
+
+#: card.c:89
+msgid "c4a861e9"
+msgstr "スロット{}に別のセーブデータがあります"
+
+#: card.c:90
+msgid "f61bedbd"
+msgstr "スロット{}のカードをロードできません"
+
+#: card.c:91
+msgid "1422dd95"
+msgstr "スロット{}のカードに書き込めません"
+
+#: card.c:133
+msgid "55bb707c"
+msgstr "カードなし"
+
+#: card.c:133
+msgid "9bc68c45"
+msgstr "PLAYSTATION 2 用にフォーマットされていません"
+
+#: card.c:133
+msgid "8c3b56a6"
+msgstr "セーブデータ"
+
+#: card.c:133
+msgid "c9b4dc12"
+msgstr "カードから応答がありません。入れなおしてください"
+
+#: card.c:135
+msgid "34ae3912"
+msgstr "空き容量なし。{}KB 必要です"
+
+#: card.c:136
+msgid "85079b3a"
+msgstr "新しいセーブ、空き {}KB"
+
+#: card.c:136
+msgid "b18b134a"
+msgstr "新しいセーブ、空き {}KB、使用中"
+
+#: card.c:137
+msgid "8ecffcec"
+msgstr "セーブデータ、ステージ {}/{}"
+
+#: card.c:137
+msgid "df5f67ec"
+msgstr "セーブデータ、ステージ {}/{}、使用中"
+
+#: card.c:141
+msgid "046f2c97"
+msgstr "セーブする場所を選んでください"
+
+#: card.c:141
+msgid "6692b804"
+msgstr "どちらのカードにもセーブデータがあります"
+
+#: card.c:141
+msgid "27c6a5d3"
+msgstr "カードがないと セーブできません"
+
+#: card.c:232
+msgid "2fe99ac6"
+msgstr "スロット{}にはセーブデータがあります"
+
+#: card.c:235
+msgid "a78eb71f"
+msgstr "このカードのデータで続ける"
+
+#: card.c:236
+msgid "33dbb973"
+msgstr "このカードのデータは消えます"
+
+#: card.c:238
+msgid "1ad6a496"
+msgstr "ロード"
+
+#: card.c:239
+msgid "c6f3d37b"
+msgstr "上書き"
+
+#: card.c:247
+msgid "6988fe63"
+msgstr "スロット2"
+
+#: card.c:247
+msgid "6a88fff6"
+msgstr "スロット1"
+
+#: card.c:248
+msgid "47894122"
+msgstr "セーブしない"
+
+#: achieve.c:373
+msgid "7c212e63"
+msgstr "{}/{} アンロック"
+
+#: achieve.c:381
+msgid "912ac872"
+msgstr "{}/{}"
+
+#: досягнення:10 (рядок порту ширший за екран, а пробілу для переносу в ньому немає)
+msgid "8fe7d74a"
+msgstr "武器を当てて敵の武器を落とし、 その武器を別の敵に当てる"
+
+#: objScoreDetails Step (рядок порту заходить на рекорд: видно 320 пікселів, а не 399)
+msgid "62dc5f50"
+msgstr "スタイル："
+
+#: objScoreDetails Create:87 (так само)
+msgid "3c79bdbe"
+msgstr "コンボ専門家"
+
+#: objScoreDetails Create:85 (так само)
+msgid "eee81209"
+msgstr "カイロ"

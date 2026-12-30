@@ -1,0 +1,5664 @@
+# Український переклад Hotline Miami (R8). msgid — ключ рядка гри, англійського тексту тут немає навмисно.
+# Правити в редакторі: python3 -I tools/loc/build_editor.py → build/loc/editor.html
+msgid ""
+msgstr "Language: uk\nContent-Type: text/plain; charset=UTF-8\n"
+
+#: scrKnifeThrowHits:51
+msgid "7f5a85d4"
+msgstr "+{} очк"
+
+#: scrScoreDraw:22
+msgid "5d82755f"
+msgstr "{} очк"
+
+#: scrScoreDraw:64
+msgid "a8ebd621"
+msgstr "{}/{}патр"
+
+#: scrScoreDraw:64
+msgid "d5fbe947"
+msgstr "БЕЗ ЗБРОЇ!"
+
+#: scrScoreDraw:67
+msgid "ea0627d8"
+msgstr "ТИ МАЄШ {} очк"
+
+#: scrScoreDraw:67
+msgid "fb1f3c1f"
+msgstr "РІВЕНЬ ПРОЙДЕНО!"
+
+#: scrScoreDraw:71
+msgid "e24a11d9"
+msgstr "ТИ МЕРТВИЙ!"
+
+#: scrScoreDraw:71
+msgid "87e45840"
+msgstr "R - СПОЧАТКУ!"
+
+#: scrGetMessage:11
+msgid "3066d816"
+msgstr "ВИ МАЄТЕ ОДНЕ НОВЕ ПОВІДОМЛЕННЯ!"
+
+#: scrGetMessage:12
+msgid "cc60830d"
+msgstr "*ГУДОК*"
+
+#: scrGetMessage:13
+msgid "8d2580f2"
+msgstr "ПРИВІТ! ЦЕ ТІМ З"
+
+#: scrGetMessage:14
+msgid "1b3807b2"
+msgstr "ПЕКАРНІ. ТЕ ПЕЧИВО ЯКЕ"
+
+#: scrGetMessage:15
+msgid "ab84f05d"
+msgstr "ВИ ЗАМОВИЛИ ВЖЕ МАЄ"
+
+#: scrGetMessage:16
+msgid "0ed42bc2"
+msgstr "БУТИ ДОСТАВЛЕНО..."
+
+#: scrGetMessage:17
+msgid "13116873"
+msgstr "СПИСОК ІНГРЕДІЄНТІВ ДОДАНО."
+
+#: scrGetMessage:18
+msgid "b2afd202"
+msgstr "ПЕРЕКОНАЙТЕСЬ"
+
+#: scrGetMessage:19
+msgid "3f0eaf45"
+msgstr "ЩО ВИ ЙОГО УВАЖНО"
+
+#: scrGetMessage:20
+msgid "d5732b81"
+msgstr "ПРОЧИТАЛИ!"
+
+#: scrGetMessage:22
+msgid "3c18af17"
+msgstr "*КЛАЦ*"
+
+#: scrGetMessage:29
+msgid "e7dd918e"
+msgstr "Ціллю є портфель."
+
+#: scrGetMessage:30
+msgid "afc9077e"
+msgstr "Обережність понад усе."
+
+#: scrGetMessage:31
+msgid "d9e64f2c"
+msgstr "Залиште ціль на точці"
+
+#: scrGetMessage:32
+msgid "c63561f6"
+msgstr "F-32, всередині сміттєвого баку."
+
+#: scrGetMessage:33
+msgid "c44e3298"
+msgstr "Невдача є недопустимою."
+
+#: scrGetMessage:34
+msgid "78e1b8e3"
+msgstr "Ми спостерігатимемо за вами."
+
+#: scrGetMessage:47
+msgid "2b74c58a"
+msgstr "ВІТАЮ, ЦЕ 'ЛІНДА'..."
+
+#: scrGetMessage:48
+msgid "6b7ac442"
+msgstr "МЕНІ НЕГАЙНО ПОТРІБНА"
+
+#: scrGetMessage:49
+msgid "07549eb6"
+msgstr "НЯНЯ. Є ДЕКІЛЬКА"
+
+#: scrGetMessage:50
+msgid "2de39cb9"
+msgstr "ДІТЕЙ ЯКИХ ТРЕБА "
+
+#: scrGetMessage:51
+msgid "a1eb1a7a"
+msgstr "ПРИВЧИТИ ДО ДИСЦИПЛІНИ. Я"
+
+#: scrGetMessage:52
+msgid "9248383f"
+msgstr "НА СХІДНІЙ 7 ВУЛИЦІ."
+
+#: scrGetMessage:53
+msgid "18ea8934"
+msgstr "ОБОВ'ЯЗКОВО ПРОВЕДІТЬ"
+
+#: scrGetMessage:54
+msgid "be35ba13"
+msgstr "З НИМИ СЕРЙОЗНУ РОЗМОВУ."
+
+#: scrGetMessage:55
+msgid "480461e1"
+msgstr "МЕНІ СПРАВДІ ПОТРІБЕН ТОЙ,"
+
+#: scrGetMessage:56
+msgid "a8b8826e"
+msgstr "ХТО ЗМОЖЕ ДОСТУКАТИСЯ"
+
+#: scrGetMessage:57
+msgid "be69af7d"
+msgstr "ДО ЦИХ БЕШКЕТНИКІВ. І ЯК"
+
+#: scrGetMessage:58
+msgid "92c74120"
+msgstr "ОСТАННЬОГО РАЗУ..."
+
+#: scrGetMessage:59
+msgid "103a1fdc"
+msgstr "БУДЬ ЛАСКА, БУДЬТЕ обережні!"
+
+#: scrGetMessage:69
+msgid "2729bdf4"
+msgstr "Дякуємо, що підписалися"
+
+#: scrGetMessage:70
+msgid "a471a3b8"
+msgstr "на нашу розсилку!"
+
+#: scrGetMessage:71
+msgid "9b72b78a"
+msgstr "Ми цінуємо вашу цікавість"
+
+#: scrGetMessage:72
+msgid "e4390f13"
+msgstr "до нашої справи."
+
+#: scrGetMessage:73
+msgid "b45508ef"
+msgstr "Америка - це мелодія. Її"
+
+#: scrGetMessage:74
+msgid "271a9348"
+msgstr "треба співати разом."
+
+#: scrGetMessage:75
+msgid "bfa3033f"
+msgstr "- 50 благословень"
+
+#: scrGetMessage:88
+msgid "492209f7"
+msgstr "ВІТАЮ, ЦЕ 'МАРК' З"
+
+#: scrGetMessage:89
+msgid "028559d2"
+msgstr "КУР'ЄРСЬКОЇ СЛУЖБИ МАЯМІ..."
+
+#: scrGetMessage:90
+msgid "3a9e2711"
+msgstr "СХОЖЕ, ЩО МИНУЛОЇ НОЧІ ВИ ПРОПУСТИЛИ"
+
+#: scrGetMessage:91
+msgid "4c60eed6"
+msgstr "ВАШУ ДОСТАВКУ."
+
+#: scrGetMessage:92
+msgid "8c739107"
+msgstr "СЬОГОДНІ ДЛЯ ВАС Є"
+
+#: scrGetMessage:93
+msgid "01c2bc98"
+msgstr "ЩЕ ОДНА ПОСИЛКА..."
+
+#: scrGetMessage:94
+msgid "4b5518c9"
+msgstr "БУДЬ ЛАСКА ЗАЛИШТЕ ЇЇ ЗА АДРЕСОЮ:"
+
+#: scrGetMessage:95
+msgid "693b8690"
+msgstr "107-Й ПД-ЗХ ПРОВУЛОК."
+
+#: scrGetMessage:96
+msgid "37074466"
+msgstr "НАШІ КЛІЄНТИ НЕ ТЕРПІТИМУТЬ"
+
+#: scrGetMessage:97
+msgid "b915274c"
+msgstr "ПОДАЛЬШИХ ЗАТРИМОК!"
+
+#: scrGetMessage:126
+msgid "9597421f"
+msgstr "ПРИВІТ, ЦЕ 'ДЖЕЙН'. БУЛО ПРИЄМНО"
+
+#: scrGetMessage:127
+msgid "c69edfc5"
+msgstr "ЗНОВУ ТЕБЕ БАЧИТИ."
+
+#: scrGetMessage:128
+msgid "10ebb979"
+msgstr "ЯК НА РАХУНОК ЩЕ ОДНОГО ПОБАЧЕННЯ"
+
+#: scrGetMessage:129
+msgid "8d19c8ef"
+msgstr "СЬОГОДНІ ВНОЧІ?"
+
+#: scrGetMessage:130
+msgid "0d4927f6"
+msgstr "ПІДБЕРИ МЕНЕ З ПН-СХ 158-Ї"
+
+#: scrGetMessage:131
+msgid "a048a0a7"
+msgstr "БЛИЗЬКО 9-Ї, ОК?"
+
+#: scrGetMessage:132
+msgid "12993e60"
+msgstr "І ОДЯГНИ ОДИН З ТИХ"
+
+#: scrGetMessage:133
+msgid "6367cd45"
+msgstr "ГАРНИХ КОСТЮМІВ ЯКІ В ТЕБЕ Є."
+
+#: scrGetMessage:134
+msgid "2beeaec9"
+msgstr "СЬОГОДНІ ВВЕЧЕРІ ТИ МЕНЕ ПОВЕДЕШ"
+
+#: scrGetMessage:135
+msgid "6603ee55"
+msgstr "В ЯКЕСЬ ВИШУКАНЕ МІСЦЕ!"
+
+#: scrGetMessage:148
+msgid "1eca64b5"
+msgstr "ДОБРОГО ДНЯ, ЦЕ 'БЕН' З"
+
+#: scrGetMessage:149
+msgid "1db5e489"
+msgstr "ПОХОРОННОГО БЮРО МАЯМІ..."
+
+#: scrGetMessage:150
+msgid "7217557a"
+msgstr "ДЗВОНЮ ЛИШЕ СКАЗАТИ, ЩО"
+
+#: scrGetMessage:151
+msgid "87012a82"
+msgstr "ЗАМОВЛЕНИЙ ВАМИ ПАМ'ЯТНИК"
+
+#: scrGetMessage:152
+msgid "0bef43f5"
+msgstr "УЖЕ ГОТОВИЙ, І МИ МОЖЕМО"
+
+#: scrGetMessage:153
+msgid "4b10e7f1"
+msgstr "ЙОГО ДОСТАВИТИ."
+
+#: scrGetMessage:154
+msgid "3e54f2f8"
+msgstr "ЯКЩО ПОЩАСТИТЬ, ВИ"
+
+#: scrGetMessage:155
+msgid "4307090c"
+msgstr "ЙОГО ОТРИМАЄТЕ"
+
+#: scrGetMessage:156
+msgid "5b21555b"
+msgstr "ЩЕ ДО ВИХІДНИХ!"
+
+#: scrGetMessage:171
+msgid "137d1a16"
+msgstr "...ПІДОЗРЮВАНІ СТВЕРДЖУЮТЬ, ЩО ЇХ"
+
+#: scrGetMessage:172
+msgid "0778e2bb"
+msgstr "ЗМУСИЛИ ПОГРОЗАМИ..."
+
+#: scrGetMessage:173
+msgid "93da290e"
+msgstr "...НАКАЗАНО ВБИВАТИ ЧЕРЕЗ"
+
+#: scrGetMessage:174
+msgid "254e8050"
+msgstr "ПОВІДОМЛЕННЯ НА ЇХНІХ..."
+
+#: scrGetMessage:175
+msgid "163a358d"
+msgstr "...ДЗВІНКИ ПРИВЕЛИ ДО"
+
+#: scrGetMessage:176
+msgid "6a7e00b0"
+msgstr "КЛУБУ НА ПД 86-Й ВУЛИЦІ..."
+
+#: scrGetMessage:177
+msgid "64808e9a"
+msgstr "...ЗВ'ЯЗКИ З ПІДПІЛЬНОЮ"
+
+#: scrGetMessage:178
+msgid "17d8f140"
+msgstr "МЕРЕЖЕЮ РОСІЙСЬКОЇ МАФІЇ..."
+
+#: scrGetMessage:179
+msgid "2ea73ad4"
+msgstr "...ЧИСЛЕННІ ПОВІДОМЛЕННЯ"
+
+#: scrGetMessage:180
+msgid "c33734c9"
+msgstr "ПРО НЕЗАКОННУ ДІЯЛЬНІСТЬ..."
+
+#: scrGetMessage:181
+msgid "2d2327ab"
+msgstr "...НЕДОСТАТНЬО ДОКАЗІВ"
+
+#: scrGetMessage:182
+msgid "a00dca18"
+msgstr "ДЛЯ ОРДЕРА..."
+
+#: scrGetMessage:195
+msgid "1cbf4225"
+msgstr "...О ТЕМНИЙ ВОЛОДАРЮ, ДАРУЙ"
+
+#: scrGetMessage:196
+msgid "2ea97122"
+msgstr "НАМ СВОЮ ВІЧНУ СИЛУ..."
+
+#: scrGetMessage:204
+msgid "e17437a2"
+msgstr "ГЕЙ, БРЕНДОНЕ?"
+
+#: scrGetMessage:206
+msgid "26501117"
+msgstr "ТИ ЩОЙНО"
+
+#: scrGetMessage:207
+msgid "a35cf4f0"
+msgstr "ЩОСЬ ЧУВ?"
+
+#: scrGetMessage:215
+msgid "0149508d"
+msgstr "СТУЛИСЯ, ВАЙЛІ!"
+
+#: scrGetMessage:216
+msgid "69860677"
+msgstr "НЕ КОЛИ Я ЧИТАЮ МАНТРУ!"
+
+#: scrGetMessage:228
+msgid "7c103b07"
+msgstr "ГЕЙ... *Кхе*"
+
+#: scrGetMessage:229
+msgid "504d7e7e"
+msgstr "ДУМАЮ, ТЕПЕР Я ЗРОЗУМІВ..."
+
+#: scrGetMessage:230
+msgid "40e9edba"
+msgstr "ЦЕ... ВСЯ ЦЯ СПРАВА."
+
+#: scrGetMessage:231
+msgid "e447f1e8"
+msgstr "УСЕ, ЩО ВІДБУЛОСЯ."
+
+#: scrGetMessage:232
+msgid "ac9d194e"
+msgstr "ЦЕ Ж ВСЕ СОН."
+
+#: scrGetMessage:233
+msgid "9a7e90da"
+msgstr "...ПРАВИЛЬНО?"
+
+#: scrGetMessage:234
+msgid "5812316d"
+msgstr "ЦЕ ВСЕ ВСЬОГО ЛИШ"
+
+#: scrGetMessage:235
+msgid "8366c5b3"
+msgstr "ПОГАНИЙ СОН, ЧИ НЕ ТАК?"
+
+#: scrGetMessage:237
+msgid "08587ee9"
+msgstr "*Кхе*"
+
+#: scrGetMessage:238
+msgid "dbb7ef1c"
+msgstr "Я ЗНАВ ЦЕ..."
+
+#: scrGetMessage:262
+msgid "05c3cd0c"
+msgstr "Що це?"
+
+#: scrGetMessage:264
+msgid "a1cf4e3d"
+msgstr "Схоже тут потрібен пароль"
+
+#: scrGetMessage:265
+msgid "be892ddf"
+msgstr "для доступу до комп'ютера."
+
+#: scrGetMessage:282
+msgid "63a1f3a8"
+msgstr "Ану спробуємо дещо!"
+
+#: scrGetMessage:284
+msgid "0ea6ad67"
+msgstr "О, пішло діло!"
+
+#: scrGetMessage:288
+msgid "f35af863"
+msgstr "Я бачу..."
+
+#: scrGetMessage:289
+msgid "fd616a3d"
+msgstr "То ось яка у вас гра, га?"
+
+#: scrGetMessage:300
+msgid "8c919a2f"
+msgstr "ТРИМАЙСЯ ВІД МЕНЕ ПОДАЛІ!"
+
+#: scrGetMessage:302
+msgid "1f6eac4f"
+msgstr "ОХОРОНА! ОХОРОНА!"
+
+#: scrGetMessage:304
+msgid "64b474f8"
+msgstr "ДИВІТЬСЯ... ПАНЕ..."
+
+#: scrGetMessage:305
+msgid "f250984e"
+msgstr "БУДЬ ЛАСКА НЕ ВБИВАЙТЕ МЕНЕ!"
+
+#: scrGetMessage:306
+msgid "208413ef"
+msgstr "БУДЬ ЛАСКА..."
+
+#: scrGetMessage:307
+msgid "5c07f383"
+msgstr "Я ЗРОБЛЮ ВСЕ ЩО ЗАВГОДНО!"
+
+#: scrGetMessage:315
+msgid "1fc9583e"
+msgstr "ЗАБИРАЙСЯ ЗВІДСИ ЯКЩО"
+
+#: scrGetMessage:316
+msgid "c57f8dc7"
+msgstr "НЕ ХОЧЕШ ЗДОХНУТИ!"
+
+#: scrGetMessage:319
+msgid "bb209099"
+msgstr "ГАРАЗД, БУДЕ ПО ТВОЄМУ!"
+
+#: scrGetMessage:330
+msgid "8532fe65"
+msgstr "ЦІКАВО"
+
+#: scrGetMessage:332
+msgid "815705ec"
+msgstr "ПН 87-Й ПРОВУЛОК, ГА?"
+
+#: scrGetMessage:334
+msgid "77ba2582"
+msgstr "ТО ОСЬ ДЕ"
+
+#: scrGetMessage:335
+msgid "de8d22f0"
+msgstr "ТИ ХОВАЄШСЯ..."
+
+#: scrGetMessage:343
+msgid "23a91c4c"
+msgstr "ТИ МАВ СВІЙ ШАНС"
+
+#: scrGetMessage:355
+msgid "dc3b985f"
+msgstr "ТИ ДУМАЄШ Я ТУПИЙ?"
+
+#: scrGetMessage:356
+msgid "96a3a955"
+msgstr "ГА? Я СХОЖИЙ НА ТУПОГО?"
+
+#: scrGetMessage:357
+msgid "19813a92"
+msgstr "Я ЗНАЮ ЩО ТИ МЕНІ НЕ"
+
+#: scrGetMessage:358
+msgid "c61f17e6"
+msgstr "ДОГОВОРЮЄШ..."
+
+#: scrGetMessage:359
+msgid "3721e0ce"
+msgstr "ТИ ВТЯГНУВ МЕНЕ"
+
+#: scrGetMessage:360
+msgid "845f889e"
+msgstr "В ЦЮ ХАЛЕПУ!"
+
+#: scrGetMessage:361
+msgid "308910c0"
+msgstr "ТИ КАЗАВ, ЩО БУДЕ"
+
+#: scrGetMessage:362
+msgid "41c9eb36"
+msgstr "ВЕСЕЛО, ЧИ НЕ ТАК?"
+
+#: scrGetMessage:363
+msgid "65cd5596"
+msgstr "ТА МЕНІ, БЛЯДЬ, НУДНО!"
+
+#: scrGetMessage:364
+msgid "5ec8d33c"
+msgstr "УСЕ, ЧУВАК, З МЕНЕ ДОСИТЬ!"
+
+#: scrGetMessage:365
+msgid "3903dea9"
+msgstr "Я ХОЧУ ВИЙТИ! І ТИ"
+
+#: scrGetMessage:366
+msgid "dec22e1a"
+msgstr "СКАЖЕШ МЕНІ ЯК!"
+
+#: scrGetMessage:367
+msgid "b995afd1"
+msgstr "ЦЯ ТУПА ГРА ЗАКІНЧИТЬСЯ"
+
+#: scrGetMessage:368
+msgid "23045340"
+msgstr "ЗАРАЗ, ТИ ЧУЄШ МЕНЕ?!?"
+
+#: scrGetMessage:377
+msgid "969b2942"
+msgstr "ДОБРЕ, ДОБРЕ!"
+
+#: scrGetMessage:378
+msgid "8169b4e1"
+msgstr "ЗАСПОКОЙСЯ, ЧУВАК!"
+
+#: scrGetMessage:379
+msgid "79798d5e"
+msgstr "ТИ НЕ УЯВЛЯЄШ"
+
+#: scrGetMessage:380
+msgid "005afa4c"
+msgstr "ЯКІ В МЕНЕ БУДУТЬ ПРОБЛЕМИ!"
+
+#: scrGetMessage:381
+msgid "fcd04954"
+msgstr "*ЗІТХАЄ*"
+
+#: scrGetMessage:383
+msgid "154ed606"
+msgstr "ОДИН ТИП ХОВАЄТЬСЯ В"
+
+#: scrGetMessage:384
+msgid "c364eeba"
+msgstr "'БЛАКИТНОМУ ДРАКОНІ'..."
+
+#: scrGetMessage:385
+msgid "df48f554"
+msgstr "КРИХІТНИЙ КИТАЙСЬКИЙ РЕСТОРАН"
+
+#: scrGetMessage:386
+msgid "252fa1a3"
+msgstr "У ЦЕНТРІ. ВІН ЗНАЄ БІЛЬШЕ."
+
+#: scrGetMessage:387
+msgid "bab0d472"
+msgstr "ТІЛЬКИ НЕ НАЗИВАЙ МОЄ ІМ'Я"
+
+#: scrGetMessage:388
+msgid "0de592e1"
+msgstr "НІКОМУ, ГАРАЗД?"
+
+#: scrGetMessage:389
+msgid "c00f4a6f"
+msgstr "Я І ТАК УЖЕ МАЙЖЕ ТРУП!"
+
+#: scrGetMessage:402
+msgid "1157ca6a"
+msgstr "СЛУХАЙ, ШМАРКАЧУ! МЕНІ"
+
+#: scrGetMessage:403
+msgid "7ab0269b"
+msgstr "ТРЕБА ДЕЩО ДІЗНАТИСЯ."
+
+#: scrGetMessage:404
+msgid "68f55ff4"
+msgstr "ТАК ЩО КРАЩЕ ВІДПОВІДАЙ"
+
+#: scrGetMessage:405
+msgid "7435c3df"
+msgstr "НА МОЇ ПИТАННЯ, ОКЕЙ?"
+
+#: scrGetMessage:406
+msgid "12538cb5"
+msgstr "ХТО ЦІ ЛЮДИ, ЯКІ ПРОДОВЖУЮТЬ"
+
+#: scrGetMessage:407
+msgid "8a8f6c43"
+msgstr "ЛИШАТИ МЕНІ ПОВІДОМЛЕННЯ?"
+
+#: scrGetMessage:408
+msgid "90e59581"
+msgstr "І НАВІТЬ НЕ ДУМАЙ МЕНІ"
+
+#: scrGetMessage:409
+msgid "1ea75085"
+msgstr "ТУТ ПИЗДІТИ, ЯСНО?"
+
+#: scrGetMessage:410
+msgid "8e5589c6"
+msgstr "Я БЕЗ ВАГАНЬ РОЗІРВУ"
+
+#: scrGetMessage:411
+msgid "1dd03b6c"
+msgstr "ТЕБЕ, ЯКЩО ДОВЕДЕТЬСЯ!"
+
+#: scrGetMessage:420
+msgid "3caab37e"
+msgstr "Я РОЗКАЖУ ВСЕ, ЩО ЗНАЮ!"
+
+#: scrGetMessage:421
+msgid "20dfca9b"
+msgstr "ТІЛЬКИ НЕ БИЙ МЕНЕ!"
+
+#: scrGetMessage:422
+msgid "59c63581"
+msgstr "Я НЕ МОЖУ СКАЗАТИ, ХТО"
+
+#: scrGetMessage:423
+msgid "49218889"
+msgstr "ТАМ УСІМ КЕРУЄ..."
+
+#: scrGetMessage:424
+msgid "864058da"
+msgstr "АЛЕ ВОНИ ЧЕРЕЗ PHONEHOM"
+
+#: scrGetMessage:425
+msgid "ce4dd264"
+msgstr "ЗАМІТАЮТЬ СВОЇ СЛІДИ."
+
+#: scrGetMessage:426
+msgid "aa87bae3"
+msgstr "Я ТІЛЬКИ ДОПОМІГ ЇМ НАЛАШТУВАТИ"
+
+#: scrGetMessage:427
+msgid "271b1a14"
+msgstr "ВСЕ НА СТАНЦІЇ."
+
+#: scrGetMessage:428
+msgid "4a0ccf0b"
+msgstr "ТОБІ ТРЕБА ЗЛАМАТИ ЇХНЮ"
+
+#: scrGetMessage:429
+msgid "6823fa38"
+msgstr "СИСТЕМУ, ЩОБ ЇХ ВИСТЕЖИТИ."
+
+#: scrGetMessage:430
+msgid "193d2f44"
+msgstr "Я ЗАЛІГ НА ДНО ЯК ТІЛЬКИ"
+
+#: scrGetMessage:431
+msgid "38da3a5c"
+msgstr "РОБОТУ БУЛО ЗРОБЛЕНО."
+
+#: scrGetMessage:432
+msgid "60f81c7c"
+msgstr "СХОЖЕ, У НИХ Є ЯКІСЬ СВОЇ"
+
+#: scrGetMessage:433
+msgid "533ae039"
+msgstr "ПОЛІТИЧНІ НАМІРИ..."
+
+#: scrGetMessage:434
+msgid "51aed6e0"
+msgstr "Я ДО СРАКИ ПЕРЕЛЯКАВСЯ!"
+
+#: scrGetMessage:436
+msgid "2f988715"
+msgstr "Я СПУСТИВ УСІ СВОЇ ГРОШІ"
+
+#: scrGetMessage:437
+msgid "39da08bf"
+msgstr "НА ЦЮ ЩУРЯЧУ НОРУ!"
+
+#: scrGetMessage:438
+msgid "acce7647"
+msgstr "ЦЕ ВСЕ ЩО Я МАЮ!"
+
+#: scrGetMessage:450
+msgid "ebed898b"
+msgstr "Доброго дня, це 'Рік' з"
+
+#: scrGetMessage:451
+msgid "7bfed1ea"
+msgstr "агентства нерухомості."
+
+#: scrGetMessage:452
+msgid "2fb474b3"
+msgstr "Сьогодні є показ квартири"
+
+#: scrGetMessage:453
+msgid "8b4655ba"
+msgstr "у центрі міста."
+
+#: scrGetMessage:454
+msgid "2d671dbb"
+msgstr "Це на Пд-Зх 121-й вул.,"
+
+#: scrGetMessage:455
+msgid "ca8d55d8"
+msgstr "кв. 35. Вхід вільний."
+
+#: scrGetMessage:456
+msgid "10291f36"
+msgstr "Просто зазирніть, коли"
+
+#: scrGetMessage:457
+msgid "00c09695"
+msgstr "будете мати час."
+
+#: scrGetMessage:471
+msgid "56ae372d"
+msgstr "Привіт, це 'Кейт' зі служби"
+
+#: scrGetMessage:472
+msgid "df5d99fc"
+msgstr "знайомств \"Гаряча лінія Маямі\"."
+
+#: scrGetMessage:473
+msgid "87ba67e4"
+msgstr "Ми організували для вас"
+
+#: scrGetMessage:474
+msgid "adeec4b6"
+msgstr "побачення на цей вечір."
+
+#: scrGetMessage:475
+msgid "8b32c300"
+msgstr "ВОНА БУДЕ ВАС ЧЕКАТИ НА"
+
+#: scrGetMessage:476
+msgid "8bf519ef"
+msgstr "ПД-ЗХ 53-МУ ПРОВУЛКУ."
+
+#: scrGetMessage:477
+msgid "eea72a09"
+msgstr "Як завжди, впевніться в тому"
+
+#: scrGetMessage:478
+msgid "108a4de3"
+msgstr "що ви одягнетесь у щось вишукане."
+
+#: scrGetMessage:488
+msgid "ba7e5711"
+msgstr "...ПОВІДОМЛЯЄТЬСЯ ПРО ЩЕ ОДНУ РІЗАНИНУ"
+
+#: scrGetMessage:489
+msgid "aaee2c6e"
+msgstr "НА ПН-ЗХ 184-Й ВУЛИЦІ..."
+
+#: scrGetMessage:490
+msgid "0670d73b"
+msgstr "...СЕРІЯ БАНДИТСЬКИХ НАПАДІВ"
+
+#: scrGetMessage:491
+msgid "a51ee04a"
+msgstr "ПО ВСЬОМУ МАЯМІ..."
+
+#: scrGetMessage:503
+msgid "1efc8ccf"
+msgstr "Доброго вечора!"
+
+#: scrGetMessage:504
+msgid "c0b5bc24"
+msgstr "З вами говорить 'Блейк'."
+
+#: scrGetMessage:505
+msgid "45691b91"
+msgstr "Маємо роботу для вас."
+
+#: scrGetMessage:506
+msgid "ae86c99e"
+msgstr "Там зникло світло..."
+
+#: scrGetMessage:507
+msgid "76a7dc42"
+msgstr "На Пн-Сх 24-й вул. Хочемо,"
+
+#: scrGetMessage:508
+msgid "668cd20f"
+msgstr "щоб ви подбали про це."
+
+#: scrGetMessage:509
+msgid "580a5655"
+msgstr "Ми вже посилали туди"
+
+#: scrGetMessage:510
+msgid "3c90880a"
+msgstr "декого раніше..."
+
+#: scrGetMessage:511
+msgid "541f7339"
+msgstr "Але схоже він не дуже добре"
+
+#: scrGetMessage:512
+msgid "10d14565"
+msgstr "впорався з роботою."
+
+#: scrGetMessage:513
+msgid "41a54626"
+msgstr "Вирушайте прямо зараз!"
+
+#: scrGetMessage:514
+msgid "5d961a79"
+msgstr "Там чекають на вас."
+
+#: scrGetMessage:515
+msgid "23c3ba55"
+msgstr "Дійте швидко і чисто!"
+
+#: scrGetMessage:524
+msgid "057e3a73"
+msgstr "...ЦІЄЇ НОЧІ НА ВІЛЛІ ЗНАЙШЛИ"
+
+#: scrGetMessage:525
+msgid "0f6d44a6"
+msgstr "МЕРТВИМ КІНОПРОДЮСЕРА..."
+
+#: scrGetMessage:526
+msgid "e7f7e086"
+msgstr "...НА ЗАПИСІ З КАМЕР ВИДНО"
+
+#: scrGetMessage:527
+msgid "3617596c"
+msgstr "НАПАДНИКА В МАСЦІ..."
+
+#: scrGetMessage:528
+msgid "a1f24f4d"
+msgstr "...НЕВІДОМУ ЖІНКУ"
+
+#: scrGetMessage:529
+msgid "d31a6988"
+msgstr "ВИКРАЛИ З МІСЦЯ ПОДІЇ..."
+
+#: scrGetMessage:556
+msgid "cc8e0663"
+msgstr "ЦЕ 'ДЕЙВ' ЗІ СЛУЖБИ ДЕЗІНСЕКЦІЇ"
+
+#: scrGetMessage:557
+msgid "60e5c933"
+msgstr "МАЯМІ. ВИ НАМ ПОТРІБНІ."
+
+#: scrGetMessage:558
+msgid "71903254"
+msgstr "КЛІЄНТ НА ПД-ЗХ 104-Й ВУЛ."
+
+#: scrGetMessage:559
+msgid "23680207"
+msgstr "МАЄ ПРОБЛЕМИ ЗІ ШКІДНИКАМИ"
+
+#: scrGetMessage:560
+msgid "0c36a1bb"
+msgstr "ПОСТАРАЙТЕСЯ ЦЕ ВЛАДНАТИ ЯКОМОГА"
+
+#: scrGetMessage:561
+msgid "14a36c8c"
+msgstr "ШВИДШЕ."
+
+#: scrGetMessage:562
+msgid "e8b3db5e"
+msgstr "ХТОСЬ ІНШИЙ ПРИБЕРЕ ЗА ВАМИ,"
+
+#: scrGetMessage:563
+msgid "5326f135"
+msgstr "ПІСЛЯ ТОГО ЯК ВИ ПІДЕТЕ."
+
+#: scrGetMessage:564
+msgid "fdf18cf8"
+msgstr "Впевніться що ви не потурбуєте"
+
+#: scrGetMessage:565
+msgid "0f2518ae"
+msgstr "нікого з сусідів."
+
+#: scrGetMessage:574
+msgid "dfaa9c7b"
+msgstr "...ВИБУХ БОМБИ ЧУЛИ АЖ У"
+
+#: scrGetMessage:575
+msgid "99311e1a"
+msgstr "ЦЕНТРІ МІСТА..."
+
+#: scrGetMessage:576
+msgid "15b5b50f"
+msgstr "...КІЛЬКІСТЬ ЖЕРТВ НЕВІДОМА."
+
+#: scrGetMessage:577
+msgid "da9a2c4d"
+msgstr "ОБВУГЛЕНІ РЕШТКИ..."
+
+#: scrGetMessage:578
+msgid "6cf88d82"
+msgstr "...КІЛЬКОХ ПІДОЗРЮВАНИХ У"
+
+#: scrGetMessage:579
+msgid "b8061af1"
+msgstr "МАСКАХ БАЧИЛИ НА..."
+
+#: scrGetMessage:588
+msgid "e5fa7ab4"
+msgstr "Привіт, це 'Дон' з готелю"
+
+#: scrGetMessage:589
+msgid "2a5c459c"
+msgstr "'Blue', ви потрібні ввечері!"
+
+#: scrGetMessage:590
+msgid "02d80a3d"
+msgstr "Адміністратор пішов додому"
+
+#: scrGetMessage:591
+msgid "2237ea51"
+msgstr "через проблеми зі шлунком..."
+
+#: scrGetMessage:592
+msgid "ecbfaba9"
+msgstr "І ми маємо сьогодні прийняти"
+
+#: scrGetMessage:593
+msgid "b6dbe499"
+msgstr "декілька VIP-гостей!"
+
+#: scrGetMessage:594
+msgid "000bfaad"
+msgstr "Забезпечте їм чудовий"
+
+#: scrGetMessage:595
+msgid "76351e73"
+msgstr "відпочинок..."
+
+#: scrGetMessage:596
+msgid "92cc5c2b"
+msgstr "Це буде ваш головний"
+
+#: scrGetMessage:597
+msgid "09b2ff1e"
+msgstr "пріоритет на цей вечір!"
+
+#: scrGetMessage:598
+msgid "545225c4"
+msgstr "А тепер рушайте!"
+
+#: scrGetMessage:606
+msgid "fa0fb363"
+msgstr "...ВБИВСТВА В МАСКАХ ПРОДОВЖУЮТЬСЯ."
+
+#: scrGetMessage:607
+msgid "e21ec8fc"
+msgstr "ЦІЄЇ НОЧІ ЗНАЙШЛИ ДЕСЯТКИ ТІЛ..."
+
+#: scrGetMessage:608
+msgid "41bd8c08"
+msgstr "...ЗНОВУ Ж ТАКИ ЗВ'ЯЗКИ З"
+
+#: scrGetMessage:609
+msgid "c77b6b9f"
+msgstr "МІСЦЕВОЮ РОСІЙСЬКОЮ МАФІЄЮ..."
+
+#: scrGetMessage:610
+msgid "bfb1c810"
+msgstr "...ПОЛІЦІЯ ВІДКИДАЄ ЗАЯВИ ПРО"
+
+#: scrGetMessage:611
+msgid "1dfd910c"
+msgstr "ОРГАНІЗОВАНИЙ САМОСУД..."
+
+#: scrGetMessage:617
+msgid "55e5b52a"
+msgstr "...МЕР МАЯМІ ПРОПОНУЄ"
+
+#: scrGetMessage:618
+msgid "7de69deb"
+msgstr "ВВЕСТИ КОМЕНДАНТСЬКУ ГОДИНУ..."
+
+#: scrGetMessage:619
+msgid "4c6d444e"
+msgstr "...'У НАС ФАКТИЧНО ВЖЕ ДІЄ"
+
+#: scrGetMessage:620
+msgid "3760380a"
+msgstr "НАДЗВИЧАЙНИЙ СТАН'..."
+
+#: scrGetMessage:630
+msgid "000fee47"
+msgstr "Це 'Гаррі' з адміністрації."
+
+#: scrGetMessage:631
+msgid "342c7b64"
+msgstr "Виникла проблема!"
+
+#: scrGetMessage:632
+msgid "4a71de90"
+msgstr "Там суцільний безлад у домі"
+
+#: scrGetMessage:633
+msgid "abca5848"
+msgstr "на Пд-Сх 122-й вул.!"
+
+#: scrGetMessage:634
+msgid "5ea1ce98"
+msgstr "У одного з мешканців прорвало"
+
+#: scrGetMessage:635
+msgid "fdf206df"
+msgstr "трубу, все залило водою!"
+
+#: scrGetMessage:636
+msgid "75622722"
+msgstr "Скоро будинок"
+
+#: scrGetMessage:637
+msgid "cbdc102a"
+msgstr "повністю затопить..."
+
+#: scrGetMessage:638
+msgid "b4e5c05d"
+msgstr "Надіюся що в тебе вийде розібратися"
+
+#: scrGetMessage:639
+msgid "46d3c944"
+msgstr "з цим лайном якнайшвидше!"
+
+#: scrGetMessage:640
+msgid "73f01fc6"
+msgstr "І не жалій швабри!"
+
+#: scrGetMessage:648
+msgid "46e657ed"
+msgstr "...СТРІЛЯНИНА В ГОТЕЛІ 'BLUE'"
+
+#: scrGetMessage:649
+msgid "6aafa726"
+msgstr "ВЧОРА ВВЕЧЕРІ..."
+
+#: scrGetMessage:650
+msgid "96db6c28"
+msgstr "...ТРОЄ ПОЛІТИКІВ"
+
+#: scrGetMessage:651
+msgid "a781a444"
+msgstr "СЕРЕД ЗАГИБЛИХ..."
+
+#: scrGetMessage:652
+msgid "6a03d97e"
+msgstr "...ТЯЖКИЙ УДАР ПО"
+
+#: scrGetMessage:653
+msgid "98d2ee87"
+msgstr "РОСІЙСЬКО-АМЕРИКАНСЬКІЙ КОАЛІЦІЇ..."
+
+#: scrGetMessage:654
+msgid "72c2aca9"
+msgstr "...ДЕКІЛЬКА ЖЕРТВ ПОВ'ЯЗАНІ З"
+
+#: scrGetMessage:655
+msgid "7a3704dc"
+msgstr "КРИМІНАЛЬНОЮ МЕРЕЖЕЮ..."
+
+#: scrGetMessage:667
+msgid "8199c5a2"
+msgstr "Це 'Томас' із метадонової"
+
+#: scrGetMessage:668
+msgid "f09ed6b4"
+msgstr "клініки."
+
+#: scrGetMessage:669
+msgid "e0357605"
+msgstr "Ми призначили вам коротку"
+
+#: scrGetMessage:670
+msgid "4e14ac23"
+msgstr "зустріч сьогодні вночі."
+
+#: scrGetMessage:671
+msgid "7b049fbd"
+msgstr "Ми на Пн-Зх 184-й вул.,"
+
+#: scrGetMessage:672
+msgid "5c53ef9e"
+msgstr "кв. 105. І не хвилюйтесь..."
+
+#: scrGetMessage:673
+msgid "9782619f"
+msgstr "Ми знаємо, як важлива конфіденційність"
+
+#: scrGetMessage:674
+msgid "36ca5f9c"
+msgstr "для наших клієнтів."
+
+#: scrGetMessage:683
+msgid "5461d0b2"
+msgstr "...ШІСТЬ ТРУПІВ ЗНАЙДЕНО"
+
+#: scrGetMessage:684
+msgid "a6c9df8e"
+msgstr "НА Сх 7-й вул..."
+
+#: scrGetMessage:685
+msgid "339b9457"
+msgstr "...ПОЛІЦІЯ ПІДОЗРЮЄ ЗВ'ЯЗОК"
+
+#: scrGetMessage:686
+msgid "65029697"
+msgstr "З НАРКОТОРГІВЛЕЮ..."
+
+#: scrGetMessage:692
+msgid "c2b2683e"
+msgstr "...СВІДОК ПОВІДОМЛЯЄ, ЩО БАЧИВ"
+
+#: scrGetMessage:693
+msgid "0219ce10"
+msgstr "ЯК МОНСТР ПОКИДАЄ МІСЦЕ ПОДІЇ..."
+
+#: scrGetMessage:702
+msgid "d43dca37"
+msgstr "Доброго дня, це 'Томас'"
+
+#: scrGetMessage:703
+msgid "a24c4ceb"
+msgstr "з 'ЦЕНТРУ РЕЛАКСАЦІЇ'."
+
+#: scrGetMessage:704
+msgid "95155cb2"
+msgstr "Потрібно щоб цієї ночі"
+
+#: scrGetMessage:705
+msgid "b7f1464a"
+msgstr "ви підмінили людину на рецепції."
+
+#: scrGetMessage:706
+msgid "6be7217b"
+msgstr "Один із наших працівників"
+
+#: scrGetMessage:707
+msgid "00f8bf99"
+msgstr "'взяв лікарняний'."
+
+#: scrGetMessage:708
+msgid "d84bf1cd"
+msgstr "Вдягніть щось доречне"
+
+#: scrGetMessage:709
+msgid "addce26b"
+msgstr "та стримане."
+
+#: scrGetMessage:722
+msgid "90ab149f"
+msgstr "Привіт, це 'Пет' із 'Клубу'."
+
+#: scrGetMessage:723
+msgid "d4241fe8"
+msgstr "Хочемо щоб ви стали нашим діджеєм"
+
+#: scrGetMessage:724
+msgid "32030cbd"
+msgstr "сьогодні вночі. МОЖЕТЕ СТАВИТИ БУДЬ-ЯКУ МУЗИКУ,"
+
+#: scrGetMessage:725
+msgid "81bd602c"
+msgstr "ЯКУ ЗАБАЖАЄТЕ."
+
+#: scrGetMessage:726
+msgid "4dc08188"
+msgstr "ПИВО ЗА РАХУНОК ЗАКЛАДУ!"
+
+#: scrGetMessage:728
+msgid "d83c15df"
+msgstr "Ми на Пн-Сх 24-й вул., 212."
+
+#: scrGetMessage:729
+msgid "13572e75"
+msgstr "Одягайтесь на всі сто! Побачимось..."
+
+#: scrGetMessage:741
+msgid "3c31594e"
+msgstr "Це 'Джим' з"
+
+#: scrGetMessage:742
+msgid "ad146a48"
+msgstr "'офісу'... *КХМ*"
+
+#: scrGetMessage:743
+msgid "b853b803"
+msgstr "Просто хотів нагадати,"
+
+#: scrGetMessage:744
+msgid "143b20a5"
+msgstr "що ваш 'звіт' треба здати"
+
+#: scrGetMessage:745
+msgid "c0c99c23"
+msgstr "до завтрашнього ранку. Щоб він"
+
+#: scrGetMessage:746
+msgid "64a40743"
+msgstr "був на моєму столі до восьмої."
+
+#: scrGetMessage:747
+msgid "363c3fbd"
+msgstr "Адреса: Пд-Сх вул., 312,"
+
+#: scrGetMessage:748
+msgid "f72b8292"
+msgstr "якщо раптом забули..."
+
+#: scrGetMessage:752
+msgid "a92e38ec"
+msgstr "*КЛАЦ-КЛАЦ*"
+
+#: scrGetMessage:753
+msgid "909d1387"
+msgstr "*КЛАЦ* *КЛАЦ*"
+
+#: scrGetMessage:757
+msgid "bdb338f7"
+msgstr "*КЛАЦ* *КЛАЦ* *КЛАЦ*"
+
+#: scrGetMessage:768
+msgid "e0655d01"
+msgstr "Щезни з моїх очей,"
+
+#: scrGetMessage:769
+msgid "19d1ed43"
+msgstr "вилупку!"
+
+#: scrGetMessage:781
+msgid "81c811ee"
+msgstr "О, а ось і ти!"
+
+#: scrGetMessage:783
+msgid "2bcd9468"
+msgstr "А я вже думав, коли ж"
+
+#: scrGetMessage:784
+msgid "4b6fffc7"
+msgstr "ти повернешся."
+
+#: scrGetMessage:785
+msgid "5f858f7c"
+msgstr "Що ж, тоді давай"
+
+#: scrGetMessage:786
+msgid "b8ad4a8e"
+msgstr "покінчимо з цим..."
+
+#: scrGetMessage:806
+msgid "3acbd86b"
+msgstr "Я здаюся! Ти виграв!"
+
+#: scrGetMessage:823
+msgid "54af87a2"
+msgstr "А ХТО ЦЕ В НАС ТУТ?"
+
+#: scrGetMessage:825
+msgid "7ea36d86"
+msgstr "О, ТИ НЕ ЗНАЄШ,"
+
+#: scrGetMessage:826
+msgid "27ff670f"
+msgstr "ХТО ТИ ТАКИЙ..?"
+
+#: scrGetMessage:827
+msgid "8805fd3b"
+msgstr "МОЖЛИВО НАМ ТРЕБА ЦЕ"
+
+#: scrGetMessage:828
+msgid "1623f737"
+msgstr "ЗАЛИШИТИ ЯК Є?"
+
+#: scrGetMessage:838
+msgid "0087207d"
+msgstr "АЛЕ Я ТЕБЕ ЗНАЮ."
+
+#: scrGetMessage:840
+msgid "be59584a"
+msgstr "Глянь на моє лице."
+
+#: scrGetMessage:841
+msgid "805daa26"
+msgstr "МИ БАЧИЛИСЯ РАНІШЕ..."
+
+#: scrGetMessage:842
+msgid "5e621509"
+msgstr "ХІБА НІ?"
+
+#: scrGetMessage:853
+msgid "7f725559"
+msgstr "Я тебе не знаю!"
+
+#: scrGetMessage:855
+msgid "81fec30b"
+msgstr "Чому ти тут?"
+
+#: scrGetMessage:857
+msgid "58e9da37"
+msgstr "Я тебе сюди"
+
+#: scrGetMessage:858
+msgid "3f0925e6"
+msgstr "не кликав!"
+
+#: scrGetMessage:868
+msgid "19241f8f"
+msgstr "Ти дійсно хочеш, щоб я"
+
+#: scrGetMessage:869
+msgid "c796c5fa"
+msgstr "тобі показав, хто ти такий?"
+
+#: scrGetMessage:870
+msgid "ef516a4a"
+msgstr "Пізнати себе - означає"
+
+#: scrGetMessage:871
+msgid "be427520"
+msgstr "визнати свої вчинки."
+
+#: scrGetMessage:872
+msgid "b35caf2e"
+msgstr "Останнім часом ти накоїв"
+
+#: scrGetMessage:873
+msgid "e8cf926d"
+msgstr "деяких жахливих речей..."
+
+#: scrGetMessage:884
+msgid "f060eae6"
+msgstr "Ти не пам'ятаєш  мене?"
+
+#: scrGetMessage:885
+msgid "37e3216b"
+msgstr "Дам тобі підказку..."
+
+#: scrGetMessage:886
+msgid "6530111d"
+msgstr "Тобі про щось говорить"
+
+#: scrGetMessage:887
+msgid "8270c920"
+msgstr "третє квітня?"
+
+#: scrGetMessage:888
+msgid "aa8e0d85"
+msgstr "Здається, саме в той день"
+
+#: scrGetMessage:889
+msgid "ea83c4b9"
+msgstr "була наша перша зустріч."
+
+#: scrGetMessage:890
+msgid "8325565b"
+msgstr "Виглядаєш, наче"
+
+#: scrGetMessage:891
+msgid "6edd81c0"
+msgstr "ти почав щось пригадувати..."
+
+#: scrGetMessage:909
+msgid "bda871e8"
+msgstr "О, це знову ти..."
+
+#: scrGetMessage:911
+msgid "8b7959da"
+msgstr "Схоже, ти не марнував час"
+
+#: scrGetMessage:912
+msgid "feaa5352"
+msgstr "від нашої останньої зустрічі."
+
+#: scrGetMessage:922
+msgid "463a7b2c"
+msgstr "Бачу, ти мене вже згадав."
+
+#: scrGetMessage:923
+msgid "216c848f"
+msgstr "Чи не так?"
+
+#: scrGetMessage:924
+msgid "f00c02d6"
+msgstr "Але ти все ще не знаєш,"
+
+#: scrGetMessage:925
+msgid "d344bf18"
+msgstr "хто я такий."
+
+#: scrGetMessage:926
+msgid "a578cf21"
+msgstr "Ти навіть не знаєш, хто"
+
+#: scrGetMessage:927
+msgid "7c6b5085"
+msgstr "нас познайомив, правда?"
+
+#: scrGetMessage:937
+msgid "78f701d3"
+msgstr "Навіщо ти сюди повернувся?"
+
+#: scrGetMessage:939
+msgid "b585e86c"
+msgstr "Ти не дуже хороша людина,"
+
+#: scrGetMessage:940
+msgid "c9eeb173"
+msgstr "еге ж?"
+
+#: scrGetMessage:941
+msgid "975e8315"
+msgstr "Ти мені огидний!"
+
+#: scrGetMessage:952
+msgid "e66cbd97"
+msgstr "Картина вже починає"
+
+#: scrGetMessage:953
+msgid "aa916738"
+msgstr "складатися..."
+
+#: scrGetMessage:954
+msgid "e7f567cd"
+msgstr "Цікаво, чи вона достовірна."
+
+#: scrGetMessage:956
+msgid "1f1551c4"
+msgstr "Здається, деякі елементи"
+
+#: scrGetMessage:957
+msgid "00b37477"
+msgstr "не підходять."
+
+#: scrGetMessage:958
+msgid "285f3e41"
+msgstr "Або, можливо мені просто"
+
+#: scrGetMessage:959
+msgid "80087c87"
+msgstr "не подобається як вона виглядає."
+
+#: scrGetMessage:970
+msgid "49796078"
+msgstr "Я думаю, наш час вийшов..."
+
+#: scrGetMessage:971
+msgid "32236392"
+msgstr "Але ми ще зустрінемося."
+
+#: scrGetMessage:972
+msgid "1ebf4139"
+msgstr "Перш ніж підеш, ось тобі"
+
+#: scrGetMessage:973
+msgid "b49eadbb"
+msgstr "чотири питання на роздуми."
+
+#: scrGetMessage:974
+msgid "2eb503e8"
+msgstr "Питання номер один:"
+
+#: scrGetMessage:976
+msgid "7e71b957"
+msgstr "Чи тобі подобається "
+
+#: scrGetMessage:977
+msgid "cf206143"
+msgstr "завдавати болю іншим?"
+
+#: scrGetMessage:978
+msgid "9ff9f886"
+msgstr "Питання номер два:"
+
+#: scrGetMessage:980
+msgid "32e2b487"
+msgstr "Хто залишає повідомлення"
+
+#: scrGetMessage:981
+msgid "315d8a99"
+msgstr "на твоєму автовідповідачі?"
+
+#: scrGetMessage:982
+msgid "3edf92a0"
+msgstr "Питання номер три:"
+
+#: scrGetMessage:984
+msgid "2dbcf5e8"
+msgstr "Де ти зараз?"
+
+#: scrGetMessage:986
+msgid "2137bb8f"
+msgstr "І останнє питання:"
+
+#: scrGetMessage:988
+msgid "ab601d66"
+msgstr "Чому ми ведемо"
+
+#: scrGetMessage:989
+msgid "4ea3597b"
+msgstr "цю розмову?"
+
+#: scrGetMessage:990
+msgid "3bbe160c"
+msgstr "На цьому поки все."
+
+#: scrGetMessage:991
+msgid "12e02e64"
+msgstr "Побачимося..."
+
+#: scrGetMessage:1010
+msgid "a60b229c"
+msgstr "Що ж, ти повернувся?"
+
+#: scrGetMessage:1012
+msgid "bf941af5"
+msgstr "Як ти почуваєшся?"
+
+#: scrGetMessage:1013
+msgid "9e97a44a"
+msgstr "Виглядаєш хворим..."
+
+#: scrGetMessage:1014
+msgid "40ca2694"
+msgstr "Може, тобі слід піти"
+
+#: scrGetMessage:1015
+msgid "0dc00278"
+msgstr "до лікаря?"
+
+#: scrGetMessage:1025
+msgid "e3bbd49c"
+msgstr "Я ж казав більше"
+
+#: scrGetMessage:1026
+msgid "c9fd506b"
+msgstr "не повертатися сюди!"
+
+#: scrGetMessage:1027
+msgid "e73f9601"
+msgstr "Бачу, що моя думка про тебе"
+
+#: scrGetMessage:1028
+msgid "4910d5df"
+msgstr "не має значення..."
+
+#: scrGetMessage:1029
+msgid "ae2695c6"
+msgstr "Якщо ти все ж приходиш"
+
+#: scrGetMessage:1030
+msgid "1d2b6414"
+msgstr "сюди, виходить піти маю я!"
+
+#: scrGetMessage:1041
+msgid "a9dc0d5c"
+msgstr "Чи ти думав над тим, про"
+
+#: scrGetMessage:1042
+msgid "de79f45f"
+msgstr "що я тебе питав минулого разу?"
+
+#: scrGetMessage:1043
+msgid "ba5b6710"
+msgstr "Я тут не для того щоб"
+
+#: scrGetMessage:1044
+msgid "f085d104"
+msgstr "давати тобі відповіді..."
+
+#: scrGetMessage:1045
+msgid "e4e096a6"
+msgstr "Питання - це все що я можу"
+
+#: scrGetMessage:1046
+msgid "f18aa007"
+msgstr "запропонувати такому як ти."
+
+#: scrGetMessage:1056
+msgid "f30cb2a6"
+msgstr "Якщо почуваєшся недобре,"
+
+#: scrGetMessage:1057
+msgid "1ccfd9d4"
+msgstr "можливо тобі варто відпочити?"
+
+#: scrGetMessage:1058
+msgid "dd71265f"
+msgstr "Деякі речі виходять найкраще,"
+
+#: scrGetMessage:1059
+msgid "9025a440"
+msgstr "коли не надто стараєшся."
+
+#: scrGetMessage:1060
+msgid "dab20e56"
+msgstr "Хай там хто ти є, та"
+
+#: scrGetMessage:1061
+msgid "1bd9f542"
+msgstr "надто важка ноша..."
+
+#: scrGetMessage:1062
+msgid "590ea1d3"
+msgstr "неминуче призводить до"
+
+#: scrGetMessage:1063
+msgid "139ee9c6"
+msgstr "руйнування всього."
+
+#: scrGetMessage:1075
+msgid "befe922e"
+msgstr "Наша наступна зустріч"
+
+#: scrGetMessage:1076
+msgid "3b87c0c1"
+msgstr "стане останньою."
+
+#: scrGetMessage:1077
+msgid "33439d24"
+msgstr "Я бачу це по твоїх очах."
+
+#: scrGetMessage:1079
+msgid "6de611a3"
+msgstr "Перш ніж ти підеш, я залишу"
+
+#: scrGetMessage:1080
+msgid "3dbe939f"
+msgstr "для тебе три передбачення..."
+
+#: scrGetMessage:1081
+msgid "f15d4ddd"
+msgstr "'Хтось із твоїх знайомих не той,"
+
+#: scrGetMessage:1082
+msgid "f9006e36"
+msgstr "ким ти його вважаєш.'"
+
+#: scrGetMessage:1083
+msgid "f634d82a"
+msgstr "'Скоро дещо заберуть"
+
+#: scrGetMessage:1084
+msgid "8b910160"
+msgstr "від тебе.'"
+
+#: scrGetMessage:1085
+msgid "a93ab383"
+msgstr "'21 липня ти прокинешся"
+
+#: scrGetMessage:1086
+msgid "c41682a5"
+msgstr "в більшому домі'"
+
+#: scrGetMessage:1087
+msgid "7d782ec3"
+msgstr "Це все."
+
+#: scrGetMessage:1101
+msgid "22d902f5"
+msgstr "Схоже, тепер залишилися"
+
+#: scrGetMessage:1102
+msgid "c61c2344"
+msgstr "тільки ти і я..."
+
+#: scrGetMessage:1103
+msgid "8d4d60fa"
+msgstr "Певен, ти вже знаєш,"
+
+#: scrGetMessage:1104
+msgid "b0340f58"
+msgstr "що добром це не скінчиться."
+
+#: scrGetMessage:1105
+msgid "18ecff1a"
+msgstr "Скоро ти залишишся один."
+
+#: scrGetMessage:1106
+msgid "c42cf775"
+msgstr "Але це нормально."
+
+#: scrGetMessage:1107
+msgid "a0a4f9b2"
+msgstr "Перед тим як попрощаємось, я"
+
+#: scrGetMessage:1108
+msgid "ae64e318"
+msgstr "відкрию тобі таємницю..."
+
+#: scrGetMessage:1109
+msgid "3b6d939c"
+msgstr "Усе, що ти робитимеш далі,"
+
+#: scrGetMessage:1110
+msgid "284c037f"
+msgstr "не матиме жодного сенсу."
+
+#: scrGetMessage:1111
+msgid "337ba656"
+msgstr "Тобі ніколи не побачити"
+
+#: scrGetMessage:1112
+msgid "51fd714c"
+msgstr "усієї картини..."
+
+#: scrGetMessage:1113
+msgid "03981ab9"
+msgstr "І це все - твоя провина."
+
+#: scrGetMessage:1115
+msgid "98245d98"
+msgstr "Тепер, настав час"
+
+#: scrGetMessage:1116
+msgid "dbebb214"
+msgstr "тобі піти."
+
+#: scrGetMessage:1117
+msgid "6fed1a83"
+msgstr "Там, через коридор, на тебе"
+
+#: scrGetMessage:1118
+msgid "f2fe5925"
+msgstr "чекає тепле ліжко..."
+
+#: scrGetMessage:1119
+msgid "d6b2ee3c"
+msgstr "І на вигляд тобі не"
+
+#: scrGetMessage:1120
+msgid "c8eab7f7"
+msgstr "завадить трохи відпочити."
+
+#: scrGetMessage:1132
+msgid "5886272f"
+msgstr "СТАЛАСЯ НЕВЕЛИКА"
+
+#: scrGetMessage:1133
+msgid "fb165f20"
+msgstr "ЗМІНА ПЛАНІВ..."
+
+#: scrGetMessage:1134
+msgid "58606ccb"
+msgstr "У НАС ТУТ ЖАРТІВНИК НА ЛІНІЇ"
+
+#: scrGetMessage:1135
+msgid "b3b3bd62"
+msgstr "У ТЕЛЕФОННІЙ КОМПАНІЇ."
+
+#: scrGetMessage:1136
+msgid "3ca8a54c"
+msgstr "ЧОМУ Б ТОБІ НЕ ПОЇХАТИ"
+
+#: scrGetMessage:1137
+msgid "0e9a1949"
+msgstr "ТУДИ Й СПРОБУВАТИ..."
+
+#: scrGetMessage:1138
+msgid "45a5cc4f"
+msgstr "'НАРОЗУМИТИ' ЙОГО."
+
+#: scrGetMessage:1139
+msgid "cc4b0d51"
+msgstr "ТИ РОЗУМІЄШ ПРО ЩО Я."
+
+#: scrGetMessage:1140
+msgid "ec7b2b3e"
+msgstr "ПН-ЗХ 342-А ВУЛ. ВИРУШАЙ ТУДИ"
+
+#: scrGetMessage:1141
+msgid "2cb95951"
+msgstr "НЕГАЙНО! ТИСНИ НА ГАЗ."
+
+#: scrGetMessage:1153
+msgid "562d64a9"
+msgstr "Я ЗРОБЛЮ З ТЕБЕ М'ЯСО!"
+
+#: scrGetMessage:1161
+msgid "24be2097"
+msgstr "ЦЕ... ЦЬОГО НЕ"
+
+#: scrGetMessage:1162
+msgid "11cda17b"
+msgstr "МОЖЕ БУТИ..."
+
+#: scrGetMessage:1163
+msgid "13d76df2"
+msgstr "ВОНО НЕ МОЖЕ ЗАКІНЧИТИСЬ ЗАРАЗ."
+
+#: scrGetMessage:1164
+msgid "443493ab"
+msgstr "ТІЛЬКИ НЕ ТАК..."
+
+#: scrGetMessage:1176
+msgid "c3d2d53b"
+msgstr "Дивись, чувак, я не хочу"
+
+#: scrGetMessage:1177
+msgid "a9c534dd"
+msgstr "мати ніяких проблем..."
+
+#: scrGetMessage:1178
+msgid "be708106"
+msgstr "Сейф відкритий, просто візьми"
+
+#: scrGetMessage:1179
+msgid "d56de8ef"
+msgstr "все, що хочеш, і йди."
+
+#: scrGetMessage:1182
+msgid "691a52ec"
+msgstr "СЛУХАЙ, Я НЕ ВЛАСНИК,"
+
+#: scrGetMessage:1183
+msgid "134b46e1"
+msgstr "ЙОГО ТУТ НЕМАЄ..."
+
+#: scrGetMessage:1184
+msgid "0cbfa6f3"
+msgstr "Я ТІЛЬКИ КЕРУЮ КЛУБОМ!"
+
+#: scrGetMessage:1185
+msgid "4cb30e9c"
+msgstr "ДАВАЙ ВИРІШИМО ЦЕ ЦИВІЛІЗОВАНО!"
+
+#: scrGetMessage:1192
+msgid "09593657"
+msgstr "ДОБРЕ! ДОБРЕ!"
+
+#: scrGetMessage:1193
+msgid "6d8f5bd8"
+msgstr "Я СКАЖУ ТОБІ ЙОГО АДРЕСУ!"
+
+#: scrGetMessage:1194
+msgid "42b567dd"
+msgstr "ТІЛЬКИ... ПРОШУ, НЕ"
+
+#: scrGetMessage:1195
+msgid "caadccc1"
+msgstr "ЧІПАЙ МЕНЕ, ОКЕЙ?"
+
+#: scrGetMessage:1196
+msgid "f5189b17"
+msgstr "ВІН НА ПН-СХ 114-МУ ПРОВУЛКУ."
+
+#: scrGetMessage:1197
+msgid "14a6fd0e"
+msgstr "ПРОШУ, ПРОСТО ЙДИ, ОКЕЙ?"
+
+#: scrGetMessage:1207
+msgid "ea1cce4b"
+msgstr "Здоров, чувак!"
+
+#: scrGetMessage:1208
+msgid "a8e66835"
+msgstr "Давно тебе не бачив."
+
+#: scrGetMessage:1209
+msgid "20e3f43d"
+msgstr "Вже думав, що з тобою могло"
+
+#: scrGetMessage:1210
+msgid "bbb2acb8"
+msgstr "щось трапитися."
+
+#: scrGetMessage:1211
+msgid "a096936c"
+msgstr "Ти був сам не свій"
+
+#: scrGetMessage:1212
+msgid "2e738f2e"
+msgstr "через втрату своєї дівчини."
+
+#: scrGetMessage:1213
+msgid "2b85966d"
+msgstr "Не пам'ятаю, щоб я бачив"
+
+#: scrGetMessage:1214
+msgid "83ba306f"
+msgstr "тебе після того..."
+
+#: scrGetMessage:1217
+msgid "dbde7c32"
+msgstr "Може, поговоримо про"
+
+#: scrGetMessage:1218
+msgid "cb8f81df"
+msgstr "щось інше..."
+
+#: scrGetMessage:1219
+msgid "448bf37b"
+msgstr "То що, зайшов перекусити"
+
+#: scrGetMessage:1220
+msgid "bb42bd83"
+msgstr "серед ночі, га?"
+
+#: scrGetMessage:1221
+msgid "0945e84d"
+msgstr "Оу, та не парся про це."
+
+#: scrGetMessage:1222
+msgid "ce872ea6"
+msgstr "За рахунок закладу..."
+
+#: scrGetMessage:1223
+msgid "8e0849ac"
+msgstr "Радий був бачити!"
+
+#: scrGetMessage:1224
+msgid "ee884b5e"
+msgstr "Гарної тобі ночі!"
+
+#: scrGetMessage:1234
+msgid "3c73df4b"
+msgstr "Вітаю, ласкаво просимо!"
+
+#: scrGetMessage:1236
+msgid "e1e0105a"
+msgstr "О, можеш не замовляти,"
+
+#: scrGetMessage:1237
+msgid "3ebaa088"
+msgstr "твоя піца вже готова."
+
+#: scrGetMessage:1238
+msgid "47fa7379"
+msgstr "Було відчуття, що ти вже"
+
+#: scrGetMessage:1239
+msgid "41f407d0"
+msgstr "йдеш сюди, хех..."
+
+#: scrGetMessage:1240
+msgid "65ad2be3"
+msgstr "Що ж, поки лишимо"
+
+#: scrGetMessage:1241
+msgid "ebad31b2"
+msgstr "все як є, добре?"
+
+#: scrGetMessage:1242
+msgid "b2ae63f3"
+msgstr "За оплату не переймайся,"
+
+#: scrGetMessage:1243
+msgid "2d311593"
+msgstr "за рахунок закладу!"
+
+#: scrGetMessage:1253
+msgid "4b0b2d3a"
+msgstr "Гей чувак!"
+
+#: scrGetMessage:1254
+msgid "c012d3f4"
+msgstr "Радий знову тебе бачити!"
+
+#: scrGetMessage:1255
+msgid "45025cbd"
+msgstr "Ти чув про 'різанину'"
+
+#: scrGetMessage:1256
+msgid "18fbb35c"
+msgstr "кілька ночей тому?"
+
+#: scrGetMessage:1257
+msgid "53100a78"
+msgstr "Кажуть, там купа русні."
+
+#: scrGetMessage:1258
+msgid "f8be66bd"
+msgstr "Як на мене, невелика втрата!"
+
+#: scrGetMessage:1259
+msgid "bbc8c1ee"
+msgstr "Кажуть, це зробив якийсь"
+
+#: scrGetMessage:1260
+msgid "e5b41657"
+msgstr "маніяк у гумовій масці!"
+
+#: scrGetMessage:1261
+msgid "f45f328b"
+msgstr "Звучить як сцена прямо"
+
+#: scrGetMessage:1262
+msgid "3d6d4def"
+msgstr "з якогось слешера, хех!"
+
+#: scrGetMessage:1263
+msgid "ecc2cec8"
+msgstr "До речі, в мене є ідеальний"
+
+#: scrGetMessage:1264
+msgid "1bb25dea"
+msgstr "фільм для тебе!"
+
+#: scrGetMessage:1265
+msgid "6a848f27"
+msgstr "Отой, на столі..."
+
+#: scrGetMessage:1266
+msgid "65229efd"
+msgstr "Та бери! За рахунок закладу."
+
+#: scrGetMessage:1267
+msgid "0a6179ac"
+msgstr "Приємного прегляду, чувак!"
+
+#: scrGetMessage:1280
+msgid "7e05deaf"
+msgstr "Пане, ви погано виглядаєте."
+
+#: scrGetMessage:1281
+msgid "69380264"
+msgstr "З вами все добре?"
+
+#: scrGetMessage:1282
+msgid "2fc57315"
+msgstr "Ви впевнені, що вам зараз"
+
+#: scrGetMessage:1283
+msgid "ce350c11"
+msgstr "можна пити?"
+
+#: scrGetMessage:1284
+msgid "8f8c8bd4"
+msgstr "Гаразд... Тоді я принесу"
+
+#: scrGetMessage:1285
+msgid "b77e960f"
+msgstr "вам дещо особливе."
+
+#: scrGetMessage:1286
+msgid "69afbbd5"
+msgstr "Ви любите солодке чи кисле?"
+
+#: scrGetMessage:1287
+msgid "41ad6594"
+msgstr "Може, хочете гіркого?"
+
+#: scrGetMessage:1288
+msgid "668c977f"
+msgstr "Здається, я знаю, чого"
+
+#: scrGetMessage:1289
+msgid "6e926e75"
+msgstr "ви хочете... Одну хвилинку."
+
+#: scrGetMessage:1300
+msgid "df31a76b"
+msgstr "Я тут для того, щоб навчити"
+
+#: scrGetMessage:1301
+msgid "72fbad1b"
+msgstr "тебе вбивати людей."
+
+#: scrGetMessage:1302
+msgid "a52bcad9"
+msgstr "Керування у цій грі йде"
+
+#: scrGetMessage:1303
+msgid "6e9f5c96"
+msgstr "лівим і правим стіками."
+
+#: scrGetMessage:1304
+msgid "2d452c32"
+msgstr "Тисни {R1}"
+
+#: scrGetMessage:1305
+msgid "0464d1ab"
+msgstr "щоб бити. Цілься в пику!"
+
+#: scrGetMessage:1306
+msgid "713d3814"
+msgstr "Коли когось вирубиш,"
+
+#: scrGetMessage:1307
+msgid "effe64d3"
+msgstr "його треба добити!"
+
+#: scrGetMessage:1308
+msgid "831bf248"
+msgstr "Для цього тисни кнопку"
+
+#: scrGetMessage:1309
+msgid "cbaf1cc0"
+msgstr "{X}. Зрозумів?"
+
+#: scrGetMessage:1310
+msgid "8672c811"
+msgstr "{R1} - удар!"
+
+#: scrGetMessage:1311
+msgid "bd7a4c76"
+msgstr "{X} - добити!"
+
+#: scrGetMessage:1312
+msgid "f655ce7c"
+msgstr "Ти мене зрозумів?"
+
+#: scrGetMessage:1313
+msgid "44b5c87d"
+msgstr "Не облажайся!"
+
+#: scrGetMessage:1321
+msgid "5199864d"
+msgstr "Гаразд, тепер спробуй"
+
+#: scrGetMessage:1322
+msgid "3817b574"
+msgstr "убити наступного типа."
+
+#: scrGetMessage:1323
+msgid "9913cf41"
+msgstr "Але візьми биту ось там,"
+
+#: scrGetMessage:1324
+msgid "d222f3aa"
+msgstr "у червоній кімнаті, окей?"
+
+#: scrGetMessage:1325
+msgid "39453f16"
+msgstr "Тисни {L1} біля неї,"
+
+#: scrGetMessage:1326
+msgid "9c67d125"
+msgstr "щоб її підняти."
+
+#: scrGetMessage:1327
+msgid "668b4560"
+msgstr "Потім тисни {R1}"
+
+#: scrGetMessage:1328
+msgid "e310a3be"
+msgstr "щоб махнути нею!"
+
+#: scrGetMessage:1329
+msgid "150b7f75"
+msgstr "Дійшло до твоєї тупої"
+
+#: scrGetMessage:1330
+msgid "4be56ac3"
+msgstr "довбешки? Дійшло?"
+
+#: scrGetMessage:1331
+msgid "493c81df"
+msgstr "{L1} - підняти!"
+
+#: scrGetMessage:1332
+msgid "5d5a19e4"
+msgstr "{R1} - вдарити!"
+
+#: scrGetMessage:1333
+msgid "dc795b84"
+msgstr "Ти взагалі слухаєш?"
+
+#: scrGetMessage:1334
+msgid "80b0aa39"
+msgstr "Ну то берись до діла!"
+
+#: scrGetMessage:1342
+msgid "74dbed7f"
+msgstr "Молодець! То перейдемо"
+
+#: scrGetMessage:1343
+msgid "799dfa29"
+msgstr "до пушок, гаразд?"
+
+#: scrGetMessage:1344
+msgid "ff8a1a36"
+msgstr "Іди й візьми дробовик"
+
+#: scrGetMessage:1345
+msgid "41416eb4"
+msgstr "у синій кімнаті."
+
+#: scrGetMessage:1346
+msgid "3e0b8bc9"
+msgstr "Роби так само, як з"
+
+#: scrGetMessage:1347
+msgid "68a21a7c"
+msgstr "битою..."
+
+#: scrGetMessage:1348
+msgid "c029d2fe"
+msgstr "Просто тисни {L1}"
+
+#: scrGetMessage:1349
+msgid "12e2f086"
+msgstr "впораєшся з цим?"
+
+#: scrGetMessage:1350
+msgid "b43cfef1"
+msgstr "Тисни {L2} щоб оглядати"
+
+#: scrGetMessage:1351
+msgid "7c336881"
+msgstr "ворогів поза екраном!"
+
+#: scrGetMessage:1352
+msgid "ffdc5218"
+msgstr "Це дуже корисно, щоб"
+
+#: scrGetMessage:1353
+msgid "2ab2cccc"
+msgstr "тебе не пристрелили!"
+
+#: scrGetMessage:1354
+msgid "033995d7"
+msgstr "Можеш тиснути {R3}/{R2}"
+
+#: scrGetMessage:1355
+msgid "5cc0b1ed"
+msgstr "щоб фіксувати ворогів."
+
+#: scrGetMessage:1356
+msgid "0be7c7d1"
+msgstr "Тільки спершу наведи приціл"
+
+#: scrGetMessage:1357
+msgid "2c0a70db"
+msgstr "ближче до них!"
+
+#: scrGetMessage:1358
+msgid "d1347b4b"
+msgstr "{L1} - взяти!"
+
+#: scrGetMessage:1359
+msgid "0c7c6b8d"
+msgstr "{L2} - огляд!"
+
+#: scrGetMessage:1360
+msgid "ce7dc05c"
+msgstr "{R1} - стріляти!"
+
+#: scrGetMessage:1361
+msgid "3470dd25"
+msgstr "{R3}/{R2} - фіксація!"
+
+#: scrGetMessage:1362
+msgid "97a956e6"
+msgstr "А тепер іди й прикінчи"
+
+#: scrGetMessage:1363
+msgid "af2d544a"
+msgstr "типа в жовтій кімнаті!"
+
+#: scrGetMessage:1372
+msgid "35da6142"
+msgstr "Гаразд, з основами майже все."
+
+#: scrGetMessage:1373
+msgid "04e13a94"
+msgstr "АЛЕ все ж..."
+
+#: scrGetMessage:1374
+msgid "2284819f"
+msgstr "Завжди є ще трюки,"
+
+#: scrGetMessage:1375
+msgid "ac422359"
+msgstr "яким варто навчитися!"
+
+#: scrGetMessage:1376
+msgid "2d04838c"
+msgstr "Ти можеш кинути будь-яку"
+
+#: scrGetMessage:1377
+msgid "f5d52f90"
+msgstr "підняту зброю..."
+
+#: scrGetMessage:1378
+msgid "8cfcdaf3"
+msgstr "Натиснувши {L1}"
+
+#: scrGetMessage:1380
+msgid "00bf1e1d"
+msgstr "Дверима можна збивати"
+
+#: scrGetMessage:1381
+msgid "6641efcf"
+msgstr "ворогів з ніг."
+
+#: scrGetMessage:1382
+msgid "2b2fb09f"
+msgstr "Вогнепал дуже гучний, і"
+
+#: scrGetMessage:1383
+msgid "cb821b6b"
+msgstr "привертає ворогів."
+
+#: scrGetMessage:1384
+msgid "f96c8069"
+msgstr "Тож плануй ходи наперед і бери"
+
+#: scrGetMessage:1385
+msgid "b0a26a67"
+msgstr "холодну зброю, там де можеш."
+
+#: scrGetMessage:1386
+msgid "3b39c8a0"
+msgstr "Дідько, тебе ж однаково"
+
+#: scrGetMessage:1387
+msgid "bc82dfc4"
+msgstr "прикінчать..."
+
+#: scrGetMessage:1388
+msgid "09e67ff0"
+msgstr "Хіба ні?"
+
+#: scrGetMessage:1524
+msgid "9dcc6ec9"
+msgstr "Добре, хлопці! Виродок"
+
+#: scrGetMessage:1525
+msgid "75561e72"
+msgstr "буде тут будь-якої миті."
+
+#: scrGetMessage:1526
+msgid "b72169ea"
+msgstr "Це час показати йому, з"
+
+#: scrGetMessage:1527
+msgid "8fa275cf"
+msgstr "чого ми зроблені..."
+
+#: scrGetMessage:1528
+msgid "9b501a2b"
+msgstr "Пам'ятайте свою підготовку"
+
+#: scrGetMessage:1529
+msgid "cb1d7f95"
+msgstr "і не ризикуйте!"
+
+#: scrGetMessage:1530
+msgid "290919a0"
+msgstr "Дійте згідно протоколу, і ми"
+
+#: scrGetMessage:1531
+msgid "5f3de828"
+msgstr "всі вийдемо живими."
+
+#: scrGetMessage:1538
+msgid "44200ad9"
+msgstr "ТИ ЩО, ЗНУЩАЄШСЯ З МЕНЕ?!"
+
+#: scrGetMessage:1539
+msgid "c67d17e1"
+msgstr "ЧОМУ ТИ..?"
+
+#: scrGetMessage:1541
+msgid "10be7724"
+msgstr "Слухай, друже..."
+
+#: scrGetMessage:1542
+msgid "eeff0703"
+msgstr "Мені шкода твою дівчину."
+
+#: scrGetMessage:1543
+msgid "75f3113e"
+msgstr "Там не було нічого особистого."
+
+#: scrGetMessage:1544
+msgid "46bd8556"
+msgstr "Знаю, ти пройшов увесь"
+
+#: scrGetMessage:1545
+msgid "8e7161e9"
+msgstr "цей шлях, але..."
+
+#: scrGetMessage:1546
+msgid "8ffef5bc"
+msgstr "Боюся, на тебе чекає"
+
+#: scrGetMessage:1547
+msgid "136a6c86"
+msgstr "розчарування."
+
+#: scrGetMessage:1548
+msgid "e74cd133"
+msgstr "У мене насправді немає"
+
+#: scrGetMessage:1549
+msgid "54e9a162"
+msgstr "відповідей для тебе."
+
+#: scrGetMessage:1558
+msgid "73c87b9d"
+msgstr "Дідько, це було боляче."
+
+#: scrGetMessage:1559
+msgid "982c7aef"
+msgstr "*Кхе*"
+
+#: scrGetMessage:1560
+msgid "b4b5dc06"
+msgstr "Знаєш, ми з тобою, мабуть,"
+
+#: scrGetMessage:1561
+msgid "45e606aa"
+msgstr "не такі вже й різні."
+
+#: scrGetMessage:1562
+msgid "2991b69b"
+msgstr "Тобі теж надходили"
+
+#: scrGetMessage:1563
+msgid "e235d2c9"
+msgstr "оті дивні дзвінки?"
+
+#: scrGetMessage:1566
+msgid "0935805e"
+msgstr "Хотів би я мати що тобі сказати..."
+
+#: scrGetMessage:1567
+msgid "8820170f"
+msgstr "Але не маю."
+
+#: scrGetMessage:1568
+msgid "dc1db251"
+msgstr "Напевно, поліція знає про цю"
+
+#: scrGetMessage:1569
+msgid "36dab377"
+msgstr "кашу більше за мене."
+
+#: scrGetMessage:1570
+msgid "40ed8a28"
+msgstr "У них десь тут має бути"
+
+#: scrGetMessage:1571
+msgid "88333a9d"
+msgstr "папка з цією справою."
+
+#: scrGetMessage:1572
+msgid "f95b98d9"
+msgstr "Я б хотів попросити тебе зберегти"
+
+#: scrGetMessage:1573
+msgid "81764d5e"
+msgstr "мені життя, але... *Кхе*"
+
+#: scrGetMessage:1574
+msgid "bb2db230"
+msgstr "Бачу, ти вже все"
+
+#: scrGetMessage:1575
+msgid "2cfeec01"
+msgstr "для себе вирішив..."
+
+#: scrGetMessage:1586
+msgid "ca04c478"
+msgstr "Знаєш, думаю, ми з тобою"
+
+#: scrGetMessage:1587
+msgid "a4ed69cd"
+msgstr "не такі вже й різні."
+
+#: scrGetMessage:1594
+msgid "cf913665"
+msgstr "Схоже, поліція знає про цю"
+
+#: scrGetMessage:1596
+msgid "1d6f09fc"
+msgstr "У них, мабуть, десь тут є"
+
+#: scrGetMessage:1597
+msgid "a3541634"
+msgstr "папка з цією справою."
+
+#: scrGetMessage:1598
+msgid "fb12fb9f"
+msgstr "Я б хотів попросити тебе зберегти"
+
+#: scrGetMessage:1599
+msgid "a2f41b7c"
+msgstr "мені життя, але... *Кхе*"
+
+#: scrGetMessage:1600
+msgid "32c7347d"
+msgstr "Бачу, ти вже все"
+
+#: scrGetMessage:1601
+msgid "17b75818"
+msgstr "для себе вирішив..."
+
+#: scrGetMessage:1614
+msgid "c35dfbae"
+msgstr "О, привіт!"
+
+#: scrGetMessage:1616
+msgid "b4534f65"
+msgstr "Я трохи хвилювався"
+
+#: scrGetMessage:1617
+msgid "03a48069"
+msgstr "за тебе..."
+
+#: scrGetMessage:1618
+msgid "05c22f01"
+msgstr "Вулиці вже не здаються"
+
+#: scrGetMessage:1619
+msgid "38e4ea51"
+msgstr "такими безпечними, знаєш?"
+
+#: scrGetMessage:1620
+msgid "a9b4b2d2"
+msgstr "Через усі ці вбивства"
+
+#: scrGetMessage:1621
+msgid "1a32fe34"
+msgstr "й усе таке, я про це."
+
+#: scrGetMessage:1622
+msgid "b4ae6719"
+msgstr "За оплату не парся."
+
+#: scrGetMessage:1623
+msgid "1b4f4944"
+msgstr "Ти ж мій друг..."
+
+#: scrGetMessage:1624
+msgid "89438838"
+msgstr "Твої гроші тут зайві."
+
+#: scrGetMessage:1625
+msgid "16c7566e"
+msgstr "А тепер гарної ночі!"
+
+#: scrGetMessage:1636
+msgid "5475475c"
+msgstr "Як твої справи?"
+
+#: scrGetMessage:1637
+msgid "7928aa6e"
+msgstr "Виглядаєш трохи розсіяним,"
+
+#: scrGetMessage:1638
+msgid "72a644b7"
+msgstr "тебе щось тривожить?"
+
+#: scrGetMessage:1639
+msgid "ec113a5c"
+msgstr "Ми живемо в суворі часи,"
+
+#: scrGetMessage:1640
+msgid "5881f0b9"
+msgstr "я знаю."
+
+#: scrGetMessage:1641
+msgid "7fe7854b"
+msgstr "Останнім часом небагато"
+
+#: scrGetMessage:1642
+msgid "277911d8"
+msgstr "клієнтів..."
+
+#: scrGetMessage:1643
+msgid "64e4cda5"
+msgstr "Може, вони розлюбили"
+
+#: scrGetMessage:1644
+msgid "b8b4733d"
+msgstr "піцу..."
+
+#: scrGetMessage:1645
+msgid "069e1ab4"
+msgstr "Може, час зачиняти магазин"
+
+#: scrGetMessage:1646
+msgid "912f68cb"
+msgstr "раз і назавжди."
+
+#: scrGetMessage:1647
+msgid "61dd8511"
+msgstr "Хай там як, ось твоє"
+
+#: scrGetMessage:1648
+msgid "6a9d6b35"
+msgstr "замовлення."
+
+#: scrGetMessage:1649
+msgid "ed2cda66"
+msgstr "Бережи себе!"
+
+#: scrGetMessage:1660
+msgid "ed7cf833"
+msgstr "Хто тут? Я тебе чую!"
+
+#: scrGetMessage:1661
+msgid "e358aca5"
+msgstr "Я знаю що ти тут!"
+
+#: scrGetMessage:1671
+msgid "014d2389"
+msgstr "Гей! Стійте на місці!"
+
+#: scrGetMessage:1672
+msgid "bd79c4a5"
+msgstr "Вам не можна тут бути."
+
+#: scrGetMessage:1673
+msgid "9f1f2042"
+msgstr "Негайно повертайтеся назад у свою палату!"
+
+#: scrGetMessage:1674
+msgid "f02f6e2a"
+msgstr "Інакше викличу охорону!"
+
+#: scrGetMessage:1681
+msgid "28fd34d3"
+msgstr "Гей! І куди це ти"
+
+#: scrGetMessage:1682
+msgid "717f723e"
+msgstr "зібрався, придурку?"
+
+#: scrGetMessage:1683
+msgid "639f98e2"
+msgstr "Здається мені, краще тебе"
+
+#: scrGetMessage:1684
+msgid "77edaae1"
+msgstr "пристебнути!"
+
+#: scrGetMessage:1696
+msgid "84d72996"
+msgstr "Гей, док! Коли цей"
+
+#: scrGetMessage:1697
+msgid "bf91ba13"
+msgstr "виродок прокинеться?"
+
+#: scrGetMessage:1704
+msgid "a366383c"
+msgstr "Не знаю... Він вже кілька"
+
+#: scrGetMessage:1705
+msgid "67ad1049"
+msgstr "тижнів у комі."
+
+#: scrGetMessage:1712
+msgid "318f672c"
+msgstr "Але ж він"
+
+#: scrGetMessage:1713
+msgid "99f14657"
+msgstr "прокинеться... так?"
+
+#: scrGetMessage:1714
+msgid "941f7d43"
+msgstr "Він головний підозрюваний"
+
+#: scrGetMessage:1715
+msgid "323c5b2f"
+msgstr "у гучній справі!"
+
+#: scrGetMessage:1722
+msgid "0f046516"
+msgstr "Слухайте, я знаю не"
+
+#: scrGetMessage:1723
+msgid "81ed1cbc"
+msgstr "більше за вас!"
+
+#: scrGetMessage:1724
+msgid "b69a6c52"
+msgstr "Хоча можу сказати, що це"
+
+#: scrGetMessage:1725
+msgid "c91363e8"
+msgstr "надовго. *зітхає*"
+
+#: scrGetMessage:1726
+msgid "9676f011"
+msgstr "Він ще навіть не оговтався"
+
+#: scrGetMessage:1727
+msgid "a61e3404"
+msgstr "повністю після операції..."
+
+#: scrGetMessage:1734
+msgid "73562f77"
+msgstr "Невже нічого не вдієш?"
+
+#: scrGetMessage:1735
+msgid "437d7457"
+msgstr "Нам потрібен цей тип!"
+
+#: scrGetMessage:1736
+msgid "f11b1680"
+msgstr "Ви ж не змогли врятувати"
+
+#: scrGetMessage:1737
+msgid "653008bc"
+msgstr "його дівчину..."
+
+#: scrGetMessage:1738
+msgid "ae698c27"
+msgstr "Ми вже взяли злочинця, який в"
+
+#: scrGetMessage:1739
+msgid "070d008c"
+msgstr "них стріляв, він вже у камері."
+
+#: scrGetMessage:1740
+msgid "c9cd9885"
+msgstr "Але той вилупок ні фіга"
+
+#: scrGetMessage:1741
+msgid "96f9c285"
+msgstr "не каже!"
+
+#: scrGetMessage:1748
+msgid "74b3d0b0"
+msgstr "А з чого ви тоді взяли, що"
+
+#: scrGetMessage:1749
+msgid "bd3bebf3"
+msgstr "цей заговорить..?"
+
+#: scrGetMessage:1760
+msgid "1c5315f2"
+msgstr "Гей, друже!"
+
+#: scrGetMessage:1761
+msgid "75a8696a"
+msgstr "Який же я радий тебе бачити!"
+
+#: scrGetMessage:1762
+msgid "a8607806"
+msgstr "Ти стежиш за новинами?"
+
+#: scrGetMessage:1763
+msgid "a614d7c3"
+msgstr "Про ті вбивства?"
+
+#: scrGetMessage:1764
+msgid "8e5e604b"
+msgstr "Але це цілком таємно!"
+
+#: scrGetMessage:1765
+msgid "21acd14c"
+msgstr "Нікому не кажи..."
+
+#: scrGetMessage:1766
+msgid "4a4ecdc2"
+msgstr "У мене є друг, який"
+
+#: scrGetMessage:1767
+msgid "a0d3d848"
+msgstr "служить у поліції."
+
+#: scrGetMessage:1768
+msgid "68e9113c"
+msgstr "Він сказав, що ходять"
+
+#: scrGetMessage:1769
+msgid "1272f730"
+msgstr "такі чутки..."
+
+#: scrGetMessage:1770
+msgid "f8cf6b05"
+msgstr "Вбивця може бути не один!"
+
+#: scrGetMessage:1771
+msgid "6803c904"
+msgstr "Можливо, їх ціла купа!"
+
+#: scrGetMessage:1772
+msgid "f6436136"
+msgstr "Ціла група людей у масках,"
+
+#: scrGetMessage:1773
+msgid "a19bc55f"
+msgstr "які вбивають росіян!"
+
+#: scrGetMessage:1774
+msgid "956ac9c7"
+msgstr "Прямо як у якомусь фільмі"
+
+#: scrGetMessage:1775
+msgid "a42d3fc3"
+msgstr "чи щось таке, правда?"
+
+#: scrGetMessage:1776
+msgid "14235783"
+msgstr "Ну, як на мене, це"
+
+#: scrGetMessage:1777
+msgid "e3a8dc0f"
+msgstr "захопливо!"
+
+#: scrGetMessage:1778
+msgid "51b44c73"
+msgstr "Що ж... Тож бери будь-який"
+
+#: scrGetMessage:1779
+msgid "ca67eb21"
+msgstr "фільм, який захочеш!"
+
+#: scrGetMessage:1780
+msgid "28ee0be2"
+msgstr "За рахунок закладу! На те"
+
+#: scrGetMessage:1781
+msgid "90527f9a"
+msgstr "ми й друзі!"
+
+#: scrGetMessage:1791
+msgid "a6176707"
+msgstr "З поверненням, пане!"
+
+#: scrGetMessage:1793
+msgid "d75d2d3a"
+msgstr "Як ви цього вечора?"
+
+#: scrGetMessage:1794
+msgid "2f5cefcf"
+msgstr "Виглядаєте невеселим."
+
+#: scrGetMessage:1795
+msgid "dafbd30b"
+msgstr "Чесно кажучи, мені теж"
+
+#: scrGetMessage:1796
+msgid "af76173f"
+msgstr "не дуже добре."
+
+#: scrGetMessage:1797
+msgid "5375286d"
+msgstr "Щось витає в повітрі..."
+
+#: scrGetMessage:1798
+msgid "6b241c25"
+msgstr "Не знаю..."
+
+#: scrGetMessage:1799
+msgid "8238970f"
+msgstr "У мене просто дуже погане"
+
+#: scrGetMessage:1800
+msgid "e92b9c7d"
+msgstr "передчуття. Ніби..."
+
+#: scrGetMessage:1801
+msgid "c46b2089"
+msgstr "Ніби сьогодні ввечері"
+
+#: scrGetMessage:1802
+msgid "bdb2fac5"
+msgstr "сталося щось жахливе."
+
+#: scrGetMessage:1803
+msgid "d9217c37"
+msgstr "Я так не почувався ще"
+
+#: scrGetMessage:1804
+msgid "e56e1411"
+msgstr "із Сан-Франциско..."
+
+#: scrGetMessage:1805
+msgid "1f493ffc"
+msgstr "Мені це не до душі."
+
+#: scrGetMessage:1806
+msgid "c5ba72b9"
+msgstr "Анітрохи."
+
+#: scrGetMessage:1807
+msgid "291644d0"
+msgstr "То як щодо випивки?"
+
+#: scrGetMessage:1808
+msgid "aabda933"
+msgstr "Я пригощаю."
+
+#: scrGetMessage:1819
+msgid "f1c443bb"
+msgstr "Гей, чувак! Треба тобі"
+
+#: scrGetMessage:1820
+msgid "2aa8c3f5"
+msgstr "сказати дещо важливе..."
+
+#: scrGetMessage:1821
+msgid "afaa09af"
+msgstr "Це... Усе це насправді"
+
+#: scrGetMessage:1822
+msgid "5d5491ed"
+msgstr "не відбувається."
+
+#: scrGetMessage:1823
+msgid "e9cc736e"
+msgstr "Поглянь..."
+
+#: scrGetMessage:1832
+msgid "d3e3ecbb"
+msgstr "*ХРИП* *ХРИП*"
+
+#: scrGetMessage:1841
+msgid "5370a09f"
+msgstr "Того, що ти щойно бачив,"
+
+#: scrGetMessage:1842
+msgid "1a4652b6"
+msgstr "насправді не було."
+
+#: scrGetMessage:1843
+msgid "647ad8f7"
+msgstr "Схоже, ти мені"
+
+#: scrGetMessage:1844
+msgid "71f7a07b"
+msgstr "не віриш..."
+
+#: scrGetMessage:1845
+msgid "3ca79fd4"
+msgstr "Тоді дозволь мені"
+
+#: scrGetMessage:1846
+msgid "01f39f3c"
+msgstr "показати!"
+
+#: scrGetMessage:1854
+msgid "f8d85225"
+msgstr "Гей, чувак! Радий тебе"
+
+#: scrGetMessage:1855
+msgid "2ecb43f2"
+msgstr "бачити..."
+
+#: scrGetMessage:1856
+msgid "f0d0ac81"
+msgstr "Дружні обличчя нині"
+
+#: scrGetMessage:1857
+msgid "e78509ea"
+msgstr "трапляються нечасто."
+
+#: scrGetMessage:1858
+msgid "2dde7c0b"
+msgstr "Просто бери, що"
+
+#: scrGetMessage:1859
+msgid "a1f13b81"
+msgstr "хочеш, я пригощаю."
+
+#: scrGetMessage:1860
+msgid "30c283c4"
+msgstr "Гарної ночі, чувак!"
+
+#: scrGetMessage:1861
+msgid "0a802c1d"
+msgstr "Бувай!"
+
+#: scrGetMessage:1871
+msgid "0aef62d0"
+msgstr "Що вам треба?"
+
+#: scrGetMessage:1873
+msgid "474b11d5"
+msgstr "Можете поквапитись?"
+
+#: scrGetMessage:1874
+msgid "e5db44b3"
+msgstr "Ми скоро зачиняємось."
+
+#: scrGetMessage:1881
+msgid "f8dacfa5"
+msgstr "Ми тут не любимо"
+
+#: scrGetMessage:1882
+msgid "69697d90"
+msgstr "чужинців..."
+
+#: scrGetMessage:1883
+msgid "a43d1d21"
+msgstr "Правда ж, Паркере?"
+
+#: scrGetMessage:1891
+msgid "31a97fb6"
+msgstr "ГХРРРУРРР!"
+
+#: scrGetMessage:1902
+msgid "d1dd25d1"
+msgstr "Чого витріщився?"
+
+#: scrGetMessage:1904
+msgid "a28f6f7c"
+msgstr "Гей... Я тебе впізнаю!"
+
+#: scrGetMessage:1905
+msgid "6cc8858f"
+msgstr "Ти мені дуже знайомий!"
+
+#: scrGetMessage:1906
+msgid "59975333"
+msgstr "Ми раніше бачились?"
+
+#: scrGetMessage:1917
+msgid "bc62981d"
+msgstr "Гей ти!"
+
+#: scrGetMessage:1919
+msgid "100b6867"
+msgstr "Сьогодні лише VIP!"
+
+#: scrGetMessage:1920
+msgid "1c3cae22"
+msgstr "Тобі краще звідси піти."
+
+#: scrGetMessage:1928
+msgid "dbc7265d"
+msgstr "Якого хуя ти"
+
+#: scrGetMessage:1929
+msgid "5600fc13"
+msgstr "витріщився?"
+
+#: scrGetMessage:1944
+msgid "524a287c"
+msgstr "ТИ, МАБУТЬ, ОДИН ІЗ ТИХ"
+
+#: scrGetMessage:1945
+msgid "e2218f2c"
+msgstr "ГІВНЮКІВ, ЩО ВБИВАЮТЬ МОЇХ."
+
+#: scrGetMessage:1946
+msgid "14d22690"
+msgstr "НЕ СХОЖЕ, ЩО ТИ ТУТ"
+
+#: scrGetMessage:1947
+msgid "061db0da"
+msgstr "ЗАРАДИ БАЛАЧОК..."
+
+#: scrGetMessage:1948
+msgid "2be03a49"
+msgstr "ТОЖ ЧОМУ Б НАМ НЕ"
+
+#: scrGetMessage:1949
+msgid "689b9bdc"
+msgstr "ПОКІНЧИТИ З ЦИМ?"
+
+#: scrGetMessage:1957
+msgid "930a8eb5"
+msgstr "СХОЖЕ, ЛИШИЛИСЯ ЛИШЕ"
+
+#: scrGetMessage:1958
+msgid "994a47a1"
+msgstr "ТИ І Я."
+
+#: scrGetMessage:1959
+msgid "9e3d0cf0"
+msgstr "НЕПОГАНО!"
+
+#: scrGetMessage:1960
+msgid "d444e154"
+msgstr "Я ВРАЖЕНИЙ"
+
+#: scrGetMessage:1961
+msgid "06bbc2ff"
+msgstr "ЦІКАВО, ЗВІДКИ В ТЕБЕ"
+
+#: scrGetMessage:1962
+msgid "42bf39d2"
+msgstr "ТАКА ЖАГА КРОВІ."
+
+#: scrGetMessage:1963
+msgid "41d1303d"
+msgstr "Я ЩЕ НІКОЛИ НЕ"
+
+#: scrGetMessage:1964
+msgid "2f6adaec"
+msgstr "БАЧИВ НІЧОГО ПОДІБНОГО!"
+
+#: scrGetMessage:1965
+msgid "ce8bd04e"
+msgstr "ТЕПЕР Я ХОЧУ БАЧИТИ, ХТО"
+
+#: scrGetMessage:1966
+msgid "b528dccc"
+msgstr "ХОВАЄТЬСЯ ЗА МАСКОЮ!"
+
+#: scrGetMessage:1974
+msgid "c39c35db"
+msgstr "ЗАЛИШ ЙОГО МЕНІ"
+
+#: scrGetMessage:1983
+msgid "d90388ca"
+msgstr "Я БАЧУ, ДО ЧОГО ВСЕ"
+
+#: scrGetMessage:1984
+msgid "12e2efc1"
+msgstr "ЙДЕ... ХЕХ!*"
+
+#: scrGetMessage:1985
+msgid "2dc4f4b1"
+msgstr "Я ПОЗБАВЛЮ ТЕБЕ"
+
+#: scrGetMessage:1986
+msgid "487e5cd2"
+msgstr "ЦІЄЇ ВТІХИ!"
+
+#: scrGetMessage:1993
+msgid "78455614"
+msgstr "АЛЛО...? АЛЛО?!"
+
+#: scrGetMessage:1995
+msgid "44ce9013"
+msgstr "ЩО ТАМ УНИЗУ КОЇТЬСЯ?"
+
+#: scrGetMessage:1996
+msgid "14df4e1e"
+msgstr "Я НАМАГАЮСЬ СПАТИ!"
+
+#: scrGetMessage:1999
+msgid "1771fb36"
+msgstr "ТАМ ВЗАГАЛІ ХТОСЬ Є?"
+
+#: scrGetMessage:2000
+msgid "1b39e4fe"
+msgstr "ВИ МЕНЕ ЧУЄТЕ? АЛЛО?"
+
+#: scrGetMessage:2003
+msgid "c82405af"
+msgstr "КЛЯТІ ТЕЛЕФОНИ! Я, БЛЯДЬ,"
+
+#: scrGetMessage:2004
+msgid "7e5e0082"
+msgstr "НЕНАВИДЖУ ЦІ ШТУКИ!"
+
+#: scrGetMessage:2018
+msgid "0717fa08"
+msgstr "А, ТО ЦЕ ТИ ВЛАШТУВАВ"
+
+#: scrGetMessage:2019
+msgid "bbfa91b8"
+msgstr "ВЕСЬ ЦЕЙ ГАЛАС?"
+
+#: scrGetMessage:2020
+msgid "472a419d"
+msgstr "ЯКА В ТЕБЕ ТУТ СПРАВА?"
+
+#: scrGetMessage:2022
+msgid "15b6581a"
+msgstr "ВЛАСНЕ... ЧОМУ Б НАМ НЕ"
+
+#: scrGetMessage:2023
+msgid "10123680"
+msgstr "ОПУСТИТИ ДЕТАЛІ?"
+
+#: scrGetMessage:2024
+msgid "d237e151"
+msgstr "Я НАКОЇВ СТІЛЬКИ"
+
+#: scrGetMessage:2025
+msgid "65bb1c25"
+msgstr "ЖАХЛИВИХ РЕЧЕЙ..."
+
+#: scrGetMessage:2026
+msgid "a650a665"
+msgstr "НІЩО ВЖЕ НАСПРАВДІ НЕ"
+
+#: scrGetMessage:2027
+msgid "c3e3ec24"
+msgstr "МАЄ ЗНАЧЕННЯ, ПРАВДА Ж?"
+
+#: scrGetMessage:2028
+msgid "9e71ccc0"
+msgstr "Я НІКУДИ НЕ ДІНУСЬ,"
+
+#: scrGetMessage:2029
+msgid "772f4a1f"
+msgstr "ЯК САМ БАЧИШ..."
+
+#: scrGetMessage:2030
+msgid "d1ad6e3e"
+msgstr "ПРОСТО РОБИ ТЕ, ЗАРАДИ"
+
+#: scrGetMessage:2031
+msgid "06ad1f6a"
+msgstr "ЧОГО ТИ СЮДИ ПРИЙШОВ."
+
+#: scrGetMessage:2041
+msgid "764c1b75"
+msgstr "УСЕ ДОВОДИТЬСЯ РОБИТИ"
+
+#: scrGetMessage:2042
+msgid "221f209c"
+msgstr "САМОМУ, ГА?.."
+
+#: scrGetMessage:2049
+msgid "acb1c618"
+msgstr "О БОЖЕ... *КХЕ*"
+
+#: scrGetMessage:2050
+msgid "16ac0e82"
+msgstr "ПРОШУ, НЕ ТРЕБА!"
+
+#: scrGetMessage:2058
+msgid "f46e7214"
+msgstr "ГЕЙ... МУДИЛО..."
+
+#: scrGetMessage:2059
+msgid "760cb79d"
+msgstr "ТИ НЕ МОЖЕШ ОТАК..."
+
+#: scrGetMessage:2060
+msgid "73025ce0"
+msgstr "*КХЕ* КИНУТИ МЕНЕ"
+
+#: scrGetMessage:2061
+msgid "3fc92b97"
+msgstr "ТУТ..."
+
+#: scrGetMessage:2062
+msgid "b8b33dca"
+msgstr "МЕНІ НЕМА КУДИ"
+
+#: scrGetMessage:2063
+msgid "ead749e8"
+msgstr "ЙТИ..."
+
+#: scrGetMessage:2064
+msgid "41af389f"
+msgstr "ЧОМУ Б ТОБІ НЕ"
+
+#: scrGetMessage:2065
+msgid "563a719e"
+msgstr "ЗАКІНЧИТИ ПОЧАТЕ?"
+
+#: scrGetMessage:2073
+msgid "5b79c6af"
+msgstr "ТАК... ПРОСТО ПОКІНЧИ"
+
+#: scrGetMessage:2074
+msgid "77568f65"
+msgstr "З ЦИМ..."
+
+#: scrGetMessage:2075
+msgid "351fb362"
+msgstr "Я ЗНАЛА, ЩО ВСЕ ЗАКІНЧИТЬСЯ"
+
+#: scrGetMessage:2076
+msgid "a297824c"
+msgstr "САМЕ ТАК *КХЕ*"
+
+#: scrScoreDrawStory:10
+msgid "d9f301b4"
+msgstr "{}x комбо"
+
+#: scrScoreDrawStory:109
+msgid "531395d4"
+msgstr "{} НОЖІВ"
+
+#: scrScoreDrawStory:109
+msgid "bcea2187"
+msgstr "БЕЗ НОЖІВ!"
+
+#: scrScoreDrawStory:113
+msgid "90e9fe0d"
+msgstr "РІВЕНЬ ПРОЙДЕНО!"
+
+#: scrScoreDrawStory:114
+msgid "882159ad"
+msgstr "ЙДИ В МАШИНУ!"
+
+#: scrScoreDrawStory:115
+msgid "5b08e395"
+msgstr "СІДАЙ НА БАЙК!"
+
+#: scrScoreDrawStory:125
+msgid "89dca36e"
+msgstr "{L2} ДЛЯ ОГЛЯДУ"
+
+#: scrScoreDrawStory:127
+msgid "a1a77523"
+msgstr "{L1} ЩОБ ВЗЯТИ ЗБРОЮ"
+
+#: scrScoreDrawStory:128
+msgid "0420510e"
+msgstr "{L1} ЩОБ КИНУТИ ЗБРОЮ"
+
+#: scrScoreDrawStory:129
+msgid "1f1c45f0"
+msgstr "{X} ДЛЯ ДОБИВАННЯ"
+
+#: scrGetSequenceOld:4
+msgid "ce739cd6"
+msgstr "ЧАСТИНА#ДРУГА"
+
+#: scrGetSequenceOld:4
+msgid "524bba22"
+msgstr "ПИТАННЯ"
+
+#: scrGetSequenceOld:8
+msgid "28e43ff4"
+msgstr "ЧАСТИНА#ТРЕТЯ"
+
+#: scrGetSequenceOld:8
+msgid "ad9f2f6e"
+msgstr "ВІЗИТИ"
+
+#: scrPlayerPickUp2:34
+msgid "1c305311"
+msgstr "Небезпечний підбір"
+
+#: scrGetSequence:12
+msgid "6c226b80"
+msgstr "ЧАСТИНА#ЧЕТВЕРТА"
+
+#: scrGetSequence:12
+msgid "a500b47e"
+msgstr "ЗВ'ЯЗКИ"
+
+#: scrGetSequence:15
+msgid "254fc082"
+msgstr "ФІНАЛЬНИЙ РОЗДІЛ"
+
+#: scrGetSequence:15
+msgid "b0352d28"
+msgstr "РОЗВ'ЯЗКА"
+
+#: scrShowDate:4
+msgid "2235a389"
+msgstr "{} квітня, {}"
+
+#: scrShowDate:4
+msgid "c161f396"
+msgstr "Маямі - Флорида"
+
+#: scrShowDate:5
+msgid "8770e253"
+msgstr "{} квітня, {}"
+
+#: scrShowDate:8
+msgid "cf898ea0"
+msgstr "{} травня, {}"
+
+#: scrShowDate:11
+msgid "6a4e4fd6"
+msgstr "{} травня, {}"
+
+#: scrShowDate:13
+msgid "ee24b839"
+msgstr "{} травня, {}"
+
+#: scrShowDate:14
+msgid "ad5e1947"
+msgstr "{} червня, {}"
+
+#: scrShowDate:15
+msgid "f2765b55"
+msgstr "{} червня, {}"
+
+#: scrShowDate:16
+msgid "beda3095"
+msgstr "{} липня, {}"
+
+#: scrShowDate:17
+msgid "02d68bf1"
+msgstr "{} липня, {}"
+
+#: scrShowDate:18
+msgid "8f5ce34e"
+msgstr "{} липня, {}"
+
+#: scrInitControls:1
+msgid "a5a75310"
+msgstr "Рух"
+
+#: scrInitControls:2
+msgid "3cf9f20f"
+msgstr "Взаємодіяти"
+
+#: scrInitControls:3
+msgid "435e7243"
+msgstr "Вдарити"
+
+#: scrInitControls:4
+msgid "27956395"
+msgstr "Підібрати"
+
+#: scrInitControls:5
+msgid "6fc30be4"
+msgstr "Стріляти"
+
+#: scrInitControls:6
+msgid "bd6af01b"
+msgstr "Удар зброєю"
+
+#: scrInitControls:7
+msgid "cae82cd9"
+msgstr "Кинути зброю"
+
+#: scrInitControls:8
+msgid "c6fb8708"
+msgstr "Викинути зброю"
+
+#: scrInitControls:9
+msgid "8219c52a"
+msgstr "Добити ворога"
+
+#: scrInitControls:10
+msgid "e4e08a96"
+msgstr "Озирнутися"
+
+#: scrInitControls:11
+msgid "cb8ebf23"
+msgstr "Живий щит"
+
+#: scrInitControls:12
+msgid "52e13de5"
+msgstr "Продовжити діалог"
+
+#: scrInitControls:13
+msgid "507c0684"
+msgstr "Пропустити діалог"
+
+#: scrInitControls:14
+msgid "934a3408"
+msgstr "Меню паузи"
+
+#: scrInitControls:15
+msgid "519ab00c"
+msgstr "Перезапуск"
+
+#: scrInitControls:54
+msgid "51d8eed6"
+msgstr "(сюжетний об'єкт)"
+
+#: scrInitControls:55
+msgid "8c55989e"
+msgstr "(без зброї)"
+
+#: scrInitControls:56
+msgid "824d50ad"
+msgstr "(біля зброї)"
+
+#: scrInitControls:57
+msgid "648a1b0e"
+msgstr "(вогнепальна зброя)"
+
+#: scrInitControls:58
+msgid "1ffaa9e6"
+msgstr "(холодна зброя)"
+
+#: scrInitControls:59
+msgid "9c019ab3"
+msgstr "(зі зброєю)"
+
+#: scrInitControls:61
+msgid "0a5df509"
+msgstr "(біля ворога)"
+
+#: scrInitControls:63
+msgid "1e74df2b"
+msgstr "(біля поваленого ворога)"
+
+#: scrInitControls:64
+msgid "89fbc616"
+msgstr "(катсцена)"
+
+#: scrInitControls:86
+msgid "7a6d0556"
+msgstr "Прицілитися"
+
+#: scrInitControls:87
+msgid "2cfd7e02"
+msgstr "Зафіксувати ціль"
+
+#: scrInitControls:99
+msgid "018853fc"
+msgstr "(Утримуйте під час катсцени)"
+
+#: scrCompileBonusList:5
+msgid "f969e2fd"
+msgstr "{}x Комбо x{}"
+
+#: scrCompileBonusList:53
+msgid "6d58308b"
+msgstr "Підбір під тиском x{}"
+
+#: scrCompileBonusList:57
+msgid "a84a8b09"
+msgstr "Подвійне вбивство x{}"
+
+#: scrCompileBonusList:61
+msgid "ecea1888"
+msgstr "Потрійне вбивство x{}"
+
+#: scrCompileBonusList:65
+msgid "e9fa2db3"
+msgstr "Мультивбивство x{}"
+
+#: scrCompileBonusList:69
+msgid "360cd28f"
+msgstr "Удар дверима x{}"
+
+#: scrCompileBonusList:73
+msgid "afae3202"
+msgstr "Страта x{}"
+
+#: scrCompileBonusList:77
+msgid "5c5689ee"
+msgstr "Вбивство з милосердя x{}"
+
+#: scrCompileBonusList:81
+msgid "fe4235ac"
+msgstr "Влучний стрілець x{}"
+
+#: scrCompileBonusList:85
+msgid "b3b8bfc7"
+msgstr "Підступний постріл x{}"
+
+#: scrCompileBonusList:89
+msgid "a06be333"
+msgstr "Кидок x{}"
+
+#: scrStoryDrawAmmo:81
+msgid "2390f951"
+msgstr "{X} ПОЧАТИ ЗАНОВО"
+
+#: scrCreateBonusList:3
+msgid "7cbbef40"
+msgstr "ВИКРИТТЯ"
+
+#: scrCreateBonusList:4
+msgid "b3e91ef5"
+msgstr "СТРАТА"
+
+#: scrCreateBonusList:5
+msgid "f634a392"
+msgstr "ПІДБІР ПІД ТИСКОМ"
+
+#: scrCreateBonusList:6
+msgid "d31e0578"
+msgstr "ПОДВІЙНЕ ВБИВСТВО"
+
+#: scrCreateBonusList:7
+msgid "7268da59"
+msgstr "ВБИВСТВО З МИЛОСЕРДЯ"
+
+#: scrCreateBonusList:8
+msgid "29174367"
+msgstr "ВЛУЧНИЙ СТРІЛЕЦЬ"
+
+#: scrCreateBonusList:9
+msgid "01f23dd2"
+msgstr "ВБИВСТВО КИДКОМ"
+
+#: scrCreateBonusList:10
+msgid "3b9df9ae"
+msgstr "УДАР ДВЕРИМА"
+
+#: scrCreateBonusList:11
+msgid "0d068fc6"
+msgstr "ПІДСТУПНИЙ ПОСТРІЛ"
+
+#: scrCreateBonusList:12
+msgid "80c0f05a"
+msgstr "МУЛЬТИВБИВСТВО"
+
+#: scrGetRoom:6
+msgid "c8e4d93a"
+msgstr "ШІСТНАДЦЯТИЙ РОЗДІЛ"
+
+#: scrGetRoom:7
+msgid "220698ac"
+msgstr "ПРИХИСТОК"
+
+#: scrDialogueGetAnswers:5
+msgid "c06e17fa"
+msgstr "Ми граємо в гру..."
+
+#: scrDialogueGetAnswers:6
+msgid "a84f088f"
+msgstr "Хіба ні?"
+
+#: scrDialogueGetAnswers:7
+msgid "69dcbe2a"
+msgstr "А ти — один із наших"
+
+#: scrDialogueGetAnswers:8
+msgid "8d9930b1"
+msgstr "пішаків, чи не так?"
+
+#: scrDialogueGetAnswers:9
+msgid "90c87bf1"
+msgstr "Схоже, це означає"
+
+#: scrDialogueGetAnswers:10
+msgid "b13e014b"
+msgstr "що гру скінчено..."
+
+#: scrDialogueGetAnswers:18
+msgid "a5d00656"
+msgstr "Ти не знаєш? Ха-ха,"
+
+#: scrDialogueGetAnswers:19
+msgid "da71c653"
+msgstr "це жалюгідно!"
+
+#: scrDialogueGetAnswers:20
+msgid "464723c1"
+msgstr "Я думав, ти нас уже"
+
+#: scrDialogueGetAnswers:21
+msgid "1da8a897"
+msgstr "встиг розкусити!"
+
+#: scrDialogueGetAnswers:22
+msgid "bc2bee03"
+msgstr "Вгадай, мудило!"
+
+#: scrDialogueGetAnswers:24
+msgid "639aa529"
+msgstr "Хоча яка вже тепер"
+
+#: scrDialogueGetAnswers:25
+msgid "c7bca68d"
+msgstr "різниця, правда?"
+
+#: scrDialogueGetAnswers:36
+msgid "34cee949"
+msgstr "Ні на кого, ха-ха!"
+
+#: scrDialogueGetAnswers:38
+msgid "89e26d6b"
+msgstr "Ми незалежні, ми все"
+
+#: scrDialogueGetAnswers:39
+msgid "143038b1"
+msgstr "зробили самі!"
+
+#: scrDialogueGetAnswers:40
+msgid "1936d93a"
+msgstr "Важко повірити, правда?"
+
+#: scrDialogueGetAnswers:51
+msgid "af6db870"
+msgstr "Яке тупе питання!"
+
+#: scrDialogueGetAnswers:52
+msgid "45a95b8c"
+msgstr "Ти серйозно питаєш?"
+
+#: scrDialogueGetAnswers:53
+msgid "1189d7ff"
+msgstr "А на що це схоже,"
+
+#: scrDialogueGetAnswers:54
+msgid "f32b14c3"
+msgstr "вилупку?"
+
+#: scrDialogueGetAnswers:55
+msgid "18b174df"
+msgstr "Ти взагалі нічого не"
+
+#: scrDialogueGetAnswers:56
+msgid "a86ea300"
+msgstr "знаєш, так?"
+
+#: scrDialogueGetAnswers:66
+msgid "e284bdb3"
+msgstr "А ти ні?"
+
+#: scrDialogueGetAnswers:68
+msgid "573f2d3d"
+msgstr "Хочеш сказати, тобі"
+
+#: scrDialogueGetAnswers:69
+msgid "1a4940ff"
+msgstr "не сподобалось?"
+
+#: scrDialogueGetAnswers:70
+msgid "de4f4cc0"
+msgstr "Як шкода, ха-ха!"
+
+#: scrDialogueGetAnswers:79
+msgid "99f55828"
+msgstr "Нам було нудно, ось чому!"
+
+#: scrDialogueGetAnswers:81
+msgid "9ae0a879"
+msgstr "Чому ми взагалі маємо"
+
+#: scrDialogueGetAnswers:82
+msgid "f7c8b1bb"
+msgstr "виправдовуватись?"
+
+#: scrDialogueGetAnswers:83
+msgid "4c5e8dee"
+msgstr "Ти накоїв значно гірше"
+
+#: scrDialogueGetAnswers:84
+msgid "8ba1a621"
+msgstr "за нас, хіба ні?"
+
+#: scrDialogueGetAnswers:85
+msgid "25ee05f3"
+msgstr "Та й чи знаєш ти, скільки"
+
+#: scrDialogueGetAnswers:86
+msgid "54758d06"
+msgstr "ми на цьому заробляємо?"
+
+#: scrDialogueGetAnswers:97
+msgid "9a71d105"
+msgstr "Ми нікого не вбивали"
+
+#: scrDialogueGetAnswers:98
+msgid "e61a24a8"
+msgstr "це робив ти..."
+
+#: scrDialogueGetAnswers:99
+msgid "2c893ac6"
+msgstr "Вони ж усе одно були"
+
+#: scrDialogueGetAnswers:100
+msgid "5a202312"
+msgstr "покидьками, правда?"
+
+#: scrDialogueGetAnswers:101
+msgid "13d7fe34"
+msgstr "Думаєш, вони заслуговували"
+
+#: scrDialogueGetAnswers:102
+msgid "d9e49d8c"
+msgstr "жити? Справді?"
+
+#: scrDialogueGetAnswers:110
+msgid "bef59f7e"
+msgstr "Якщо ти так кажеш..."
+
+#: scrDialogueGetAnswers:112
+msgid "f54e72db"
+msgstr "Якщо ти не розумієш,"
+
+#: scrDialogueGetAnswers:113
+msgid "c9e68058"
+msgstr "навіщо ми це робимо..."
+
+#: scrDialogueGetAnswers:114
+msgid "22f9d92c"
+msgstr "То навіщо нам тобі казати?"
+
+#: scrDialogueGetAnswers:123
+msgid "a63d081f"
+msgstr "Ха-ха, ти розчарований?"
+
+#: scrDialogueGetAnswers:125
+msgid "820c8635"
+msgstr "А чого ти очікував?"
+
+#: scrDialogueGetAnswers:127
+msgid "b6191f25"
+msgstr "Думаю, з твоїми питаннями"
+
+#: scrDialogueGetAnswers:128
+msgid "72003a7c"
+msgstr "ми закінчили!"
+
+#: scrDialogueGetAnswers:129
+msgid "75712f1e"
+msgstr "Ага, твій хід, виродку!"
+
+#: scrDialogueGetAnswers:139
+msgid "aa6e8093"
+msgstr "Як щодо 'пішов нахуй'?"
+
+#: scrDialogueGetAnswers:141
+msgid "27fca16d"
+msgstr "Ага, йди нахуй!"
+
+#: scrXboxMenuStart:33
+msgid "bce611d7"
+msgstr "КЕРУВАННЯ"
+
+#: scrXboxMenuStart:34
+msgid "cd29a60f"
+msgstr "ГУЧНІСТЬ"
+
+#: scrXboxMenuStart:38
+msgid "074a6822"
+msgstr "НАЗАД"
+
+#: scrXboxMenuStart:80
+msgid "7ecd88d8"
+msgstr "МУЗИКА {}%"
+
+#: scrXboxMenuStart:82
+msgid "7558ad63"
+msgstr "ЗВУК МОНО"
+
+#: scrXboxMenuStart:82
+msgid "fc46ac68"
+msgstr "ЗВУК СТЕРЕО"
+
+#: scrXboxMenuStart:112
+msgid "bdc5f8bf"
+msgstr "ПОЧАТИ ГРУ"
+
+#: scrXboxMenuStart:113
+msgid "71395504"
+msgstr "ПРОДОВЖИТИ"
+
+#: scrXboxMenuStart:115
+msgid "ba927033"
+msgstr "РОЗДІЛИ"
+
+#: scrXboxMenuStart:117
+msgid "31542cc5"
+msgstr "НАЛАШТУВАННЯ"
+
+#: scrXboxMenuStart:118
+msgid "e2cdd055"
+msgstr "ВИЙТИ З ГРИ"
+
+#: scrXboxBag:22
+msgid "93d51f48"
+msgstr "ЕТАП ПРОЙДЕНО"
+
+#: objPlayerMouse Step:223
+msgid "835480cd"
+msgstr "Подвійне викриття"
+
+#: objPlayerMouse Step:224
+msgid "1d5bb31e"
+msgstr "Потрійне викриття"
+
+#: objPlayerMouse Step:225
+msgid "4f7a52ee"
+msgstr "Серйозне викриття"
+
+#: objEffector Create:36
+msgid "fd939c84"
+msgstr "Станція метро «Брікелл»"
+
+#: objEffector Create:37
+msgid "8c99bf28"
+msgstr "Східна 7-ма вул."
+
+#: objEffector Create:38
+msgid "4a79f71f"
+msgstr "Північно-Західна 184-та вул."
+
+#: objEffector Create:39
+msgid "3f348832"
+msgstr "Південно-Західний 53-й пров."
+
+#: objEffector Create:40
+msgid "6650a88e"
+msgstr "Північно-Західна 24-та вул."
+
+#: objEffector Create:41
+msgid "5e1247d9"
+msgstr "Південно-Західна 104-та вул."
+
+#: objEffector Create:42
+msgid "76375bd6"
+msgstr "Північно-Західний 151-й пров."
+
+#: objEffector Create:43
+msgid "4aac6691"
+msgstr "Південно-Східна 122-га вул."
+
+#: objEffector Create:44
+msgid "dabcf763"
+msgstr "Північно-Східна 165-та"
+
+#: objEffector Create:45
+msgid "5685f534"
+msgstr "Північно-Східна 24-та вул."
+
+#: objEffector Create:47
+msgid "e4a48782"
+msgstr "Південно-Східна 24-та вул."
+
+#: objEffector Create:48
+msgid "04ae13ce"
+msgstr "Західна 25-та вул."
+
+#: objEffector Create:49
+msgid "3d89c0b7"
+msgstr "Південна 86-та вул."
+
+#: objEffector Create:52
+msgid "0c29168f"
+msgstr "Північно-Східна 56-та вул."
+
+#: objEffector Create:53
+msgid "08fff39c"
+msgstr "Південно-Західний 107-й пров."
+
+#: objEffector Create:54
+msgid "9fec3135"
+msgstr "Північно-Західна 342-га вул."
+
+#: objEffector Create:55
+msgid "b56d551e"
+msgstr "Північний 87-й пров."
+
+#: objTitle Create:94
+msgid "91317ee0"
+msgstr "ЧАСТИНА#ПЕРША"
+
+#: objTitle Create:95
+msgid "931f11e4"
+msgstr "ДЗВІНКИ"
+
+#: objTitle Step:76
+msgid "2ead45aa"
+msgstr "УВАГА!"
+
+#: objTitle Step:140
+msgid "d7a5bfa3"
+msgstr "РОЗДІЛЬНІСТЬ 240P"
+
+#: objTitle Step:140
+msgid "048d1696"
+msgstr "РОЗДІЛЬНІСТЬ 480I"
+
+#: objTitle Step:141
+msgid "e5a394a0"
+msgstr "КАРТА ПАМ'ЯТІ"
+
+#: objTitle Step:142
+msgid "8ee7f8b1"
+msgstr "ДОСЯГНЕННЯ"
+
+#: objTitle Step:143
+msgid "278e48c7"
+msgstr "МОВА УКР"
+
+#: objTitle Step:143
+msgid "bc6690e6"
+msgstr "МОВА АНГЛ"
+
+#: objThrowingWeapon Step:71
+msgid "cffc571d"
+msgstr "Подвійний удар"
+
+#: objThrowingWeapon Step:72
+msgid "19591350"
+msgstr "Потрійний удар"
+
+#: objThrowingWeapon Step:73
+msgid "1044cc07"
+msgstr "Мультиудар"
+
+#: objThrowingWeapon Step:93
+msgid "9c1413b7"
+msgstr "Сталеві яйця"
+
+#: objLevelTitle Create:30
+msgid "f0676f60"
+msgstr "ПОРАДА: ХОЛОДНА ЗБРОЯ БЕЗШУМНА"
+
+#: objLevelTitle Create:31
+msgid "23da74bc"
+msgstr "ПОРАДА: ВОГНЕПАЛЬНА ЗБРОЯ ПРИВЕРТАЄ УВАГУ"
+
+#: objLevelTitle Create:32
+msgid "bac935b4"
+msgstr "ПОРАДА: ЗБРОЮ МОЖНА КИДАТИ"
+
+#: objLevelTitle Create:33
+msgid "1efeca9a"
+msgstr "ПОРАДА: НЕ БІЙСЯ ПОМЕРТИ"
+
+#: objLevelTitle Create:34
+msgid "1355a9d3"
+msgstr "ПОРАДА: БЕЗРОЗСУДНІСТЬ ВИНАГОРОДЖУЄТЬСЯ"
+
+#: objLevelTitle Create:35
+msgid "c0a13e43"
+msgstr "ПОРАДА: ВОРОГИ ПЕРЕДБАЧУВАНІ"
+
+#: objLevelTitle Create:36
+msgid "0857e9a2"
+msgstr "ПОРАДА: ВИКОРИСТОВУЙ ДВЕРІ СТРАТЕГІЧНО"
+
+#: objLevelTitle Create:37
+msgid "11bb22ca"
+msgstr "ПОРАДА: РІЗНОМАНІТНІСТЬ ВИНАГОРОДЖУЄТЬСЯ"
+
+#: objLevelTitle Create:38
+msgid "d2f799b8"
+msgstr "ПОРАДА: ВИСОКІ БАЛИ ВІДКРИВАЮТЬ МАСКИ"
+
+#: objLevelTitle Create:39
+msgid "9de20135"
+msgstr "ПОРАДА: СЛІДУЙ ЗА ЧЕРВОНИМИ СТРІЛКАМИ"
+
+#: objLevelTitle Create:40
+msgid "019f43a3"
+msgstr "ПОРАДА: ЗВЕРТАЙ УВАГУ НА ДЕТАЛІ"
+
+#: objLevelTitle Create:41
+msgid "4381299b"
+msgstr "ПОРАДА: БУДЬ ШВИДКИМ І ЕФЕКТИВНИМ"
+
+#: objLevelTitle Create:42
+msgid "e6f75c00"
+msgstr "ПОРАДА: ДЕЯКІ СТІНИ МОЖНА ПРОСТРІЛИТИ"
+
+#: objLevelTitle Create:43
+msgid "efab9aa4"
+msgstr "ПОРАДА: ДОБИВАЙ ПОВАЛЕНИХ ВОРОГІВ"
+
+#: objMaskMenu Create:12
+msgid "e1fd494c"
+msgstr "РІЧАРД"
+
+#: objMaskMenu Create:13
+msgid "241f19c4"
+msgstr "РАСМУС"
+
+#: objMaskMenu Create:14
+msgid "0b792545"
+msgstr "ТОНІ"
+
+#: objMaskMenu Create:15
+msgid "c4a91189"
+msgstr "Обрі"
+
+#: objMaskMenu Create:16
+msgid "03271d0c"
+msgstr "Дон Хуан"
+
+#: objMaskMenu Create:17
+msgid "b312d83b"
+msgstr "Грем"
+
+#: objMaskMenu Create:18
+msgid "f45c49f2"
+msgstr "Денніс"
+
+#: objMaskMenu Create:19
+msgid "3dfcf5d0"
+msgstr "Джордж"
+
+#: objMaskMenu Create:20
+msgid "393d0302"
+msgstr "Тед"
+
+#: objMaskMenu Create:21
+msgid "ba089722"
+msgstr "Руфус"
+
+#: objMaskMenu Create:22
+msgid "83ec86fe"
+msgstr "Рамі"
+
+#: objMaskMenu Create:23
+msgid "6b53040f"
+msgstr "Віллем"
+
+#: objMaskMenu Create:24
+msgid "89c9f269"
+msgstr "Пітер"
+
+#: objMaskMenu Create:25
+msgid "26d990ea"
+msgstr "Зак"
+
+#: objMaskMenu Create:26
+msgid "f33c590f"
+msgstr "Оскар"
+
+#: objMaskMenu Create:27
+msgid "11440cba"
+msgstr "Рік"
+
+#: objMaskMenu Create:28
+msgid "45e4b88f"
+msgstr "Брендон"
+
+#: objMaskMenu Create:29
+msgid "91c9e8a1"
+msgstr "Чарлі"
+
+#: objMaskMenu Create:30
+msgid "bc483449"
+msgstr "Луї"
+
+#: objMaskMenu Create:31
+msgid "5333ba78"
+msgstr "Філ"
+
+#: objMaskMenu Create:32
+msgid "33852c0c"
+msgstr "Найджел"
+
+#: objMaskMenu Create:33
+msgid "c771bd8d"
+msgstr "Ерл"
+
+#: objMaskMenu Create:34
+msgid "671639ec"
+msgstr "Джонс"
+
+#: objMaskMenu Create:35
+msgid "8d7ac937"
+msgstr "Карл"
+
+#: objMaskMenu Create:36
+msgid "b9830298"
+msgstr "Джейк"
+
+#: objMaskMenu Create:37
+msgid "bfe94e42"
+msgstr "Ріхтер"
+
+#: objMaskMenu Create:38
+msgid "0ff8ed11"
+msgstr "Рассел"
+
+#: objMaskMenu Create:40
+msgid "fb0f5101"
+msgstr "Помічати секрети"
+
+#: objMaskMenu Create:41
+msgid "29c02d93"
+msgstr "Кулаки люті"
+
+#: objMaskMenu Create:42
+msgid "61afabeb"
+msgstr "Більше вогнепалу"
+
+#: objMaskMenu Create:43
+msgid "57906eda"
+msgstr "Смертоносні двері"
+
+#: objMaskMenu Create:44
+msgid "5ea2b69e"
+msgstr "Швидка ходьба"
+
+#: objMaskMenu Create:45
+msgid "57295870"
+msgstr "Почати з ножем"
+
+#: objMaskMenu Create:46
+msgid "217ef394"
+msgstr "Дивитися далі"
+
+#: objMaskMenu Create:47
+msgid "63e8f624"
+msgstr "Собаки не нападають"
+
+#: objMaskMenu Create:48
+msgid "48794a0f"
+msgstr "Витримати одну кулю"
+
+#: objMaskMenu Create:49
+msgid "e6831979"
+msgstr "Додаткові набої"
+
+#: objMaskMenu Create:50
+msgid "849401b2"
+msgstr "Рвати й забирати"
+
+#: objMaskMenu Create:51
+msgid "7bb74d82"
+msgstr "Тихі постріли"
+
+#: objMaskMenu Create:52
+msgid "9556d5ae"
+msgstr "Довше вікно комбо"
+
+#: objMaskMenu Create:53
+msgid "6a47d66a"
+msgstr "Темрява"
+
+#: objMaskMenu Create:54
+msgid "be47d348"
+msgstr "Влучна стрільба"
+
+#: objMaskMenu Create:55
+msgid "1d971569"
+msgstr "Ще швидша ходьба"
+
+#: objMaskMenu Create:56
+msgid "b602b811"
+msgstr "Більше холодної зброї"
+
+#: objMaskMenu Create:57
+msgid "109bcebf"
+msgstr "Важко помітити"
+
+#: objMaskMenu Create:58
+msgid "27797916"
+msgstr "Французький переклад"
+
+#: objMaskMenu Create:59
+msgid "fb713643"
+msgstr "Інвертоване керування"
+
+#: objMaskMenu Create:60
+msgid "432e29de"
+msgstr "Витримати дві кулі"
+
+#: objMaskMenu Create:61
+msgid "b5f77793"
+msgstr "Більше крові"
+
+#: objMaskMenu Create:62
+msgid "0c610f2c"
+msgstr "Почати з дрилем"
+
+#: objMaskMenu Create:63
+msgid "2cf5e354"
+msgstr "Смертельні кидки"
+
+#: objMaskMenu Create:64
+msgid "e3896358"
+msgstr "Почати з Узі з глушником"
+
+#: objMaskMenu Create:65
+msgid "d890ee10"
+msgstr "Скажений бик"
+
+#: objMaskMenu Create:73
+msgid "6d93fd69"
+msgstr "Недоступно"
+
+#: objScoreStats Create:33
+msgid "43157389"
+msgstr "{}/{} очк"
+
+#: objScoreStats Create:34
+msgid "0fee9e92"
+msgstr "ВБИВСТВА:"
+
+#: objScoreStats Create:35
+msgid "8a190395"
+msgstr "ЗУХВАЛІСТЬ:"
+
+#: objScoreStats Create:36
+msgid "d3e92264"
+msgstr "КОМБО:"
+
+#: objScoreStats Create:37
+msgid "c47bfd5b"
+msgstr "БОНУС ЗА ЧАС:"
+
+#: objScoreStats Create:38
+msgid "975837de"
+msgstr "ГНУЧКІСТЬ:"
+
+#: objScoreStats Create:39
+msgid "23addc6a"
+msgstr "МОБІЛЬНІСТЬ:"
+
+#: objScoreStats Create:40
+msgid "168dd01e"
+msgstr "ОСОБЛИВІ:"
+
+#: objScoreStats Draw:30
+msgid "d8396aca"
+msgstr "{} ОЧОК ДО РОЗБЛОКУВАННЯ НАСТУПНОЇ ЗБРОЇ"
+
+#: objScoreStats Draw:31
+msgid "c99798f3"
+msgstr "РОЗБЛОКОВАНО НОВУ ЗБРОЮ!"
+
+#: objMaskUnlock Step:25
+msgid "bc41d9d7"
+msgstr "НОВА МАСКА"
+
+#: objPause Create:19
+msgid "dce3e0ea"
+msgstr "Продовжити"
+
+#: objPause Create:20
+msgid "2e09b24d"
+msgstr "Пазл"
+
+#: objPause Create:21
+msgid "84d9bc36"
+msgstr "Вийти"
+
+#: objPause Step:57
+msgid "4762b66d"
+msgstr "ПАУЗА"
+
+#: objLevelSelect Create:34
+msgid "4d401a65"
+msgstr "МЕТРО"
+
+#: objLevelSelect Create:35
+msgid "8a886758"
+msgstr "БЕЗ СЛІВ"
+
+#: objLevelSelect Create:36
+msgid "d4ebfbca"
+msgstr "ПЕРЕДОЗ"
+
+#: objLevelSelect Create:37
+msgid "4e552d55"
+msgstr "ДЕКАДАНС"
+
+#: objLevelSelect Create:38
+msgid "d5d3ebcd"
+msgstr "НАПРУГА"
+
+#: objLevelSelect Create:39
+msgid "709d9128"
+msgstr "ФУЛ-ХАУС"
+
+#: objLevelSelect Create:40
+msgid "1c3b3f5b"
+msgstr "ЧИСТИЙ УДАР"
+
+#: objLevelSelect Create:41
+msgid "62e03f28"
+msgstr "СУСІДИ"
+
+#: objLevelSelect Create:42
+msgid "e2d023ba"
+msgstr "ТИСНИ"
+
+#: objLevelSelect Create:43
+msgid "b3466a71"
+msgstr "ОБЛАВА"
+
+#: objLevelSelect Create:44
+msgid "a9e1e59d"
+msgstr "ГАРЯЧЕ Й ВАЖКО"
+
+#: objLevelSelect Create:45
+msgid "cb9b91b5"
+msgstr "ДЕДЛАЙН"
+
+#: objLevelSelect Create:46
+msgid "050fabb7"
+msgstr "ТРАВМА"
+
+#: objLevelSelect Create:47
+msgid "d533a72c"
+msgstr "ШТУРМ"
+
+#: objLevelSelect Create:48
+msgid "fce6da2d"
+msgstr "ПОМСТА"
+
+#: objLevelSelect Create:51
+msgid "7c1b158b"
+msgstr "ІГРИ ТА РОЗВАГИ"
+
+#: objLevelSelect Create:52
+msgid "9a14ddf1"
+msgstr "РОЗІГРАШ"
+
+#: objLevelSelect Create:53
+msgid "172782cf"
+msgstr "ВИРІШЕННЯ"
+
+#: objLevelSelect Create:54
+msgid "023213fc"
+msgstr "ХАЙБОЛ"
+
+#: objLevelSelect Create:55
+msgid "a6300e33"
+msgstr "ВИКРИТИЙ"
+
+#: objLevelSelect Create:56
+msgid "87e1c35e"
+msgstr "ПРЕЛЮДІЯ"
+
+#: objLevelSelect Create:57
+msgid "50df3cfe"
+msgstr "РОЗДІЛ ПЕРШИЙ"
+
+#: objLevelSelect Create:58
+msgid "bf8bc344"
+msgstr "РОЗДІЛ ДРУГИЙ"
+
+#: objLevelSelect Create:59
+msgid "7fad44d6"
+msgstr "РОЗДІЛ ТРЕТІЙ"
+
+#: objLevelSelect Create:60
+msgid "c9101a0e"
+msgstr "РОЗДІЛ ЧЕТВЕРТИЙ"
+
+#: objLevelSelect Create:61
+msgid "02690456"
+msgstr "РОЗДІЛ П'ЯТИЙ"
+
+#: objLevelSelect Create:62
+msgid "11d1f98e"
+msgstr "РОЗДІЛ ШОСТИЙ"
+
+#: objLevelSelect Create:63
+msgid "448df61b"
+msgstr "РОЗДІЛ СЬОМИЙ"
+
+#: objLevelSelect Create:64
+msgid "ff181b39"
+msgstr "РОЗДІЛ ВОСЬМИЙ"
+
+#: objLevelSelect Create:65
+msgid "b37ed106"
+msgstr "РОЗДІЛ ДЕВ'ЯТИЙ"
+
+#: objLevelSelect Create:66
+msgid "a0690035"
+msgstr "РОЗДІЛ ДЕСЯТИЙ"
+
+#: objLevelSelect Create:67
+msgid "6be671fb"
+msgstr "РОЗДІЛ ОДИНАДЦЯТИЙ"
+
+#: objLevelSelect Create:68
+msgid "c02923d3"
+msgstr "РОЗДІЛ ДВАНАДЦЯТИЙ"
+
+#: objLevelSelect Create:69
+msgid "7fa7866d"
+msgstr "РОЗДІЛ ТРИНАДЦЯТИЙ"
+
+#: objLevelSelect Create:70
+msgid "9c66ff56"
+msgstr "РОЗДІЛ ЧОТИРНАДЦЯТИЙ"
+
+#: objLevelSelect Create:72
+msgid "914756d6"
+msgstr "РОЗДІЛ ШІСТНАДЦЯТИЙ"
+
+#: objLevelSelect Create:73
+msgid "8ddde13b"
+msgstr "РОЗДІЛ СІМНАДЦЯТИЙ"
+
+#: objLevelSelect Create:74
+msgid "29469757"
+msgstr "РОЗДІЛ ВІСІМНАДЦЯТИЙ"
+
+#: objLevelSelect Create:75
+msgid "f0a644fe"
+msgstr "РОЗДІЛ ДЕВ'ЯТНАДЦЯТИЙ"
+
+#: objLevelSelect Create:76
+msgid "84a0aff9"
+msgstr "БОНУСНИЙ РОЗДІЛ"
+
+#: objLevelSelect Create:77
+msgid "73817645"
+msgstr "ОСОБЛИВИЙ РОЗДІЛ"
+
+#: objLevelSelect Create:98
+msgid "84b43613"
+msgstr "ЗАБЛОКОВАНО"
+
+#: objLevelSelect Step:83
+msgid "cf62f0b5"
+msgstr "РЕКОРД:"
+
+#: objLevelSelect Step:88
+msgid "ae8a14aa"
+msgstr "ОЦІНКА:"
+
+#: objLevelSelect Step:112
+msgid "06364e4f"
+msgstr "ПОЧАТИ ЗІ ВСТУПУ:"
+
+#: objLevelSelect Step:114
+msgid "9355e4f0"
+msgstr "ТАК"
+
+#: objLevelSelect Step:118
+msgid "41e68bba"
+msgstr "НІ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:15
+msgid "1810f604"
+msgstr "ПЕРШИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:22
+msgid "edfd8fc0"
+msgstr "ДРУГИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:29
+msgid "f4ef3693"
+msgstr "ТРЕТІЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:36
+msgid "19424274"
+msgstr "ЧЕТВЕРТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:43
+msgid "fdcb9ef3"
+msgstr "П'ЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:51
+msgid "d41d337a"
+msgstr "ШОСТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:59
+msgid "79113ee7"
+msgstr "СЬОМИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:67
+msgid "8502678d"
+msgstr "ВОСЬМИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:75
+msgid "0c6b4203"
+msgstr "ДЕВ'ЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:83
+msgid "f725df1d"
+msgstr "ДЕСЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:90
+msgid "18265101"
+msgstr "ОДИНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:97
+msgid "70b527c0"
+msgstr "ДВАНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:104
+msgid "9260ec5f"
+msgstr "ТРИНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:111
+msgid "716d84f8"
+msgstr "ЧОТИРНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:132
+msgid "1414e72f"
+msgstr "СІМНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:139
+msgid "9c641011"
+msgstr "ВІСІМНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:146
+msgid "86874448"
+msgstr "ДЕВ'ЯТНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelSelect Mouse:GlobalLeftPressed:278
+msgid "fbbf857b"
+msgstr "П'ЯТНАДЦЯТИЙ РОЗДІЛ"
+
+#: objLevelComplete Create:1
+msgid "ce558587"
+msgstr "РІВЕНЬ ПРОЙДЕНО"
+
+#: objHospitalTitle Create:30
+msgid "9ec49da9"
+msgstr "ПОРАДА: ТИ ВЖЕ ЗРОБИВ ДОСТАТНЬО"
+
+#: objHospitalTitle Create:31
+msgid "d96f348d"
+msgstr "ПОРАДА: ПРОКИДАЙСЯ"
+
+#: objHospitalTitle Create:32
+msgid "3edb8ca7"
+msgstr "ПОРАДА: ЧАС ВІДПУСТИТИ"
+
+#: objHospitalTitle Create:33
+msgid "30e7ec3f"
+msgstr "ПОРАДА: НЕ РОБИ НІЧОГО НЕОБДУМАНОГО"
+
+#: objHospitalTitle Create:34
+msgid "f6cbcc35"
+msgstr "ПОРАДА: ДОБРЕ ВСЕ ОБДУМАЙ"
+
+#: objHospitalTitle Create:35
+msgid "194e7cf3"
+msgstr "ПОРАДА: ЗІЗНАЙСЯ ПОЛІЦІЇ"
+
+#: objHospitalTitle Create:36
+msgid "a88ce65f"
+msgstr "ПОРАДА: ЗАПЛАТИ ЗА СВОЇ ЗЛОЧИНИ"
+
+#: objHospitalTitle Create:37
+msgid "c04b89a6"
+msgstr "ПОРАДА: ПЕРЕСТАНЬ ДИХАТИ"
+
+#: objHospitalTitle Create:38
+msgid "3a3b7496"
+msgstr "ПОРАДА: ВОНА ВЖЕ МЕРТВА"
+
+#: objHospitalTitle Create:39
+msgid "52b11edd"
+msgstr "ПОРАДА: ТЕПЕР ТИ ЗОВСІМ ОДИН"
+
+#: objHospitalTitle Create:40
+msgid "c74238b8"
+msgstr "ПОРАДА: БІЛЬШЕ НІЯКОГО БОЛЮ"
+
+#: objBandCredits Step:23
+msgid "8796743a"
+msgstr "МУЗИКА ВІД"
+
+#: objScoreDetails Create:24
+msgid "e4cbf2da"
+msgstr "ЗВИЧАЙНИЙ"
+
+#: objScoreDetails Create:78
+msgid "471350ac"
+msgstr "ЕКСГІБІЦІОНІСТ"
+
+#: objScoreDetails Create:79
+msgid "2e34d7f3"
+msgstr "ІМПРОВІЗАТОР"
+
+#: objScoreDetails Create:80
+msgid "a539003b"
+msgstr "СНАЙПЕР"
+
+#: objScoreDetails Create:81
+msgid "eee9b3d1"
+msgstr "КОМБО-БРЕЙКЕР"
+
+#: objScoreDetails Create:82
+msgid "80466fe5"
+msgstr "БОЯГУЗ"
+
+#: objScoreDetails Create:83
+msgid "970831aa"
+msgstr "МЕТАЛЬНИК"
+
+#: objScoreDetails Create:84
+msgid "8b115ca5"
+msgstr "ШВЕЙЦАР"
+
+#: objScoreDetails Create:85
+msgid "eee81209"
+msgstr "КОСТОПРАВ"
+
+#: objScoreDetails Create:86
+msgid "94c626a5"
+msgstr "НОВАЧОК КОМБО"
+
+#: objScoreDetails Create:87
+msgid "3c79bdbe"
+msgstr "СПЕЦІАЛІСТ КОМБО"
+
+#: objScoreDetails Create:88
+msgid "7f06c1b1"
+msgstr "МАЙСТЕР КОМБО"
+
+#: objScoreDetails Create:89
+msgid "729dc4e6"
+msgstr "КАТ"
+
+#: objScoreDetails Create:90
+msgid "328879fd"
+msgstr "САДИСТ"
+
+#: objScoreDetails Create:92
+msgid "9796e8f4"
+msgstr "ЛЮДИНА-НЕВИДИМКА"
+
+#: objScoreDetails Step:30
+msgid "8a2a0e4a"
+msgstr "РІВЕНЬ: \"{}\""
+
+#: objScoreDetails Step:30
+msgid "01ca720c"
+msgstr "ЧАС: {}с"
+
+#: objScoreDetails Step:30
+msgid "62dc5f50"
+msgstr "СТИЛЬ ГРИ:"
+
+#: objScoreDetails Step:40
+msgid "3265aa64"
+msgstr "РЕКОРД: {}"
+
+#: objScoreDetails Step:40
+msgid "1c30410c"
+msgstr "РАХУНОК: {}"
+
+#: objCredits Create:5
+msgid "0743a393"
+msgstr "Геймдизайн"
+
+#: objCredits Create:7
+msgid "69462426"
+msgstr "Провідний художник"
+
+#: objCredits Create:9
+msgid "e7b62d79"
+msgstr "Додаткова графіка"
+
+#: objCredits Create:11
+msgid "01be19e5"
+msgstr "Програміст"
+
+#: objCredits Create:13
+msgid "d97e1641"
+msgstr "Додаткове програмування"
+
+#: objCredits Create:15
+msgid "54328e42"
+msgstr "Звукові ефекти"
+
+#: objCredits Create:17
+msgid "9a624244"
+msgstr "Версія для MAC"
+
+#: objCredits Create:20
+msgid "262ceef9"
+msgstr "Музика від"
+
+#: objCredits Create:50
+msgid "c4548f16"
+msgstr "Видавець"
+
+#: objCredits Create:50
+msgid "1c48cc04"
+msgstr "Особлива подяка:"
+
+#: objCredits Create:50
+msgid "fc751f39"
+msgstr "Друзям та родині"
+
+#: objCredits Create:50
+msgid "a63ef11f"
+msgstr "Тестувальникам гри"
+
+#: objCredits Create:50
+msgid "d7ba3549"
+msgstr "КІНЕЦЬ"
+
+#: objCredits Draw:41
+msgid "fccda964"
+msgstr "ЧАСТИНА#П'ЯТА"
+
+#: objCredits Draw:41
+msgid "b6ea48e4"
+msgstr "ВІДПОВІДІ"
+
+#: objMCLevelTitle Create:30
+msgid "6dacd85d"
+msgstr "ПОРАДА: У ТЕБЕ Є ТРИ МЕТАЛЬНІ НОЖІ"
+
+#: objMCLevelTitle Create:31
+msgid "a50d97f8"
+msgstr "ПОРАДА: ВИКОРИСТОВУЙ СВОЮ ШВИДКІСТЬ ЯК ПЕРЕВАГУ"
+
+#: objMCLevelTitle Create:36
+msgid "5f7745aa"
+msgstr "ПОРАДА: ВИСОКІ БАЛИ ВСЕ ЩЕ ВІДКРИВАЮТЬ МАСКИ"
+
+#: objMCLevelTitle Create:39
+msgid "84629148"
+msgstr "ПОРАДА: ТВІЙ СІКАЧ ЗАВЖДИ З ТОБОЮ"
+
+#: objFinalDialogue Create:14
+msgid "f06d7e97"
+msgstr "Що тут внизу коїться?"
+
+#: objFinalDialogue Create:15
+msgid "a2b447ea"
+msgstr "Хто ви такі?"
+
+#: objFinalDialogue Create:16
+msgid "f0d5694b"
+msgstr "На кого ви працюєте?"
+
+#: objFinalDialogue Create:17
+msgid "c5111f82"
+msgstr "То це ви дзвонили?"
+
+#: objFinalDialogue Create:18
+msgid "0559b574"
+msgstr "Ви думаєте, це гра?"
+
+#: objFinalDialogue Create:19
+msgid "7f3f9812"
+msgstr "Навіщо ви це робите?"
+
+#: objFinalDialogue Create:20
+msgid "bd4c5314"
+msgstr "Навіщо ви вбиваєте людей?"
+
+#: objFinalDialogue Create:21
+msgid "b78951df"
+msgstr "Це все було марно?"
+
+#: objFinalDialogue Create:22
+msgid "2b6d7430"
+msgstr "І це все?"
+
+#: objFinalDialogue Create:23
+msgid "bc8fde8f"
+msgstr "Останні слова?"
+
+#: objFinalDialogue Draw:70
+msgid "1f8a9d4f"
+msgstr "ВИБЕРІТЬ ЗАПИТАННЯ"
+
+#: objBikeEnding Create:21
+msgid "4525bd33"
+msgstr "гра від"
+
+#: objBikeEnding Create:21
+msgid "43bf537c"
+msgstr "геймдизайн"
+
+#: objBikeEnding Create:21
+msgid "775b22db"
+msgstr "художник графіки"
+
+#: objBikeEnding Create:21
+msgid "9cb49656"
+msgstr "особлива подяка"
+
+#: objBikeEnding Create:21
+msgid "dafdcf6c"
+msgstr "ДЯКУЄМО ЗА ГРУ!"
+
+#: objWeaponUnlock Create:25
+msgid "69ef8b1b"
+msgstr "КЛЮЧКА ДЛЯ ГОЛЬФУ"
+
+#: objWeaponUnlock Create:26
+msgid "8b369ce1"
+msgstr "СВИНЦЕВА ТРУБА"
+
+#: objWeaponUnlock Create:27
+msgid "20cf79ca"
+msgstr "БЕЙСБОЛЬНА БИТА"
+
+#: objWeaponUnlock Create:28
+msgid "ef14bffa"
+msgstr "НІЖ"
+
+#: objWeaponUnlock Create:29
+msgid "c5e7fb7a"
+msgstr "ШТУРМОВА ГВИНТІВКА M16"
+
+#: objWeaponUnlock Create:30
+msgid "3b73cb29"
+msgstr "ПОМПОВА РУШНИЦЯ"
+
+#: objWeaponUnlock Create:31
+msgid "a8227afd"
+msgstr "ДВОСТВОЛЬНА РУШНИЦЯ"
+
+#: objWeaponUnlock Create:32
+msgid "adbe2d2c"
+msgstr "САМУРАЙСЬКИЙ МЕЧ"
+
+#: objWeaponUnlock Create:33
+msgid "0d89c30d"
+msgstr "СКЛЯНА ПЛЯШКА"
+
+#: objWeaponUnlock Create:34
+msgid "a2ed57c4"
+msgstr "МАГНУМ"
+
+#: objWeaponUnlock Create:35
+msgid "0a3552fc"
+msgstr "МАЧЕТЕ"
+
+#: objWeaponUnlock Create:36
+msgid "28e65d95"
+msgstr "БЛЯШАНКА ПИВА"
+
+#: objWeaponUnlock Create:37
+msgid "bd346f68"
+msgstr "СКОРПІОН"
+
+#: objWeaponUnlock Create:38
+msgid "1ac69447"
+msgstr "МОЛОТОК"
+
+#: objWeaponUnlock Create:39
+msgid "dcc4fe7a"
+msgstr "ЦЕГЛИНА"
+
+#: objWeaponUnlock Create:40
+msgid "e973552e"
+msgstr "ПІСТОЛЕТ-КУЛЕМЕТ УЗІ"
+
+#: objWeaponUnlock Create:41
+msgid "739cd6c3"
+msgstr "КУВАЛДА"
+
+#: objWeaponUnlock Create:42
+msgid "08193865"
+msgstr "СЮРИКЕН"
+
+#: objWeaponUnlock Create:43
+msgid "9b0dca88"
+msgstr "ДРОТИК"
+
+#: objWeaponUnlock Create:44
+msgid "80dc46d8"
+msgstr "ПІСТОЛЕТ-КУЛЕМЕТ MP5"
+
+#: objWeaponUnlock Create:45
+msgid "bc327225"
+msgstr "ПОЖЕЖНА СОКИРА"
+
+#: objWeaponUnlock Create:46
+msgid "356dcdb6"
+msgstr "НОЖИЦІ"
+
+#: objWeaponUnlock Create:47
+msgid "a013705f"
+msgstr "ПІСТОЛЕТ З ГЛУШНИКОМ"
+
+#: objWeaponUnlock Step:25
+msgid "31798b73"
+msgstr "НОВА ЗБРОЯ"
+
+#: objFinalDialogue2 Create:14
+msgid "b9a0bf66"
+msgstr "то це і є база ваших"
+
+#: objFinalDialogue2 Create:15
+msgid "4e8c14e2"
+msgstr "операцій, га?"
+
+#: objFinalDialogue2 Create:16
+msgid "5d1f8d19"
+msgstr "проникнення до ворога..."
+
+#: objFinalDialogue2 Create:17
+msgid "f95142dc"
+msgstr "Який ти хитрий."
+
+#: objFinalDialogue2 Create:23
+msgid "f0bffdb8"
+msgstr "Ти той мудило з"
+
+#: objFinalDialogue2 Create:24
+msgid "344aacfe"
+msgstr "phonehom тієї ночі..?"
+
+#: objFinalDialogue2 Create:31
+msgid "6f85271f"
+msgstr "Я переглянув ваш комп'ютер"
+
+#: objFinalDialogue2 Create:32
+msgid "42eb85ec"
+msgstr "нагорі..."
+
+#: objFinalDialogue2 Create:33
+msgid "308c4d33"
+msgstr "І подумав, що нам варто"
+
+#: objFinalDialogue2 Create:34
+msgid "5482fb04"
+msgstr "трохи поговорити про ваш..."
+
+#: objFinalDialogue2 Create:35
+msgid "58566e47"
+msgstr "'рід Занять'"
+
+#: objFinalDialogue2 Create:42
+msgid "c574fccb"
+msgstr "Ні чорта ти не знаєш. Наша"
+
+#: objFinalDialogue2 Create:43
+msgid "43e6a063"
+msgstr "система захищена паролем."
+
+#: objFinalDialogue2 Create:44
+msgid "b6be7f39"
+msgstr "Пароль не знає ніхто,"
+
+#: objFinalDialogue2 Create:45
+msgid "d8f0f7e9"
+msgstr "крім нас двох."
+
+#: objFinalDialogue2 Create:50
+msgid "4b65f9e4"
+msgstr "'I was born in the usa'?"
+
+#: objFinalDialogue2 Create:55
+msgid "df4def99"
+msgstr "Як, у біса, ти про це"
+
+#: objFinalDialogue2 Create:56
+msgid "44501875"
+msgstr "дізнався?"
+
+#: objFinalDialogue2 Create:60
+msgid "e0a5b10c"
+msgstr "Скажімо, тут не обійшлось"
+
+#: objFinalDialogue2 Create:61
+msgid "fba56142"
+msgstr "без магії..."
+
+#: objFinalDialogue2 Create:62
+msgid "e4deb3be"
+msgstr "Тож, щоб я все зрозумів."
+
+#: objFinalDialogue2 Create:63
+msgid "4e106545"
+msgstr "Ви покидьки-націоналісти..."
+
+#: objFinalDialogue2 Create:64
+msgid "3bdec9e1"
+msgstr "Ви погрозами змушуєте своїх"
+
+#: objFinalDialogue2 Create:65
+msgid "73661348"
+msgstr "членів робити брудну роботу."
+
+#: objFinalDialogue2 Create:66
+msgid "013a2920"
+msgstr "І вся ця справа - це"
+
+#: objFinalDialogue2 Create:67
+msgid "8d42aab9"
+msgstr "операція двох людей?"
+
+#: objFinalDialogue2 Create:75
+msgid "fd6740dc"
+msgstr "Можна й так сказати, хоча ми"
+
+#: objFinalDialogue2 Create:76
+msgid "99b76977"
+msgstr "називаємо себе патріотами."
+
+#: objFinalDialogue2 Create:77
+msgid "6ab8528d"
+msgstr "Ми самі зголосилися провести"
+
+#: objFinalDialogue2 Create:78
+msgid "84e81139"
+msgstr "цей маленький експеримент."
+
+#: objFinalDialogue2 Create:79
+msgid "5d6ab969"
+msgstr "Але запевняю тебе, ми -"
+
+#: objFinalDialogue2 Create:80
+msgid "de605e96"
+msgstr "лише верхівка айсберга."
+
+#: objFinalDialogue2 Create:81
+msgid "253a93b2"
+msgstr "Ми розгортаємо операції"
+
+#: objFinalDialogue2 Create:82
+msgid "257be2e7"
+msgstr "по всій країні."
+
+#: objFinalDialogue2 Create:89
+msgid "bba23cfa"
+msgstr "Як ви взагалі вигадали цю"
+
+#: objFinalDialogue2 Create:90
+msgid "d059895a"
+msgstr "божевільну схему?"
+
+#: objFinalDialogue2 Create:94
+msgid "89c7d609"
+msgstr "Божевільну..? Тобі треба"
+
+#: objFinalDialogue2 Create:95
+msgid "1bf2bc57"
+msgstr "зрозуміти, що -"
+
+#: objFinalDialogue2 Create:96
+msgid "9f12dbdb"
+msgstr "Усе, що треба, аби змусити"
+
+#: objFinalDialogue2 Create:97
+msgid "f05cbd53"
+msgstr "людей робити те, що хочеш,"
+
+#: objFinalDialogue2 Create:98
+msgid "62a90a41"
+msgstr "Це змусити їх вірити, що"
+
+#: objFinalDialogue2 Create:99
+msgid "a6b6a697"
+msgstr "інакше будуть наслідки."
+
+#: objFinalDialogue2 Create:100
+msgid "bde081e0"
+msgstr "На цьому принципі тримається"
+
+#: objFinalDialogue2 Create:101
+msgid "e9b42ad5"
+msgstr "усе наше суспільство."
+
+#: objFinalDialogue2 Create:108
+msgid "61b2c20f"
+msgstr "Тож погрозами змушувати людей"
+
+#: objFinalDialogue2 Create:109
+msgid "63964863"
+msgstr "вбивати одне одного - норм?"
+
+#: objFinalDialogue2 Create:113
+msgid "6d06bda6"
+msgstr "Прокинься, чувак. Хіба ти не"
+
+#: objFinalDialogue2 Create:114
+msgid "a52cd49e"
+msgstr "бачиш, що ця країна у війні?"
+
+#: objFinalDialogue2 Create:115
+msgid "49f4578e"
+msgstr "50 Благословень - це фундамент"
+
+#: objFinalDialogue2 Create:116
+msgid "9e0afc8e"
+msgstr "для патріотів."
+
+#: objFinalDialogue2 Create:117
+msgid "3e2aa4ef"
+msgstr "Наші учасники заповнюють"
+
+#: objFinalDialogue2 Create:118
+msgid "b9ed1ac4"
+msgstr "анкету, де вказують..."
+
+#: objFinalDialogue2 Create:119
+msgid "cefa1351"
+msgstr "Що вони готові померти"
+
+#: objFinalDialogue2 Create:120
+msgid "d65e018f"
+msgstr "заради нашої нації."
+
+#: objFinalDialogue2 Create:121
+msgid "086f0bbe"
+msgstr "Ти маєш це пам'ятати,"
+
+#: objFinalDialogue2 Create:122
+msgid "e2ca0952"
+msgstr "ти ж теж учасник, правда?"
+
+#: objFinalDialogue2 Create:130
+msgid "dec4240c"
+msgstr "І ви надієтеся повалити"
+
+#: objFinalDialogue2 Create:131
+msgid "091b52bf"
+msgstr "русо-американську коаліцію..."
+
+#: objFinalDialogue2 Create:132
+msgid "54a59ab9"
+msgstr "Отакими методами?"
+
+#: objFinalDialogue2 Create:138
+msgid "7c0dc5e6"
+msgstr "О, про це ти не"
+
+#: objFinalDialogue2 Create:139
+msgid "52fad6b7"
+msgstr "хвилюйся."
+
+#: objFinalDialogue2 Create:140
+msgid "0e9430f1"
+msgstr "Ми скоро поставимо цю"
+
+#: objFinalDialogue2 Create:141
+msgid "445834db"
+msgstr "країну назад на ноги."
+
+#: objFinalDialogue2 Create:142
+msgid "b52f1f35"
+msgstr "Дай нам п'ять років, і ти"
+
+#: objFinalDialogue2 Create:143
+msgid "5ac4c813"
+msgstr "побачиш, на що ми здатні."
+
+#: objFinalDialogue2 Create:144
+msgid "6a66078a"
+msgstr "Це лише перший крок..."
+
+#: objFinalDialogue2 Create:145
+msgid "b43b34a5"
+msgstr "Згодом ти зрозумієш."
+
+#: objFinalDialogue2 Create:146
+msgid "03c4a4f7"
+msgstr "На нашому боці дуже"
+
+#: objFinalDialogue2 Create:147
+msgid "77d458fe"
+msgstr "впливові люди."
+
+#: objFinalDialogue2 Create:155
+msgid "20a36798"
+msgstr "Знаєш що?"
+
+#: objFinalDialogue2 Create:156
+msgid "97f451b3"
+msgstr "Гадаю, я вже досить почув."
+
+#: objFinalDialogue2 Create:157
+msgid "8fc49d30"
+msgstr "Мене не цікавить"
+
+#: objFinalDialogue2 Create:158
+msgid "d8b59dac"
+msgstr "політика..."
+
+#: objFinalDialogue2 Create:159
+msgid "17f5f7b1"
+msgstr "Ви вже й так змарнували"
+
+#: objFinalDialogue2 Create:160
+msgid "c51a8fb3"
+msgstr "достатньо мого часу."
+
+#: objSteamQuestion Create:10
+msgid "9975cfba"
+msgstr "Примітка: деякі користувачі зараз стикаються"
+
+#: objSteamQuestion Create:10
+msgid "d452593f"
+msgstr "з проблемами з Steamworks. Оновлення незабаром."
+
+#: objSteamQuestion Draw:5
+msgid "2ed8768e"
+msgstr "УВІМКНУТИ"
+
+#: objSteamQuestion Draw:5
+msgid "465f7948"
+msgstr "STEAMWORKS?"
+
+#: objDateRewind Create
+msgid "11b8e0a6"
+msgstr "{} квітня, {}"
+
+#: objDateRewind Create
+msgid "bc42507d"
+msgstr "{} квітня, {}"
+
+#: objDateRewind Create
+msgid "7a302dab"
+msgstr "{} липня, {}"
+
+#: objDateRewind Create
+msgid "8986deec"
+msgstr "{} червня, {}"
+
+#: objDateRewind Create
+msgid "cb6cecf3"
+msgstr "{} червня, {}"
+
+#: objDateRewind Create
+msgid "6dd7c0aa"
+msgstr "{} травня, {}"
+
+#: card.c:63
+msgid "9901b4b4"
+msgstr "НЕ ВДАЛОСЯ ЗБЕРЕГТИ ПРОГРЕС"
+
+#: card.c:86
+msgid "0635517d"
+msgstr "НЕМАЄ КАРТИ ПАМ'ЯТІ"
+
+#: card.c:87
+msgid "9dfc0491"
+msgstr "НЕМАЄ КАРТИ ПАМ'ЯТІ В СЛОТІ {}"
+
+#: card.c:88
+msgid "0a4e572f"
+msgstr "НЕДОСТАТНЬО МІСЦЯ: ТРЕБА {} КБ"
+
+#: card.c:89
+msgid "c4a861e9"
+msgstr "У СЛОТІ {} Є ІНШЕ ЗБЕРЕЖЕННЯ"
+
+#: card.c:90
+msgid "f61bedbd"
+msgstr "ПОМИЛКА ЧИТАННЯ КАРТИ В СЛОТІ {}"
+
+#: card.c:91
+msgid "1422dd95"
+msgstr "ПОМИЛКА ЗАПИСУ НА КАРТУ В СЛОТІ {}"
+
+#: card.c:133
+msgid "55bb707c"
+msgstr "НЕМАЄ КАРТИ"
+
+#: card.c:133
+msgid "9bc68c45"
+msgstr "НЕВІДФОРМАТОВАНА КАРТА PLAYSTATION 2"
+
+#: card.c:133
+msgid "8c3b56a6"
+msgstr "ЗБЕРЕЖЕННЯ"
+
+#: card.c:133
+msgid "c9b4dc12"
+msgstr "КАРТА НЕ ВІДПОВІДАЄ, ВСТАВТЕ ЗНОВУ"
+
+#: card.c:135
+msgid "34ae3912"
+msgstr "НЕМАЄ МІСЦЯ, ЗВІЛЬНІТЬ {} КБ"
+
+#: card.c:136
+msgid "85079b3a"
+msgstr "НОВЕ ЗБЕРЕЖЕННЯ, {} КБ ВІЛЬНО"
+
+#: card.c:136
+msgid "b18b134a"
+msgstr "НОВЕ ЗБЕРЕЖЕННЯ, {} КБ ВІЛЬНО, АКТИВНЕ"
+
+#: card.c:137
+msgid "8ecffcec"
+msgstr "ЗБЕРЕЖЕННЯ, {} З {} РІВНІВ"
+
+#: card.c:137
+msgid "df5f67ec"
+msgstr "ЗБЕРЕЖЕННЯ, {} З {} РІВНІВ, АКТИВНЕ"
+
+#: card.c:141
+msgid "046f2c97"
+msgstr "ОБЕРІТЬ, КУДИ ЗБЕРЕГТИ ПРОГРЕС"
+
+#: card.c:141
+msgid "6692b804"
+msgstr "НА ОБОХ КАРТАХ Є ЗБЕРЕЖЕННЯ, ОБЕРІТЬ ОДНЕ"
+
+#: card.c:141
+msgid "27c6a5d3"
+msgstr "ВСТАВТЕ КАРТУ, ІНАКШЕ ПРОГРЕС БУДЕ ВТРАЧЕНО"
+
+#: card.c:232
+msgid "2fe99ac6"
+msgstr "У СЛОТІ {} ВЖЕ Є ЗБЕРЕЖЕННЯ"
+
+#: card.c:235
+msgid "a78eb71f"
+msgstr "ПРОДОВЖИТИ ГРУ З ЦІЄЇ КАРТИ"
+
+#: card.c:236
+msgid "33dbb973"
+msgstr "ЗБЕРЕЖЕННЯ НА ЦІЙ КАРТІ БУДЕ ВТРАЧЕНО"
+
+#: card.c:238
+msgid "1ad6a496"
+msgstr "ЗАВАНТАЖИТИ"
+
+#: card.c:239
+msgid "c6f3d37b"
+msgstr "ПЕРЕЗАПИСАТИ"
+
+#: card.c:247
+msgid "6988fe63"
+msgstr "СЛОТ 2"
+
+#: card.c:247
+msgid "6a88fff6"
+msgstr "СЛОТ 1"
+
+#: card.c:248
+msgid "47894122"
+msgstr "НЕ ЗБЕРІГАТИ"
+
+#: achieve.c:373
+msgid "7c212e63"
+msgstr "ВІДКРИТО {} З {}"
+
+#: achieve.c:381
+msgid "912ac872"
+msgstr "{} З {}"
+
+#: досягнення:2
+msgid "a5d640e0"
+msgstr "ЗАЛЕЖНИЙ ВІД ТРОФЕЇВ"
+
+#: досягнення:2
+msgid "47c52d6c"
+msgstr "ВІДКРИТИ ВСІ ТРОФЕЇ"
+
+#: досягнення:3
+msgid "c716bf99"
+msgstr "НОВАЧОК КОМБО"
+
+#: досягнення:3
+msgid "0fee8802"
+msgstr "ВИКОНАТИ КОМБО {}X"
+
+#: досягнення:4
+msgid "51c2ba3a"
+msgstr "ДОСВІДЧЕНИЙ У КОМБО"
+
+#: досягнення:5
+msgid "b79f701a"
+msgstr "ПРОФІ КОМБО"
+
+#: досягнення:5
+msgid "513128cd"
+msgstr "ВИКОНАТИ КОМБО 8X"
+
+#: досягнення:7
+msgid "4ac93c60"
+msgstr "КОРОЛЬ КОМБО"
+
+#: досягнення:8
+msgid "55c35025"
+msgstr "ГРА В БІЛЬЯРД"
+
+#: досягнення:8
+msgid "12819b64"
+msgstr "ВЛУЧИТИ У ВОРОГА ЗБРОЄЮ, ЯКА ВІДСКОЧИЛА ВІД СТІНИ"
+
+#: досягнення:9
+msgid "1692765e"
+msgstr "НАЙДЖЕЛ ЛАУРІ"
+
+#: досягнення:9
+msgid "c5bbcce3"
+msgstr "ВИКОРИСТАТИ ЖИВИЙ ЩИТ"
+
+#: досягнення:10
+msgid "54ba661a"
+msgstr "ЕФЕКТ ДОМІНО"
+
+#: досягнення:10
+msgid "8fe7d74a"
+msgstr "КИНУТИ ЗБРОЮ У ВОРОГА ТАК, ЩОБ ЙОГО ЗБРОЯ ВЛУЧИЛА В ІНШОГО"
+
+#: досягнення:11
+msgid "b4c933d1"
+msgstr "НА ВІДМІННО"
+
+#: досягнення:11
+msgid "4a37585c"
+msgstr "ОТРИМАТИ ОЦІНКУ A+ У БУДЬ-ЯКОМУ РОЗДІЛІ"
+
+#: досягнення:12
+msgid "102228c2"
+msgstr "КІНЕЦЬ?"
+
+#: досягнення:12
+msgid "1d746372"
+msgstr "ПРОЙТИ ОСНОВНИЙ СЮЖЕТ"
+
+#: досягнення:13
+msgid "0ac00ba7"
+msgstr "КАРМА"
+
+#: досягнення:13
+msgid "42428e84"
+msgstr "ПОМЕРТИ 1000 РАЗІВ"
+
+#: досягнення:14
+msgid "16afe139"
+msgstr "У МЕНЕ НОВІ ДРУЗІ"
+
+#: досягнення:14
+msgid "cb2615b7"
+msgstr "ВІДКРИТИ ВСЮ ЗБРОЮ"
+
+#: досягнення:15
+msgid "6a8c25bf"
+msgstr "НІЖ ДЛЯ ПРОФІ"
+
+#: досягнення:15
+msgid "9eef6fd3"
+msgstr "ВИКОРИСТАТИ ВСЮ ХОЛОДНУ ЗБРОЮ ХОЧА Б РАЗ"
+
+#: досягнення:16
+msgid "e9bff75a"
+msgstr "КАНАЛІЗАЦІЙНИЙ АЛІГАТОР"
+
+#: досягнення:16
+msgid "fd13d1c2"
+msgstr "ЗНАЙТИ КРОКОДИЛА ДЖОНСА"
+
+#: досягнення:17
+msgid "230e1077"
+msgstr "УВАГА ДО ДЕТАЛЕЙ"
+
+#: досягнення:17
+msgid "ef614fd6"
+msgstr "ЗІБРАТИ ВСІ ЧАСТИНИ ПАЗЛА"
+
+#: досягнення:18
+msgid "4058010d"
+msgstr "БОС"
+
+#: досягнення:18
+msgid "e18a17a1"
+msgstr "РОЗГАДАТИ ПАЗЛ"
+
+#: досягнення:19
+msgid "c3f61932"
+msgstr "ВБИТИ 1989 ВОРОГІВ"
+
+#: досягнення:20
+msgid "73afca3f"
+msgstr "ПРОВІТРИТИ ПРИМІЩЕННЯ"
+
+#: досягнення:20
+msgid "5730e9be"
+msgstr "РОЗБИТИ 200 СКЛЯНИХ ПАНЕЛЕЙ"
+
+#: досягнення:21
+msgid "5c90dd2f"
+msgstr "ЛЮБИТЕЛЬ СОБАК"
+
+#: досягнення:21
+msgid "e184cd94"
+msgstr "ВБИТИ 99 СОБАК"
+
+#: досягнення:22
+msgid "6f50672e"
+msgstr "60 ДО МАШИНИ"
+
+#: досягнення:22
+msgid "a245915b"
+msgstr "ПІДІЙТИ ДО МАШИНИ 60 РАЗІВ"
+
+#: досягнення:23
+msgid "1780065b"
+msgstr "ОСЬ МОЇ ГАРМАТИ"
+
+#: досягнення:23
+msgid "a1a09cc7"
+msgstr "ПРОЙТИ П'ЯТИЙ РОЗДІЛ ГОЛІРУЧ"
+
+#: досягнення:24
+msgid "46199139"
+msgstr "ВИКОРИСТАТИ ВСЮ МЕТАЛЬНУ ЗБРОЮ ХОЧА Б РАЗ"
+
+#: досягнення:25
+msgid "1b737bd3"
+msgstr "ДОГЛЯДАЧ ЗООПАРКУ"
+
+#: досягнення:25
+msgid "dac0003c"
+msgstr "ЗІБРАТИ ВСІ МАСКИ"
+
+#: досягнення:26
+msgid "a756277a"
+msgstr "СТВОЛИ ДЛЯ ПОНТІВ"
+
+#: досягнення:26
+msgid "5f54915b"
+msgstr "ВИКОРИСТАТИ ВСЮ ВОГНЕПАЛЬНУ ЗБРОЮ ХОЧА Б РАЗ"
+
+#: досягнення:27
+msgid "d314bc3e"
+msgstr "ДВОХ ЗАЙЦІВ ОДНИМ ПОСТРІЛОМ"
+
+#: досягнення:27
+msgid "8519f090"
+msgstr "ВЛУЧИТИ В ДВОХ ВОРОГІВ ОДНІЄЮ ЗБРОЄЮ ЗА ОДИН КИДОК"
+
+#: досягнення:28
+msgid "c0f372a9"
+msgstr "КОТЯЧА БІЙКА"
+
+#: досягнення:28
+msgid "4875294c"
+msgstr "ВБИТИ ПАНТЕР У МАСЦІ ПАНТЕРИ БРЕНДОНА"
+
+#: досягнення:29
+msgid "a053dc17"
+msgstr "ЧИМОСЬ ГОРЕНИМ ПАХНЕ"
+
+#: досягнення:29
+msgid "98e22a5c"
+msgstr "ВБИТИ ГАНГСТЕРА НА УНІТАЗІ ПОЖЕЖНОЮ СОКИРОЮ"
+
+#: досягнення:30
+msgid "e2c6da1e"
+msgstr "ЗАЙМИСЯ СВОЇМ ЖИТТЯМ"
+
+#: досягнення:30
+msgid "1203ff2c"
+msgstr "ОТРИМАТИ ОЦІНКУ A+ У ВСІХ РОЗДІЛАХ"
+
+#: досягнення:31
+msgid "565a73ce"
+msgstr "ЗАВЖДИ ЗВЕРХУ"
+
+#: досягнення:31
+msgid "4c5c0cf8"
+msgstr "ВИКОНАТИ КОЖНЕ ДОБИВАННЯ НА ЗЕМЛІ В ГРІ."
+
+#: досягнення:32
+msgid "409e9b23"
+msgstr "ЗВУКИ БІЙКИ ТВАРИН"
+
+#: досягнення:32
+msgid "ff363ec5"
+msgstr "ОДЯГНУТИ ВСІ МАСКИ ХОЧА Б РАЗ"
+
+#: досягнення:33
+msgid "a48745dc"
+msgstr "БЕТМЕН"
+
+#: досягнення:33
+msgid "daeaa9ce"
+msgstr "ПРОЙТИ РОЗДІЛ 2 У МАСЦІ КАЖАНА НАЙДЖЕЛА"
+
+#: досягнення:34
+msgid "6d793510"
+msgstr "ЧИСТА УДАЧА"
+
+#: досягнення:34
+msgid "1b5137e4"
+msgstr "ВЛУЧИТИ В ТРЬОХ АБО БІЛЬШЕ ВОРОГІВ ОДНІЄЮ ЗБРОЄЮ ЗА ОДИН КИДОК"
+
+#: досягнення:35
+msgid "c959f732"
+msgstr "ПРОЙТИ ЕПІЛОГ"
+
+#: досягнення:36
+msgid "700128d0"
+msgstr "ОСЬ І ВСЕ"
+
+#: досягнення:36
+msgid "74c0a4e1"
+msgstr "ПРОЙТИ ЕПІЛОГ ІЗ СЕКРЕТНОЮ КІНЦІВКОЮ"

@@ -1,0 +1,129 @@
+# Гарячі функції рантайму й платформи (R1.9.1, закріплення розміщення коду в кеші інструкцій EE).
+# Скрипт компонування (tools/ps2_linkfile.py) ставить їх першими в .text (з 0x100000), у цьому порядку, а після них —
+# вирівнювання на 8 КБ (шлях кешу інструкцій EE: 16 КБ, 2 шляхи), тож решта коду завжди починається з того самого
+# положення щодо наборів кешу. Редагування холодного коду більше не зсуває гарячий і код подій GML (перевірено: зміна
+# холодної функції в runtime.c — 0 зсунутих гарячих символів і 0 з 2079 функцій подій; консоль: 14.30 / 14.32 мс).
+# Джерело: семплювання всього кадру на консолі, бій автора на нижньому поверсі метро (--replay alley_hobo.rec,
+# --sample 1500-2500, 2026-11-29): функції src/gm і src/platform/ps2 з часткою >= 0.08 % зразків плюс відомі гарячі,
+# вбудовані або з меншою часткою (наприкінці). Порядок — за спаданням частки: консоль, той самий бій, ee_avg —
+# цей порядок 13.15 мс; групування за ланцюжками викликів 14.30; лише 30 перших 13.38; колишнє розміщення 13.69–14.25.
+# Шаблон секції: .text.ІМ'Я та .text.ІМ'Я.* (клони компілятора). Оновлювати — новим профілем, з виміром на консолі.
+# «ІМ'Я 0xРЕЗЕРВ» — функція займає рівно резерв байтів (tools/ps2_linkfile.py): зміна її коду не зсуває решти гарячого
+# коду (R1.9.4: ss_draw_rect +512 байтів зсунула 44 функції — логіка в ігрових вікнах +0.5–0.9 мс на консолі).
+batch_emit_range.constprop.1   # порядок клонів — явно, як у 5292f52 (інакше — порядок у plat_gs.o, його міняє будь-яка правка)
+batch_emit_range.constprop.0
+batch_emit_range
+plat_draw_quad 0x924/0x904   # резерв DEBUG/release, як у 93cee0f (R1.9.2: квад з іншою текстурою — quad_newtex, кінець .text)
+collision_precise 0xd70/0xd48   # резерв DEBUG/release, як у c6f38f2: рідкісні шляхи винесено (GM_RUN7)
+add_tri
+draw_pv 0x46a8/0x4418   # резерв DEBUG/release: місце в 4ba1549 (R1.9.2: draw_soft_surface_gs винесено, noinline)
+gm_frame 0x2370/0x22b0   # резерв DEBUG/release, як у 68a65f9 (R1.9.2: закріплення вбудовування runtime.c)
+_hole_gmb_draw_sprite_ext 0x688/0x670   # місце колишньої gmb_draw_sprite_ext; gmn_draw_sprite_ext — у кінці (злитий шлях)
+gm_round
+gm_collision_solid 0x1428/0x13d8   # резерв DEBUG/release, як у 569f641 (коротший вхід gm_update_bbox)
+gm_iter_next
+gm_draw_sprite_ext 0x4e0/0x4d0   # місце колишньої (R1.9.2: злитий шлях, решта — draw_sprite_slow)
+gmn_iget_var 0x58   # три функції — на місці gm_add (0x128): типізований код кличе їх замість gm_add / gm_iget
+gmn_floor 0x88
+_hole_gmn_lengthdir_x 0x48   # місце колишньої; з «fudge» раннера (GM_RUN7) вона довша — у кінці
+plat_frame_end 0xa70/0xa38   # резерв DEBUG/release, як у 04bc500 (D-92: відправлення — frame_send)
+draw_view 0x8a0/0x888   # резерв DEBUG/release, як у e7b3d86 (R1.9.2: крок плиток — tile_step, noinline)
+clip_poly 0x608/0x5f0   # резерв групи (clip_poly + клони), DEBUG/release, як у 4ba1549
+gs_draw_batch
+cleanup_deleted
+draw_text_ext
+gm_has_draw_event
+clip_rect 0x650/0x640   # резерв групи DEBUG/release, як у 4ba1549 (клон може зникнути — місце лишається)
+call_event
+_hole_tex_find 0x148   # місце tex_find (резерв: решта гарячого коду не зсувається); сама функція — нижче, @0x14a0
+ss_draw_rect 0x1fd0   # резерв: розмір у 958b9e2 (R1.9.4) — наступні гарячі функції на тих самих адресах
+find_event
+tile_writable 0x450/0x448   # резерв DEBUG/release, як у 35ef541: список відкладених тайлів сталий, без realloc
+gm_run_instance_event
+tri
+gm_run_object_event
+queue_room
+gm_iter_identity
+gmn_gget 0x70   # три функції — на місці gm_eq (0xe0)
+_hole_gmn_lengthdir_y 0x38   # так само
+gmn_point_distance 0x38/0x30
+plat_tex_size 0x120   # резерв: розмір динамічних спрайтів винесено (dyn_size, D-82)
+gm_with_begin 0x580/0x558   # резерв DEBUG/release, як у 68a65f9 (R1.9.2: закріплення вбудовування runtime.c)
+set_tex
+tiled
+gmn_mul 0x2c8/0x2c0   # місце gm_mul
+gm_draw_sort_instances
+gm_iget
+gm_path_step
+bind_piece 0xa10/0x91c   # резерв DEBUG/release, як у 93cee0f (R1.9.2: резидентний шматок 0 — тут, решта — bind_piece_full)
+gm_call_script
+tex_use 0x1090/0x1018   # місце 5560cd9: відмову розпакування винесено в alloc_after_dma
+next_line
+part_kick_maybe
+gm_truthy
+plat_draw_color_fan
+tex_entry
+mask_block
+pend_flush 0x748/0x708   # резерв: розмір у 5292f52
+_hole_ad_begin 0x600/0x5f0   # місце групи ad_begin у 5292f52 (інші клони — у кінці)
+gm_sub
+gm_iset 0x418/0x408   # резерв DEBUG/release, як у c6f38f2
+gm_padmap_enter
+builtin_global_get
+plat_draw_tex_tris 0x14d0/0x1490   # резерв DEBUG/release (з клоном constprop), як у 690e8d3: release — без коду профілювання
+field_target_one
+gm_gget
+ellipse
+ss_tile
+gm_gget2
+gm_iget2 0x4e0/0x4b8   # резерв DEBUG/release, як у 68a65f9 (R1.9.2: закріплення вбудовування runtime.c)
+tex_texel
+gm_instance_by_id
+_hole_gm_any_collision 0x9b8/0x998   # місце gm_any_collision у 8e227bc (DEBUG/release); сама функція — у кінці
+gm_fget2
+arr_cell
+# Місце emit_poly у 5292f52 (0x2a80/0x29e8; рідкісний запасний шлях — тепер серед холодного коду). У ньому — gmn_merge_color
+# на наборах 0x1900–0x1aff: Draw плитки диско (7 викликів merge_color на плитку) їх більше нічим не займає.
+_hole_emit_poly 0x10d8/0x1f48
+gmn_merge_color 0x200
+_hole_emit_poly2 0x17a8/0x8a0
+emit_target_regs
+plat_cull_rect
+set_alpha
+set_test
+# R1.9.6 п.5 (2026-12-17): функції, що стали гарячими після злиття квадів і пам'яті кутів (семплер бою Overdose, od4.rec,
+# вікно 3466-3484: quad_commit 3.5 %, quad_sc 2.1 %, to_pv_rest 2.0 %). Просто в кінці списку (2026-12-17, відхилено:
+# +0.16 мс у вікнах тексту) вони лягли на набори I-кешу draw_text_ext і plat_draw_quad — три функції ланцюжка гліфа на
+# двох шляхах. Тут — зміщення з розрахунком наборів (адреса mod 0x2000) щодо закріплених функцій ланцюжків гліфа й спрайта:
+# 0x1148–0x1777 і 0x17bc–0x1c27 — лише draw_text_ext; 0x05f4–0x0727 — вільно.
+@0x1148
+quad_sc
+to_pv_rest
+@0x17c0
+quad_commit
+@0x05f8
+sincos_deg
+
+# tex_find (plat_tex_size на кожен спрайт) лежав на 0x08a8–0x09eb разом із gm_draw_sprite_ext (0x0728–0x0c03) і
+# gmb_draw_sprite_ext (0x0770–0x0df7) — три функції ланцюжка спрайта на двох шляхах. 0x14a0 — поза ланцюжком спрайта.
+@0x14a0
+tex_find
+
+# gm_any_collision (R1.9.2, сітка копій списків, objgrid.c): новий код (виклик gm_obg_scan і перевірка) +0xac байтів не
+# вміщується в старе місце — функція тут, з тим самим зміщенням у наборах I-кешу, що в 8e227bc (DEBUG 0x123a00,
+# release 0x122bd0); на старому місці — резерв, решта гарячого коду не зсувається.
+@0x1a00/0xbd0
+gm_any_collision
+
+# Злитий шлях спрайта (R1.9.2): gmn_draw_sprite_ext → gm_draw_sprite_ext (0x0680–0x0b5f) → sprite_fast на кожен спрайт.
+# Набори I-кешу (адреса mod 0x2000) не перетинаються: sprite_fast 0x0c80, gmn_draw_sprite_ext 0x1400.
+@0x0c80
+sprite_fast
+@0x1400
+gmn_draw_sprite_ext
+ad_begin
+
+# lengthdir_x / _y з «fudge» 0.0001 раннера GM 7.0 (2026-12-28): набори 0x0100–0x027f — поза ланцюжком спрайта й merge_color (диско).
+@0x0100
+gmn_lengthdir_x
+gmn_lengthdir_y

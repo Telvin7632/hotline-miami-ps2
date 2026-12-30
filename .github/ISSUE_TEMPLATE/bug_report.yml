@@ -1,0 +1,25 @@
+name: Problem / Проблема
+description: Something is wrong in the game or in the builder. / Щось не так у грі або збирачі.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach game files, disc images or the built game.
+        Будь ласка, не додавай файлів гри, образів диска чи зібраної гри.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where / Де
+      options: [Game on a real PS2 / Гра на справжній PS2, Game in PCSX2 / Гра в PCSX2, Windows builder / Збирач для Windows, Building from source / Збірка з коду]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / Що сталося
+      description: The level, what you were doing, whether it happens again. For the builder, paste the end of HotlinePS2Builder.log. / Рівень, що ти робив, чи повторюється. Для збирача встав кінець HotlinePS2Builder.log.
+    validations: {required: true}
+  - type: input
+    id: setup
+    attributes:
+      label: Setup / Умови
+      description: Version of this port, language, 480i or 240p, USB stick or disc image. / Версія порту, мова, 480i чи 240p, флешка чи образ.

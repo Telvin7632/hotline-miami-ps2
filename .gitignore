@@ -1,0 +1,22 @@
+*.o
+*.elf
+raw_dump/wad_assets/
+raw_dump/steam_ach/
+raw_dump/*.exe
+raw_dump/*.bin
+__pycache__/
+*.pyc
+.vscode/
+
+build/
+
+# медіа й знімки поза git (bring your own copy)
+raw_dump/*.png
+raw_dump/*.mp4
+# резервні копії злиття / ручних правок
+*.orig
+# музика гри (копія *.ogg з теки Steam) — для tools/gmlc/pack_audio.py
+raw_dump/music/
+
+# мітка Windows для завантажених файлів (WSL)
+*:Zone.Identifier

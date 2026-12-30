@@ -1,0 +1,53 @@
+# Makefile.win — нативна Windows-збірка вікна нового рушія (hm_sdl.exe), крос-компіляція з WSL (mingw-w64).
+# Навіщо: у WSL немає /dev/input — SDL не бачить геймпада; у Windows SDL читає DualSense / Xbox напряму (з вібрацією).
+#
+#   make -f Makefile.win           — build/win/hm_sdl.exe + SDL2.dll (SDL2 завантажує tools/fetch_sdl2_mingw.sh)
+#   tools/run_win.sh [ключі]       — збірка, копія в D:\ps2\hm_pc з даними build/game і запуск у Windows
+#
+# Потрібно: sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev; build/game (make -f Makefile.pc gen).
+CC      := x86_64-w64-mingw32-gcc
+SDLVER  := 2.30.12
+SDL     := build/third_party/sdl2/SDL2-$(SDLVER)/x86_64-w64-mingw32
+OUT     := build/win
+CFLAGS  := -std=c99 -DGM_INST_INLINE -O2 -g -Wall -Wno-unused-label -Wno-unused-variable -Wno-unused-but-set-variable \
+           -Isrc/gm -Ibuild/game -I$(SDL)/include
+# gm_builtin_stubs.c — слабкі заглушки (ELF); у PE/COFF слабкий символ з окремого об'єкта не підхоплюється, тож для
+# Windows — копія лише з заглушками, яких рантайм не визначає (tools/win_stubs.py, за nm), без weak
+GAME_C  := $(filter-out build/game/gm_builtin_stubs.c,$(wildcard build/game/*.c))
+RT_C    := src/gm/alloc_log.c src/gm/value.c src/gm/runtime.c src/gm/builtins.c src/gm/vfs.c src/gm/external.c src/gm/sound.c src/gm/draw.c src/gm/padmap.c \
+           src/gm/padmap_core.c src/gm/paths.c src/gm/path_core.c src/gm/objgrid.c src/gm/blobz.c src/gm/card.c src/gm/achieve.c src/gm/cowmask.c src/gm/updrest.c src/gm/lang.c src/gm/hsv.c
+SDL_SRC := src/platform/pc/main_sdl.c src/platform/pc/plat_gl.c src/platform/pc/script_input.c src/platform/pc/input_record.c src/platform/pc/audio_pc.c src/platform/snd/snd_core.c
+RT_OBJS := $(patsubst %.c,$(OUT)/%.o,$(RT_C))
+OBJS    := $(patsubst %.c,$(OUT)/%.o,$(GAME_C) $(RT_C) $(SDL_SRC)) $(OUT)/gm_builtin_stubs_win.o
+# zlib — статично (без zlib1.dll); libgcc — статично; консоль лишається для журналу [sdl] / [gm]
+LIBS    := -L$(SDL)/lib -lmingw32 -lSDL2main -lSDL2 -lopengl32 -Wl,-Bstatic -lz -Wl,-Bdynamic -lm -static-libgcc -mconsole
+
+all: $(OUT)/hm_sdl.exe $(OUT)/SDL2.dll
+
+$(SDL)/include/SDL2/SDL.h:
+	tools/fetch_sdl2_mingw.sh
+
+$(OUT)/hm_sdl.exe: $(OBJS)
+	$(CC) -o $@ $^ $(LIBS)
+
+$(OUT)/SDL2.dll: $(SDL)/include/SDL2/SDL.h
+	@mkdir -p $(OUT)
+	cp $(SDL)/bin/SDL2.dll $@
+
+$(OUT)/%.o: %.c src/gm/gm.h src/gm/rt.h src/gm/gm_data.h src/gm/gm_tables.h src/gm/gm_platform.h src/gm/path_core.h \
+            src/platform/pc/gl_ext.h | $(SDL)/include/SDL2/SDL.h
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+-include $(OBJS:.o=.d)
+
+$(OUT)/gm_builtin_stubs_win.c: build/game/gm_builtin_stubs.c $(RT_OBJS) tools/win_stubs.py
+	python3 -I tools/win_stubs.py build/game/gm_builtin_stubs.c $@ $(RT_OBJS)
+
+$(OUT)/gm_builtin_stubs_win.o: $(OUT)/gm_builtin_stubs_win.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(OUT)
+
+.PHONY: all clean

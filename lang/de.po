@@ -1,0 +1,152 @@
+# Hotline Miami, мова de (R8.9): лише тексти, яких немає в порту Updated, — екран карт пам'яті, пункти меню. Решта береться з копії гри
+# користувача (tools/loc/port.py). msgid — ключ рядка гри, як у uk.po.
+msgid ""
+msgstr "Language: de\nContent-Type: text/plain; charset=UTF-8\n"
+
+#: scrScoreDraw:67
+msgid "ea0627d8"
+msgstr "DU HAST {}pts BEKOMMEN"
+
+#: scrGetMessage:1288
+msgid "668c977f"
+msgstr "Ich glaube, ich weiß, was du"
+
+#: scrGetMessage:1289
+msgid "6e926e75"
+msgstr "willst... Einen Moment."
+
+#: objTitle Step:140
+msgid "d7a5bfa3"
+msgstr "AUFLÖSUNG 240P"
+
+#: objTitle Step:140
+msgid "048d1696"
+msgstr "AUFLÖSUNG 480I"
+
+#: objTitle Step:141
+msgid "e5a394a0"
+msgstr "MEMORY CARD"
+
+#: objTitle Step:142
+msgid "8ee7f8b1"
+msgstr "ERFOLGE"
+
+#: objTitle Step:143
+msgid "bc6690e6"
+msgstr "SPRACHE EN"
+
+#: card.c:63
+msgid "9901b4b4"
+msgstr "SPEICHERN FEHLGESCHLAGEN"
+
+#: card.c:86
+msgid "0635517d"
+msgstr "KEINE MEMORY CARD"
+
+#: card.c:87
+msgid "9dfc0491"
+msgstr "KEINE MEMORY CARD IN STECKPLATZ {}"
+
+#: card.c:88
+msgid "0a4e572f"
+msgstr "ZU WENIG SPEICHERPLATZ: {} KB BENÖTIGT"
+
+#: card.c:89
+msgid "c4a861e9"
+msgstr "ANDERER SPIELSTAND IN STECKPLATZ {}"
+
+#: card.c:90
+msgid "f61bedbd"
+msgstr "CARD IN STECKPLATZ {} NICHT LESBAR"
+
+#: card.c:91
+msgid "1422dd95"
+msgstr "CARD IN STECKPLATZ {} NICHT BESCHREIBBAR"
+
+#: card.c:133
+msgid "55bb707c"
+msgstr "KEINE CARD"
+
+#: card.c:133
+msgid "9bc68c45"
+msgstr "KEINE FORMATIERTE PLAYSTATION 2 CARD"
+
+#: card.c:133
+msgid "8c3b56a6"
+msgstr "SPIELSTAND"
+
+#: card.c:133
+msgid "c9b4dc12"
+msgstr "CARD REAGIERT NICHT, BITTE NEU EINSTECKEN"
+
+#: card.c:135
+msgid "34ae3912"
+msgstr "KEIN PLATZ, {} KB FREIGEBEN"
+
+#: card.c:136
+msgid "85079b3a"
+msgstr "NEUER SPIELSTAND, {} KB FREI"
+
+#: card.c:136
+msgid "b18b134a"
+msgstr "NEUER SPIELSTAND, {} KB FREI, IN GEBRAUCH"
+
+#: card.c:137
+msgid "8ecffcec"
+msgstr "SPIELSTAND, {} VON {} LEVELS"
+
+#: card.c:137
+msgid "df5f67ec"
+msgstr "SPIELSTAND, {} VON {} LEVELS, IN GEBRAUCH"
+
+#: card.c:141
+msgid "046f2c97"
+msgstr "WÄHLE, WO GESPEICHERT WERDEN SOLL"
+
+#: card.c:141
+msgid "6692b804"
+msgstr "BEIDE CARDS HABEN EINEN SPIELSTAND, WÄHLE EINEN"
+
+#: card.c:141
+msgid "27c6a5d3"
+msgstr "OHNE CARD GEHT DEIN FORTSCHRITT VERLOREN"
+
+#: card.c:232
+msgid "2fe99ac6"
+msgstr "STECKPLATZ {} HAT SCHON EINEN SPIELSTAND"
+
+#: card.c:235
+msgid "a78eb71f"
+msgstr "SPIEL VON DIESER CARD FORTSETZEN"
+
+#: card.c:236
+msgid "33dbb973"
+msgstr "DER SPIELSTAND AUF DIESER CARD GEHT VERLOREN"
+
+#: card.c:238
+msgid "1ad6a496"
+msgstr "LADEN"
+
+#: card.c:239
+msgid "c6f3d37b"
+msgstr "ÜBERSCHREIBEN"
+
+#: card.c:247
+msgid "6988fe63"
+msgstr "STECKPLATZ 2"
+
+#: card.c:247
+msgid "6a88fff6"
+msgstr "STECKPLATZ 1"
+
+#: card.c:248
+msgid "47894122"
+msgstr "NICHT SPEICHERN"
+
+#: achieve.c:373
+msgid "7c212e63"
+msgstr "{} VON {} FREIGESCHALTET"
+
+#: achieve.c:381
+msgid "912ac872"
+msgstr "{} VON {}"

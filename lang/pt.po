@@ -1,0 +1,168 @@
+# Hotline Miami, мова pt (R8.9): лише тексти, яких немає в порту Updated, — екран карт пам'яті, пункти меню. Решта береться з копії гри
+# користувача (tools/loc/port.py). msgid — ключ рядка гри, як у uk.po.
+msgid ""
+msgstr "Language: pt\nContent-Type: text/plain; charset=UTF-8\n"
+
+#: scrScoreDraw:67
+msgid "ea0627d8"
+msgstr "VOCÊ GANHOU {}pts"
+
+#: scrGetMessage:1288
+msgid "668c977f"
+msgstr "Acho que sei o que você"
+
+#: scrGetMessage:1289
+msgid "6e926e75"
+msgstr "quer... Um momento."
+
+#: objTitle Step:140
+msgid "d7a5bfa3"
+msgstr "RESOLUÇÃO 240P"
+
+#: objTitle Step:140
+msgid "048d1696"
+msgstr "RESOLUÇÃO 480I"
+
+#: objTitle Step:141
+msgid "e5a394a0"
+msgstr "CARTÃO DE MEMÓRIA"
+
+#: objTitle Step:142
+msgid "8ee7f8b1"
+msgstr "CONQUISTAS"
+
+#: objTitle Step:143
+msgid "bc6690e6"
+msgstr "IDIOMA EN"
+
+#: card.c:63
+msgid "9901b4b4"
+msgstr "FALHA AO SALVAR O SEU PROGRESSO"
+
+#: card.c:86
+msgid "0635517d"
+msgstr "NENHUM CARTÃO DE MEMÓRIA"
+
+#: card.c:87
+msgid "9dfc0491"
+msgstr "NENHUM CARTÃO DE MEMÓRIA NO SLOT {}"
+
+#: card.c:88
+msgid "0a4e572f"
+msgstr "ESPAÇO INSUFICIENTE: SÃO NECESSÁRIOS {} KB"
+
+#: card.c:89
+msgid "c4a861e9"
+msgstr "HÁ OUTRO JOGO SALVO NO SLOT {}"
+
+#: card.c:90
+msgid "f61bedbd"
+msgstr "NÃO É POSSÍVEL LER O CARTÃO NO SLOT {}"
+
+#: card.c:91
+msgid "1422dd95"
+msgstr "NÃO É POSSÍVEL GRAVAR NO CARTÃO NO SLOT {}"
+
+#: card.c:133
+msgid "55bb707c"
+msgstr "SEM CARTÃO"
+
+#: card.c:133
+msgid "9bc68c45"
+msgstr "CARTÃO PLAYSTATION 2 NÃO FORMATADO"
+
+#: card.c:133
+msgid "8c3b56a6"
+msgstr "JOGO SALVO"
+
+#: card.c:133
+msgid "c9b4dc12"
+msgstr "O CARTÃO NÃO RESPONDE, INSIRA-O DE NOVO"
+
+#: card.c:135
+msgid "34ae3912"
+msgstr "SEM ESPAÇO, LIBERE {} KB"
+
+#: card.c:136
+msgid "85079b3a"
+msgstr "NOVO JOGO SALVO, {} KB LIVRES"
+
+#: card.c:136
+msgid "b18b134a"
+msgstr "NOVO JOGO SALVO, {} KB LIVRES, EM USO"
+
+#: card.c:137
+msgid "8ecffcec"
+msgstr "JOGO SALVO, {} DE {} FASES"
+
+#: card.c:137
+msgid "df5f67ec"
+msgstr "JOGO SALVO, {} DE {} FASES, EM USO"
+
+#: card.c:141
+msgid "046f2c97"
+msgstr "ESCOLHA ONDE SALVAR O SEU PROGRESSO"
+
+#: card.c:141
+msgid "6692b804"
+msgstr "OS DOIS CARTÕES TÊM UM JOGO SALVO, ESCOLHA UM"
+
+#: card.c:141
+msgid "27c6a5d3"
+msgstr "INSIRA UM CARTÃO OU O SEU PROGRESSO SERÁ PERDIDO"
+
+#: card.c:232
+msgid "2fe99ac6"
+msgstr "O SLOT {} JÁ TEM UM JOGO SALVO"
+
+#: card.c:235
+msgid "a78eb71f"
+msgstr "CONTINUAR O JOGO DESTE CARTÃO"
+
+#: card.c:236
+msgid "33dbb973"
+msgstr "O JOGO SALVO NESTE CARTÃO SERÁ PERDIDO"
+
+#: card.c:238
+msgid "1ad6a496"
+msgstr "CARREGAR"
+
+#: card.c:239
+msgid "c6f3d37b"
+msgstr "SUBSTITUIR"
+
+#: card.c:247
+msgid "6988fe63"
+msgstr "SLOT 2"
+
+#: card.c:247
+msgid "6a88fff6"
+msgstr "SLOT 1"
+
+#: card.c:248
+msgid "47894122"
+msgstr "NÃO SALVAR"
+
+#: achieve.c:373
+msgid "7c212e63"
+msgstr "{} DE {} DESBLOQUEADAS"
+
+#: achieve.c:381
+msgid "912ac872"
+msgstr "{} DE {}"
+
+#: objScoreStats Create:37 (рядок порту заходить на цифри)
+msgid "c47bfd5b"
+msgstr "BÔNUS TEMPO:"
+
+#: scrShowDate:15 (у порту пропущено «de»)
+msgid "f2765b55"
+msgstr "{} de junho de {}"
+
+#: scrShowDate:18 (так само)
+msgid "8f5ce34e"
+msgstr "{} de julho de {}"
+
+#: objEnemy, список бонусів (рядок порту ширший за екран)
+msgid "f634a392"
+msgstr "Captura sob Pressão"

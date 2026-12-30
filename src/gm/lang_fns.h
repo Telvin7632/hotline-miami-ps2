@@ -1,0 +1,21 @@
+/* Функції, що показують або міряють текст: LANG_FN(ім'я, аргумент-рядок, другий аргумент-рядок або −1). Єдиний список — для lang.c і транспілятора
+ * (codegen_c.py). string_length і string_copy — лише в об'єктах, які малюють напис по літері (codegen_c.py: LANG_LETTERS). */
+LANG_FN(draw_text, 2, -1)
+LANG_FN(draw_text_transformed, 2, -1)
+LANG_FN(draw_text_color, 2, -1)
+LANG_FN(string_width, 0, -1)
+LANG_FN(string_height, 0, -1)
+LANG_FN(string_length, 0, -1)
+LANG_FN(string_copy, 0, -1)
+LANG_FN(hm_text_lines, 2, -1)
+LANG_FN(hm_text_height, 0, -1)
+LANG_FN(hm_text_grow, 2, -1)
+LANG_FN(hm_fit_text, 0, -1)
+LANG_PAIR(hm_line, 1, 2)          /* репліка: два рядки перекладаються разом (tr_pair) */
+LANG_PAIR(hm_anchor_text, 0, 1)
+LANG_FN(hm_anchor_fit, 1, -1)
+LANG_FN(hm_row_x, 0, -1)
+LANG_FN(hm_row_y, 0, -1)
+LANG_FN(hm_two, 0, -1)
+LANG_FN(hm_wrap_to, 0, -1)
+LANG_FN(hm_pick, 0, 1)

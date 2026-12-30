@@ -1,0 +1,67 @@
+# Makefile.pc — PC-збірка нового рушія (рантайм GM + транспільований код гри).
+#
+#   make -f Makefile.pc            — build/pc/hm_headless (без вікна), build/pc/hm_sdl (вікно, SDL2 + OpenGL)
+#                                    і build/pc/hm_gssim (PS2-рендер plat_gs.c на симуляторі GS, знімки кадрів)
+#   make -f Makefile.pc DOUBLE=1   — дійсні як double (порівняння з float, D-45)
+#   make -f Makefile.pc gen        — перегенерувати build/game (транспілятор + дані)
+#
+# Потрібно: build/extracted (python3 -I tools/gm7dec/extract_all.py raw_dump/HotlineMiami_Original.exe)
+
+# DEBUG=0 / CRT=0 / DOUBLE=0 — те саме, що не задано ($(if ...) вважає «0» істиною)
+override DOUBLE := $(filter-out 0,$(DOUBLE))
+
+CC      ?= gcc
+OUT     := build/pc$(if $(DOUBLE),_double,)
+CFLAGS  := -std=c99 -DGM_INST_INLINE -O1 -g -Wall -Wno-unused-label -Wno-unused-variable -Wno-unused-but-set-variable \
+           -Isrc/gm -Ibuild/game $(if $(DOUBLE),-DGM_REAL_DOUBLE,)
+GAME_C  := $(wildcard build/game/*.c)
+RT_C    := src/gm/alloc_log.c src/gm/value.c src/gm/runtime.c src/gm/builtins.c src/gm/vfs.c src/gm/external.c src/gm/sound.c src/gm/draw.c src/gm/padmap.c src/gm/padmap_core.c src/gm/paths.c src/gm/path_core.c src/gm/objgrid.c src/gm/blobz.c src/gm/card.c src/gm/achieve.c src/gm/cowmask.c src/gm/updrest.c src/gm/lang.c src/gm/hsv.c
+HEADLESS:= src/platform/pc/main_headless.c src/platform/pc/plat_null.c src/platform/pc/script_input.c src/platform/pc/input_record.c src/platform/pc/debug_carry.c \
+            src/platform/pc/debug_objlog.c src/platform/pc/audio_pc.c src/platform/snd/snd_core.c
+OBJS    := $(patsubst %.c,$(OUT)/%.o,$(GAME_C) $(RT_C) $(HEADLESS))
+
+SDL_SRC := src/platform/pc/main_sdl.c src/platform/pc/plat_gl.c src/platform/pc/script_input.c src/platform/pc/input_record.c src/platform/pc/audio_pc.c src/platform/snd/snd_core.c
+CORE_OBJS := $(patsubst %.c,$(OUT)/%.o,$(GAME_C) $(RT_C))
+SDL_OBJS  := $(patsubst %.c,$(OUT)/%.o,$(SDL_SRC))
+
+GSSIM_SRC := src/platform/gssim/main_gssim.c src/platform/gssim/gssim.c src/platform/gssim/card_demo.c src/platform/ps2/plat_gs.c src/platform/pc/script_input.c src/platform/pc/input_record.c src/platform/pc/debug_carry.c src/platform/pc/debug_objlog.c \
+             src/platform/ps2/texstore.c src/platform/ps2/soft_surf.c src/platform/ps2/soft_fx.c src/platform/ps2/ram_split.c src/platform/ps2/screen_mode.c
+GSSIM_OBJS := $(patsubst %.c,$(OUT)/%.o,$(GSSIM_SRC))
+GSSIM_INC := -Isrc/platform/gssim/include -Isrc/platform/gssim -Isrc/platform/ps2 -Isrc/platform/pc
+
+all: $(OUT)/hm_headless $(OUT)/hm_sdl $(OUT)/hm_gssim
+
+$(OUT)/hm_gssim: $(CORE_OBJS) $(GSSIM_OBJS)
+	$(CC) -o $@ $^ -lz -lm
+
+$(GSSIM_OBJS): CFLAGS := $(filter-out -std=c99,$(CFLAGS)) -std=gnu99 $(GSSIM_INC)
+$(GSSIM_OBJS): src/platform/ps2/plat_ps2.h src/platform/ps2/soft_surf.h src/platform/ps2/texstore.h \
+               src/platform/gssim/gssim.h src/platform/gssim/include/gsKit.h
+
+sdl: $(OUT)/hm_sdl
+
+$(OUT)/hm_sdl: $(CORE_OBJS) $(SDL_OBJS)
+	$(CC) -o $@ $^ $(shell sdl2-config --libs) -lGL -lz -lm
+
+$(OUT)/src/platform/pc/main_sdl.o $(OUT)/src/platform/pc/plat_gl.o: CFLAGS += $(shell sdl2-config --cflags)
+
+gen:
+	python3 -I tools/gmlc/codegen_c.py
+	python3 -I tools/gmlc/pack_data.py
+	python3 -I tools/gmlc/pack_audio.py
+	python3 -I tools/gmlc/pack_mc_icon.py
+
+$(OUT)/hm_headless: $(OBJS)
+	$(CC) -o $@ $^ -lz -lm
+
+$(OUT)/%.o: %.c src/gm/gm.h src/gm/rt.h src/gm/gm_data.h src/gm/gm_tables.h src/gm/gm_platform.h src/gm/path_core.h
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+# -MMD -MP: залежності від усіх заголовків (gm_ids.h, gm_inst*.h …)
+-include $(sort $(OBJS:.o=.d) $(SDL_OBJS:.o=.d) $(GSSIM_OBJS:.o=.d))
+
+clean:
+	rm -rf build/pc build/pc_double
+
+.PHONY: all gen clean sdl
