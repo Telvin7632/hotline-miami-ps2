@@ -4,7 +4,7 @@
 
 - `tools/audio/stb_vorbis.c` by Sean Barrett: public domain or MIT, the text is at the end of the file.
 
-- The screenshots in `docs/images` show Hotline Miami. Its art and text belong to their owners and are not covered by this project's licence. The logo and the banners next to them are our own (`tools/repo_art.py`).
+- The screenshots in `docs/images` show Hotline Miami. Its art and text belong to their owners and are not covered by this project's licence. The logo and the banner next to them are our own (`tools/repo_art.py`), except the frame of the game on the TV in the banner.
 
 **Used as a reference**
 

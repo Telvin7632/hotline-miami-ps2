@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/banner.png" alt="Hotline Miami, unofficial PlayStation 2 port" width="100%"></p>
+<p align="center"><img src="docs/images/banner.png" alt="Hotline Miami on a CRT TV: an unofficial native PlayStation 2 port" width="100%"></p>
 
 # Hotline Miami for PlayStation 2
 
@@ -42,7 +42,7 @@ The author has played the game on a real console from the start to the credits. 
 - nine languages: English, French, Portuguese, Spanish, Russian, German, Polish, Japanese, Ukrainian;
 - 480i, or 240p for tube TVs.
 
-On a real console it averages 59 frames per second, measured over 4.5 hours of play.
+The game targets 60 frames per second. On a real console it averages 59, measured over 4.5 hours of play.
 
 ## Differences from the PC version
 
