@@ -42,7 +42,7 @@ Start the `.iso` like any other game. If you have no memory card in the emulator
 
 ## Open PS2 Loader and burnt discs
 
-The image is a normal PS2 DVD image. Neither Open PS2 Loader nor a burnt DVD has been tested on a real console yet. The USB folder has.
+The image is a normal PS2 DVD image. On a real console it has been tested in Open PS2 Loader with the image on a hard drive. A burnt DVD has not been tested yet. The USB folder for uLaunchELF has.
 
 **Open PS2 Loader.** Tick "For Open PS2 Loader" in the builder and choose the stick itself. You will get:
 
