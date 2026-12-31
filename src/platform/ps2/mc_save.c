@@ -56,7 +56,7 @@ static struct {
     unsigned size[MCS_N];
     char data[MCS_N][MCS_FILE_MAX];
     int have[MCS_N];
-    int given[MCS_N];           /* файл уже задано (--save): головніший за карту */
+    int given[MCS_N];           /* файл уже задано (--save): переноситься на карту, якщо на ній ще немає збереження */
     void (*next)(const char *name, const char *data, unsigned long size, int deleted);   /* попередній обробник (--save пише ще й у свій файл) */
     int dirty, delay, fails;
     int missed;                 /* спроби вичерпано, зміни на карту не потрапили */
@@ -454,7 +454,18 @@ HM_TAIL int mc_save_load(void) {
             s.port = k;
             s.known = s.sl[k].c.st == GM_CARD_FREE;   /* збереження, мабуть, є: перед записом перечитати (co_write) */
         }
-    for (k = 0; k < MCS_N; k++)   /* --save разом із --mc: перенести на карту */
+#ifdef HM_DEBUG
+    /* --save разом із --mc, а на карті вже є збереження: головніша карта, файл на ПК оновлюється з неї. Навпаки не можна: 2026-12-30
+     * файл, що лишився на ПК від попереднього сеансу, затер так 63 збереження, зроблені з флешки. */
+    for (k = 0; k < MCS_N && s.has; k++) {
+        if (s.have[k]) {
+            if (s.given[k]) gm_vfs_put(s_name[k], s.data[k], s.size[k]);
+            if (next) next(s_name[k], s.data[k], s.size[k], 0);
+        } else if (s.given[k]) gm_vfs_drop(s_name[k]);   /* файла в цьому збереженні немає */
+        s.given[k] = 0;
+    }
+#endif
+    for (k = 0; k < MCS_N; k++)   /* --save разом із --mc: перенести на порожню карту */
         if (s.given[k] && (p = gm_vfs_get(s_name[k], &n)) != 0) persist(s_name[k], p, n, 0);
     s.next = next;
     gm_vfs_persist_hook = persist;

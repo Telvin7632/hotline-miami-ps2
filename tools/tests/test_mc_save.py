@@ -27,7 +27,7 @@ class McSave(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
         cls.so = os.path.join(cls.tmp, "mc.so")
-        r = subprocess.run([CC, "-std=gnu99", "-O1", "-g", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC", "-Wl,-Bsymbolic", "-I", FAKE,
+        r = subprocess.run([CC, "-std=gnu99", "-O1", "-g", "-DHM_DEBUG", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC", "-Wl,-Bsymbolic", "-I", FAKE,
                             "-I", os.path.join(ROOT, "src", "gm"), "-I", os.path.join(ROOT, "src", "platform", "ps2"), "-o", cls.so,
                             os.path.join(ROOT, "src", "platform", "ps2", "mc_save.c"), os.path.join(FAKE, "mc_fake.c"), "-lz"],
                            capture_output=True, text=True)
@@ -425,24 +425,37 @@ class McSave(unittest.TestCase):
         self.assertEqual(self.vfs()[SAVES], b"B")
 
     def test_import_from_file(self):
-        """--save разом із --mc: файл з ПК головніший, переноситься на карту й далі пишеться в обидва місця"""
-        for old in (None, b"old"):
-            self.card()
-            if old:
-                self.boot()
-                self.write(SAVES, old)
-                self.write(ACH, b"1")
-            self.c.fk_power()
-            self.c.fk_next(1)
-            self.c.gm_vfs_put(SAVES, b"fromPC", ctypes.c_ulong(6))
-            self.c.mc_save_load()
-            self.assertEqual(self.vfs(), {SAVES: b"fromPC", **({ACH: b"1"} if old else {})})
-            self.c.fk_ticks(400)
-            self.assertEqual(self.c.fk_next(0), 0)   # у файл ПК — лише записи гри
-            self.write(VOLUME, b"50")
-            self.assertEqual(self.c.fk_next(0), 1)
-            self.assertEqual(self.boot(), 1)
-            self.assertEqual(self.vfs(), {SAVES: b"fromPC", VOLUME: b"50", **({ACH: b"1"} if old else {})})
+        """--save разом із --mc на порожній карті: файл з ПК переноситься на неї, далі гра пише в обидва місця"""
+        self.card()
+        self.c.fk_power()
+        self.c.fk_next(1)
+        self.c.gm_vfs_put(SAVES, b"fromPC", ctypes.c_ulong(6))
+        self.c.mc_save_load()
+        self.assertEqual(self.vfs(), {SAVES: b"fromPC"})
+        self.c.fk_ticks(400)
+        self.assertEqual(self.c.fk_next(0), 0)   # у файл ПК — лише записи гри
+        self.write(VOLUME, b"50")
+        self.assertEqual(self.c.fk_next(0), 1)
+        self.assertEqual(self.boot(), 1)
+        self.assertEqual(self.vfs(), {SAVES: b"fromPC", VOLUME: b"50"})
+
+    def test_save_on_the_card_beats_the_file(self):
+        """--save разом із --mc, а на карті вже є збереження (play29): карту не змінено, гра починає з неї, файл на ПК оновлено"""
+        self.saved(b"card")
+        self.write(ACH, b"1")
+        before = [self.file(0, n) for n in (b"save.0", b"save.1")]
+        self.c.fk_power()
+        self.c.fk_next(1)
+        self.c.gm_vfs_put(SAVES, b"old file", ctypes.c_ulong(8))
+        self.c.gm_vfs_put(VOLUME, b"77", ctypes.c_ulong(2))   # на карті такого файла немає
+        self.assertEqual(self.c.mc_save_load(), 1)
+        self.assertEqual(self.vfs(), {SAVES: b"card", ACH: b"1"})
+        self.assertEqual(self.c.fk_next(0), 2)                # обидва файли карти — на ПК
+        self.c.fk_ticks(400)
+        self.assertEqual([self.file(0, n) for n in (b"save.0", b"save.1")], before)
+        self.write(SAVES, b"card+1")
+        self.assertEqual(self.boot(), 1)
+        self.assertEqual(self.vfs(), {SAVES: b"card+1", ACH: b"1"})
 
     # --- вибір карти (D-96)
     NONE, BAD, FULL, FREE, SAVE, UNREAD = range(6)

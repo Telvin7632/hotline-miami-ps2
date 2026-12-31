@@ -99,7 +99,7 @@ Controls: `hm_sdl`, Windows and PS2 use PlayStation (D-71); `hm_headless` and `h
 | `--ram-hold KB` (PS2), `--ram-kb KB` (`hm_gssim`) | an artificial shortage of RAM: take a part of the heap / a tile region of the given size |
 | `--bench-soft N` | a micro-benchmark of software drawing and a self-check of the fast copies (`blit_selftest`) on the real EE |
 | `--quit-exit` | after EXIT GAME really leave to the browser even when started from `host:` (to check leaving in PCSX2). Without the key a game from `host:` prints `quit done` and waits, and `run_ps2link.sh` returns the console to PS2Link |
-| `--mc` | saving to the Memory Card (D-91). Without any start keys the card always works, with any other keys only with this one. Together with `--save` the file wins: it is copied to the card, then the game writes to both |
+| `--mc` | saving to the Memory Card (D-91). Without any start keys the card always works, with any other keys only with this one. Together with `--save` the save on the card wins: the game starts from it and updates the file; the file is copied only to an empty card. Then the game writes to both |
 | `--scenario NAME` | a scenario from `tools/scenarios/` built into the program |
 | `--ff F` | up to frame F without showing anything (≈ 100 frames/s; the screen stands still); around the shots of `--vshot(s)` showing switches on by itself, so the keys can be combined |
 | `--hold F` | stop the logic after frame F |

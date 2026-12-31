@@ -94,14 +94,19 @@ arec="" asave=""
 for ((i = 0; i + 1 < ${#argv[@]}; i++)); do
     case "${argv[i]}" in --record) arec=${argv[i+1]#host:} ;; --save) asave=${argv[i+1]#host:} ;; esac
 done
-if [ -n "$arec" ] && [ -n "$asave" ] && [ -f "$dir/$asave" ]; then
+start_copy() {
+    [ -n "$arec" ] && [ -n "$asave" ] && [ -f "$dir/$asave" ] || return 0
     mkdir -p build/ps2link/rec
     cp "$dir/$asave" "build/ps2link/rec/$(basename "${arec%.rec}").start.dat"
     # гучність музики входить у стан гри: без цього файла відтворення запису розійдеться в global.mvol
     for x in vol ach; do
         if [ -f "$dir/$asave.$x" ]; then cp "$dir/$asave.$x" "build/ps2link/rec/$(basename "${arec%.rec}").start.dat.$x"; fi
     done
-fi
+}
+start_copy
+# --mc: на карті є збереження — гра починає з нього й одразу оновлює файли --save (mc_save.c); початкова копія тоді — вони
+card_start=0
+for x in "${argv[@]}"; do if [ "$x" = "--mc" ]; then card_start=1; fi; done
 timeout 10 ps2client -h "$PS2_IP" reset || { echo "ps2client reset не вдався" >&2; exit 1; }
 mkdir -p "$(dirname "$log")"
 : > "$log"
@@ -120,6 +125,10 @@ rc=0
 (cd "$dir" && exec timeout "$seconds" ps2client -h "$PS2_IP" execee "host:$name" "${argv[@]}") &
 cpid=$!
 while kill -0 "$cpid" 2>/dev/null; do
+    if [ $card_start = 1 ] && grep -q '^\[mc\] load:' "$log"; then
+        card_start=0
+        start_copy
+    fi
     # гра через host: після EXIT GAME стоїть на останньому кадрі (main_ps2.c: quit) — без reset це виглядає як зависання
     if tail -n 40 "$log" | grep -qE '^\[ps2\] quit done'; then
         echo "[run_ps2link] гру завершено з меню — повертаю консоль у PS2Link"
