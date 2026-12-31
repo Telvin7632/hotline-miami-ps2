@@ -44,6 +44,35 @@ The author has played the game on a real console from the start to the credits. 
 
 On a real console it averages 59 frames per second, measured over 4.5 hours of play.
 
+## Differences from the PC version
+
+**Picture**
+
+- **You see a smaller part of the level**: 320×224 of the game's 399×255 pixels, about 80 % of the width and 88 % of the height. In return every pixel of the game is exactly 2×2 pixels of the screen, so the picture stays sharp. In 240p you see a little more, 320×240. Hold L2 to look further.
+- The score, the labels and the text are moved to the visible part. Some long texts are smaller or take two lines.
+- 4:3 and 60 Hz only, also on PAL consoles. No widescreen and no 480p.
+- A few effects are simpler: the smoke behind the credits, for example, is drawn at a lower resolution.
+- In the busiest scenes the picture may come one frame (1/60 s) later after you press a button.
+
+**Sound**
+
+- The effects are stored at 22 kHz, as in the 2012 version, not at 44 kHz as in the updated one: the console has little sound memory. The music is complete.
+- There is a stereo or mono choice.
+
+**Controls and saves**
+
+- DualShock 2 only, with the PlayStation controls of the updated version. No keyboard and mouse.
+- The game saves to a memory card. Saves from the PC cannot be used.
+- No leaderboards and no cloud saves. The achievements are inside the game and do not reach Steam.
+
+**Added**
+
+- Ukrainian language and the 240p mode.
+- The mask Russell, which the updated version has only on PlayStation.
+- The bonus level EXPOSED is always open.
+
+The complete list, with the reason for every difference: [docs/en/DEVIATIONS.md](docs/en/DEVIATIONS.md).
+
 ## How to play
 
 There is a [builder for Windows](https://github.com/Telvin7632/hotline-miami-ps2/releases) that needs no programming tools. It takes your Steam copy and makes a folder for a USB stick or a disc image. The guide covers everything from building to common problems: [docs/user/GUIDE.en.md](docs/user/GUIDE.en.md).
