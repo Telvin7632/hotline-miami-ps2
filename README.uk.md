@@ -19,14 +19,14 @@
 
 <table>
   <tr>
-    <td><img src="docs/images/fight.png" alt="бій у рівні з офісом" width="280"></td>
-    <td><img src="docs/images/club.png" alt="бій на танцполі" width="280"></td>
-    <td><img src="docs/images/menu.png" alt="головне меню" width="280"></td>
+    <td><img src="docs/images/metro-uk.png" alt="перший рівень, метро" width="280"></td>
+    <td><img src="docs/images/club-uk.png" alt="бій на танцполі" width="280"></td>
+    <td><img src="docs/images/menu-uk.png" alt="головне меню" width="280"></td>
   </tr>
   <tr>
-    <td><img src="docs/images/masks.png" alt="вибір маски" width="280"></td>
-    <td><img src="docs/images/combo.png" alt="комбо й досягнення" width="280"></td>
-    <td><img src="docs/images/ukrainian.png" alt="розмова українською" width="280"></td>
+    <td><img src="docs/images/masks-uk.png" alt="вибір маски" width="280"></td>
+    <td><img src="docs/images/fight-uk.png" alt="бій на нижньому поверсі метро" width="280"></td>
+    <td><img src="docs/images/dialogue-uk.png" alt="розмова в лікарні" width="280"></td>
   </tr>
 </table>
 

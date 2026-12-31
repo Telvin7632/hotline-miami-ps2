@@ -19,12 +19,14 @@ You build the PS2 version yourself, from your own copy of the game. The builder 
 1. Unpack the whole archive, for example to `C:\HotlinePS2Builder`. The path must contain Latin letters only.
 2. Run `HotlinePS2Builder.exe`. If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**: the program is not signed, so Windows does not know it.
 3. The game folder is found automatically. If it is not, pick it yourself: in Steam, right-click the game, then **Manage**, **Browse local files**.
-4. Choose what to make:
-   - **HM folder** for a USB stick;
-   - **Disc image (.iso)** for PCSX2.
+4. Choose what you will play from:
+   - **USB stick**: the `HM` folder for uLaunchELF / wLaunchELF;
+   - **Disc image (.iso)**: for PCSX2, Open PS2 Loader or a DVD. You can add to it:
+     - a cover, a background and game info **for Open PS2 Loader**;
+     - a **case cover and disc label** to print, as a PDF file.
 5. Press **Build**. It takes about a minute on a fast 16-thread PC and longer on a slower one.
 
-The builder sends nothing anywhere. It may download the achievement icons from Steam's public server if they are not on your PC yet.
+The builder sends nothing anywhere. It may only download the achievement icons and the pictures for the cover from Steam's public server, if they are not on your PC yet.
 
 ## Playing from a USB stick
 
@@ -40,7 +42,15 @@ Start the `.iso` like any other game. If you have no memory card in the emulator
 
 ## Open PS2 Loader and burnt discs
 
-The image is a normal PS2 DVD image. For Open PS2 Loader, copy it to the `DVD` folder of your stick and keep its name, `HMPS_000.01.Hotline Miami.iso`. Neither this nor a burnt DVD has been tested on a real console yet. The USB folder has.
+The image is a normal PS2 DVD image. Neither Open PS2 Loader nor a burnt DVD has been tested on a real console yet. The USB folder has.
+
+**Open PS2 Loader.** Tick "For Open PS2 Loader" in the builder and choose the stick itself. You will get:
+
+- `DVD/HMPS_000.01.Hotline Miami.iso`: the game; keep the name, Open PS2 Loader recognises the game by it;
+- `ART`: the cover, the background, the disc and the logo; to see them, switch on cover art in the settings of Open PS2 Loader;
+- `CFG`: the game info. Your own settings for the game in this file stay.
+
+**The cover to print** is the file `Hotline Miami - cover.pdf` next to the image. Print it on A4 at 100 %: the first page is the insert for a DVD case (273 × 183 mm), the second is the disc label (117 mm). To have your own lettering in the black strip at the top instead of plain text, make a folder `logos` next to the builder and put PNG pictures with a transparent background there: `front.png` for the cover, `spine.png` for the spine.
 
 ## Controls
 

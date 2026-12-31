@@ -10,11 +10,11 @@ cd "$(dirname "$0")/../.."
 WIN_PY=${WIN_PY:-/mnt/c/Users/$(cmd.exe /c 'echo %USERNAME%' 2>/dev/null | tr -d '\r')/AppData/Local/Programs/Python/Python314/python.exe}
 base=${HM_BUILDER_DL:-/mnt/d/ps2/hm_builder}
 stage=$base/stage/HotlinePS2Builder
-[ -f build/game/objects_0.c ] || { echo "немає build/game — make -f Makefile.pc gen" >&2; exit 1; }
+[ -f build/game/objects_0.c ] || { echo "build/game is missing: make -f Makefile.pc gen" >&2; exit 1; }
 rm -rf "$stage"
 mkdir -p "$stage/engine/bin"
 # лише файли з git, без тестів і того, що збирачу не потрібне
-git ls-files tools/gm7dec tools/gmlc tools/audio tools/ps2pack tools/loc tools/pack_elf.py tools/make_iso.py tools/ps2_linkfile.py tools/unpack_wad.py \
+git ls-files tools/gm7dec tools/gmlc tools/audio tools/ps2pack tools/loc tools/pack_elf.py tools/make_iso.py tools/ps2_linkfile.py tools/unpack_wad.py tools/opl_art.py tools/repo_art.py \
     src/gm src/platform/ps2 src/platform/snd src/platform/pc lang |
     grep -vE '/tests/|/__pycache__/|^tools/gmlc/ref|^tools/loc/(build_editor|editor_template|pseudo|check|screens)|^tools/audio/win/' |
     tar -cf - -T - | tar -xf - -C "$stage/engine"

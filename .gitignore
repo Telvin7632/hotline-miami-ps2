@@ -2,6 +2,8 @@
 *.elf
 raw_dump/wad_assets/
 raw_dump/steam_ach/
+raw_dump/steam_art/
+raw_dump/logos/
 raw_dump/*.exe
 raw_dump/*.bin
 __pycache__/

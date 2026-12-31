@@ -107,7 +107,8 @@ int main(int argc, char **argv) {
     long restart_f[4] = { -1, -1, -1, -1 };   /* --restart-at F (до 4): game_restart у кадрі F (R1.9.4, D-72) */
     int ngoto = 0, nrestart = 0;
     char shot_p[MAX_SHOTS][256], goto_room[4][64] = { "", "", "", "" };   /* --goto F:кімната (до 4) */
-    long pxc_f = -1, raster_from = -1;
+    long pxc_f = -1, raster_from = -1, lang_at = -1;
+    int lang_to = 0;
     int nshots = 0, autoA = 0, a, last_room = -1, px_log = 0, ngset = 0, g, bench_soft = 0;
     long dump_f[4] = { -1, -1, -1, -1 };   /* --dump-surf можна кілька разів (до 4) */
     char dump_p[4][256];
@@ -159,6 +160,11 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[a], "--px-calls") && a + 1 < argc) pxc_f = atol(argv[++a]);   /* пікселі кожного виклику кадру F */
         else if (!strcmp(argv[a], "--quiet")) gm_log_unimplemented = 0;
         else if (!strcmp(argv[a], "--lang") && a + 1 < argc) a++;   /* si_lang */
+        else if (!strcmp(argv[a], "--lang-at") && a + 1 < argc) {   /* F:мова — запис іде своєю мовою (картки глав беруть випадкові числа на літеру), а знімок — цією */
+            const char *c = strchr(argv[++a], ':');
+            lang_at = atol(argv[a]);
+            lang_to = c ? gm_lang_by_code(c + 1) : 0;
+        }
         else if (!strcmp(argv[a], "--gc-stress")) gm_str_gc_stress = 1;   /* збирання рядків щокадру */
         else if (!strcmp(argv[a], "--dump-surf") && a + 1 < argc) {   /* F:префікс — програмні поверхні після кадру F */
             char *c = strchr(argv[++a], ':');
@@ -262,6 +268,7 @@ int main(int argc, char **argv) {
         gm_pad.connected = 1;
         si_apply(f, &gm_pad);
         if (autoA && f > 0 && (f % autoA) < 2) gm_pad.buttons |= 0x1000;
+        if (lang_at >= 0 && f >= lang_at && gm_lang != lang_to) gm_lang_set(lang_to);
         if (s_tl && gm_lang != s_tl_lang) gm_lang_set(s_tl_lang);   /* --text-log: у записі могли перемкнути мову */
         dc_frame();
         ir_frame(f);   /* --replay: ввід кадру із запису (замість сценарного), як main_ps2.c — перед gm_frame */

@@ -86,7 +86,7 @@ Controls: `hm_sdl`, Windows and PS2 use PlayStation (D-71); `hm_headless` and `h
 
 **Only `hm_headless`:** `--wav FILE` (the mix of the SPU2 model), `--snd-log` (sound commands with their frame), `--hash F0-F1` (one range), `--trace`, `--trace-all`, `--trace-frames`, `--dump F`, `--room`, `--path-stat`, `--mem-stat F`, `--save-at F` / `--load-at F` / `--load-every N:F`, `--room-restart-every N:F`, `--prof F0-F1`, `--selftest`.
 
-**Only `hm_gssim`:** `--shot F:file` (≈ 16 per run), `--bilinear` (bilinear sampling of the GS; off by default, so that shots and hashes stay as before), `--mode 0…6`, `--late` (late DMA), `--ahead 0\|2\|3` (frame pipeline D-92: off, default / always / switching on and off), `--flip-hash N0-N1` (a hash of every shown frame by its number), `--raster-from F` (a long recording: draw only from frame F), `--rtz` (rounding towards zero, as the EE's FPU), `--soft-surf`, `--abin-off` (the alpha plane P on every call), `--frame-stat F0-F1`, `--gsprof`, `--tex-kb`, `--tc-slots`, `--px-log`, `--px-calls`, `--dump-surf F:prefix`, `--surf-hash`, `--dyn-ref`, `--cow-test`, `--no-raster`.
+**Only `hm_gssim`:** `--shot F:file` (≈ 16 per run), `--bilinear` (bilinear sampling of the GS; off by default, so that shots and hashes stay as before), `--mode 0…6`, `--late` (late DMA), `--ahead 0\|2\|3` (frame pipeline D-92: off, default / always / switching on and off), `--flip-hash N0-N1` (a hash of every shown frame by its number), `--raster-from F` (a long recording: draw only from frame F), `--lang-at F:en` (show this language from frame F: up to then the recording runs in its own, so it does not diverge), `--rtz` (rounding towards zero, as the EE's FPU), `--soft-surf`, `--abin-off` (the alpha plane P on every call), `--frame-stat F0-F1`, `--gsprof`, `--tex-kb`, `--tc-slots`, `--px-log`, `--px-calls`, `--dump-surf F:prefix`, `--surf-hash`, `--dyn-ref`, `--cow-test`, `--no-raster`.
 
 **Only `hm_sdl`:** `--mute`, `--scale`, `--fullscreen`, `--hidden`, `--exit-after N`, `--shot F:file.ppm`, `--shot-refresh N:file.ppm` (also `hm_gssim`).
 
@@ -164,7 +164,7 @@ A start without keys (`tools/run_ps2link.sh --elf … ` without `--args`, USB, r
 
 ## 6. Builder for Windows
 
-`HotlinePS2Builder.exe` is for a player without Python, WSL and a command line: it finds the game in Steam, checks the SHA-256 of the exe and the WAD, extracts the data, compiles the game and writes an `.iso` and/or an `HM` folder for a USB stick. On a PC with 16 threads it takes 57 s; the archive is 72 MB. There are no game files in it.
+`HotlinePS2Builder.exe` is for a player without Python, WSL and a command line: it finds the game in Steam, checks the SHA-256 of the exe and the WAD, extracts the data, compiles the game and writes an `HM` folder for a USB stick or an `.iso` (with a cover if wanted). On a PC with 16 threads it takes 57 s; the archive is 72 MB. There are no game files in it.
 
 ```bash
 tools/builder/make_dist.sh            # in WSL → D:\ps2\hm_builder\HotlinePS2Builder.zip and stage\HotlinePS2Builder (HM_BUILDER_DL is another folder)
@@ -174,8 +174,9 @@ tools/builder/make_dist.sh --stage    # only engine and toolchain, without the .
 * **Contents:** `engine/` has `tools`, `src`, `lang` from git, `recipe.json`, ready `hm_audio.exe` and `hmsnd.irx`; `toolchain/` has the 626 files needed from ps2dev v2.0.0 for Windows (the same release as in WSL) and eight DLLs from MSYS2; `_internal/` is Python 3.14 and Pillow (PyInstaller). Addresses and checksums are in `make_dist.py: PINNED`.
 * **The player's guide** is `docs/user/GUIDE.en.md` and `GUIDE.uk.md`; they go into the archive as `.txt` (`tools/builder/guides.py`). After changing one, change the other.
 * **The build commands** come from `make -n -B -f Makefile.ps2` (`recipe.py`): the rules of compilation are only in the Makefile. A new command in the Makefile that the recipe does not know is an error of `make_dist.sh`, not a silent loss.
-* **The engine's scripts** are run by a console twin, `HotlinePS2Builder-cli.exe --run SCRIPT`; the whole pipeline without a window is `HotlinePS2Builder-cli.exe --cli --iso FILE --usb FOLDER`. The log is `HotlinePS2Builder.log` next to it.
+* **The engine's scripts** are run by a console twin, `HotlinePS2Builder-cli.exe --run SCRIPT`; the whole pipeline without a window is `HotlinePS2Builder-cli.exe --cli --usb FOLDER --iso FILE --opl FOLDER --cover FILE.pdf` (each key alone or together). The log is `HotlinePS2Builder.log` next to it.
 * **Against a build in WSL** (2026-12-29): the generated code, the sound bank and all music are equal byte for byte; so are 58 of 62 objects (`runtime.o` has two extra instructions in `gm_frame`, the others differ in LTO names), 0 hot functions moved; the compressed data differ (zlib-ng in Python for Windows). The image gets to the menu in PCSX2.
+* **The cover** is `python3 -I tools/opl_art.py --steam STEAM_FOLDER --fetch --opl E: --print cover.pdf`: `ART/HMPS_000.01_*.png` (`COV` 140×200, `ICO` 128×128, `BG` 640×480, `LGO`), `CFG/HMPS_000.01.cfg` and a PDF with two A4 pages. The pictures come from the Steam cache or its server (`raw_dump/steam_art`, outside git); without them it draws a cover of its own. If it fails, the build still succeeds, with a warning. There are no Sony marks in the repository or the archive: the strip at the top is plain text, and your own `front.png` and `spine.png` are taken from `raw_dump/logos` (for the builder, the folder `logos` next to it).
 * The path to the program may only have Latin letters (otherwise GCC for Windows does not find its files): the builder says so itself.
 
 ## 7. Localisation

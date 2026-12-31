@@ -19,14 +19,14 @@ This project has no connection with Dennaton Games, Devolver Digital, Abstractio
 
 <table>
   <tr>
-    <td><img src="docs/images/fight.png" alt="a fight in the office level" width="280"></td>
+    <td><img src="docs/images/metro.png" alt="the first level, the metro" width="280"></td>
     <td><img src="docs/images/club.png" alt="a fight on the dance floor" width="280"></td>
     <td><img src="docs/images/menu.png" alt="the main menu" width="280"></td>
   </tr>
   <tr>
     <td><img src="docs/images/masks.png" alt="choosing a mask" width="280"></td>
-    <td><img src="docs/images/combo.png" alt="a combo and an achievement" width="280"></td>
-    <td><img src="docs/images/ukrainian.png" alt="a conversation in Ukrainian" width="280"></td>
+    <td><img src="docs/images/fight.png" alt="a fight on the lower floor of the metro" width="280"></td>
+    <td><img src="docs/images/dialogue.png" alt="a conversation in the hospital" width="280"></td>
   </tr>
 </table>
 

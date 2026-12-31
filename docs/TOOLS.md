@@ -86,7 +86,7 @@ tools/run_win.sh --scale 0.75 --record rec1.txt                     # Windows-з
 
 **Лише `hm_headless`:** `--wav ФАЙЛ` (мікс моделі SPU2), `--snd-log` (команди звуку з кадром), `--hash F0-F1` (один діапазон), `--trace`, `--trace-all`, `--trace-frames`, `--dump F`, `--room`, `--path-stat`, `--mem-stat F`, `--save-at F` / `--load-at F` / `--load-every N:F`, `--room-restart-every N:F`, `--prof F0-F1`, `--selftest`.
 
-**Лише `hm_gssim`:** `--shot F:файл` (≈ 16 за прогін), `--bilinear` (білінійна вибірка GS; типово вимкнена — знімки й хеші як раніше), `--mode 0…6`, `--late` (пізнє DMA), `--ahead 0\|2\|3` (конвеєр кадрів D-92: вимкнено, типово / завжди / то вмикати, то вимикати), `--flip-hash N0-N1` (хеш кожного показаного кадру за номером показу), `--raster-from F` (довгий запис: малювати лише з кадру F), `--rtz` (округлення до нуля, як FPU EE), `--soft-surf`, `--abin-off` (площина альфи P на кожен виклик), `--frame-stat F0-F1`, `--gsprof`, `--tex-kb`, `--tc-slots`, `--px-log`, `--px-calls`, `--dump-surf F:префікс`, `--surf-hash`, `--dyn-ref`, `--cow-test`, `--no-raster`.
+**Лише `hm_gssim`:** `--shot F:файл` (≈ 16 за прогін), `--bilinear` (білінійна вибірка GS; типово вимкнена — знімки й хеші як раніше), `--mode 0…6`, `--late` (пізнє DMA), `--ahead 0\|2\|3` (конвеєр кадрів D-92: вимкнено, типово / завжди / то вмикати, то вимикати), `--flip-hash N0-N1` (хеш кожного показаного кадру за номером показу), `--raster-from F` (довгий запис: малювати лише з кадру F), `--lang-at F:en` (з кадру F показувати цією мовою: запис до того йде своєю, тож не розходиться), `--rtz` (округлення до нуля, як FPU EE), `--soft-surf`, `--abin-off` (площина альфи P на кожен виклик), `--frame-stat F0-F1`, `--gsprof`, `--tex-kb`, `--tc-slots`, `--px-log`, `--px-calls`, `--dump-surf F:префікс`, `--surf-hash`, `--dyn-ref`, `--cow-test`, `--no-raster`.
 
 **Лише `hm_sdl`:** `--mute`, `--scale`, `--fullscreen`, `--hidden`, `--exit-after N`, `--shot F:файл.ppm`, `--shot-refresh N:файл.ppm` (також `hm_gssim`).
 
@@ -164,7 +164,7 @@ tools/run_ps2link.sh --elf build/ps2boot/usbtime.elf --until '\[usbtime\] done' 
 
 ## 6. Збирач для Windows
 
-`HotlinePS2Builder.exe` — для гравця без Python, WSL і командного рядка: знаходить гру у Steam, звіряє SHA-256 exe і WAD, витягує дані, компілює гру й пише `.iso` та/або теку `HM` для флешки. На ПК із 16 потоками — 57 с, архів 72 МБ. Файлів гри в ньому немає.
+`HotlinePS2Builder.exe` — для гравця без Python, WSL і командного рядка: знаходить гру у Steam, звіряє SHA-256 exe і WAD, витягує дані, компілює гру й пише теку `HM` для флешки або `.iso` (за бажанням — з обкладинкою). На ПК із 16 потоками — 57 с, архів 72 МБ. Файлів гри в ньому немає.
 
 ```bash
 tools/builder/make_dist.sh            # у WSL → D:\ps2\hm_builder\HotlinePS2Builder.zip і stage\HotlinePS2Builder (HM_BUILDER_DL — інша тека)
@@ -174,8 +174,9 @@ tools/builder/make_dist.sh --stage    # лише engine і toolchain, без .ex
 * **Склад:** `engine/` — `tools`, `src`, `lang` із git, `recipe.json`, готові `hm_audio.exe` і `hmsnd.irx`; `toolchain/` — потрібні 626 файлів ps2dev v2.0.0 для Windows (той самий реліз, що й у WSL) і вісім DLL з MSYS2; `_internal/` — Python 3.14 і Pillow (PyInstaller). Адреси й контрольні суми — `make_dist.py: PINNED`.
 * **Посібник гравця** — `docs/user/GUIDE.en.md`, `GUIDE.uk.md`; в архів ідуть як `.txt` (`tools/builder/guides.py`). Змінив один — зміни й другий.
 * **Команди збірки** беруться з `make -n -B -f Makefile.ps2` (`recipe.py`): правила компіляції — лише в Makefile. Нова команда в Makefile, якої рецепт не знає, — помилка `make_dist.sh`, а не тиха пропажа.
-* **Скрипти рушія** виконує консольний двійник `HotlinePS2Builder-cli.exe --run СКРИПТ`; увесь конвеєр без вікна — `HotlinePS2Builder-cli.exe --cli --iso ФАЙЛ --usb ТЕКА`. Журнал — `HotlinePS2Builder.log` поруч.
+* **Скрипти рушія** виконує консольний двійник `HotlinePS2Builder-cli.exe --run СКРИПТ`; увесь конвеєр без вікна — `HotlinePS2Builder-cli.exe --cli --usb ТЕКА --iso ФАЙЛ --opl ТЕКА --cover ФАЙЛ.pdf` (кожен ключ — окремо чи разом). Журнал — `HotlinePS2Builder.log` поруч.
 * **Проти збірки у WSL** (2026-12-29): згенерований код, банк звуків і вся музика — байт у байт; об'єктів — 58 із 62 (у `runtime.o` дві зайві інструкції в `gm_frame`, решта — назви LTO), гарячих функцій зсунуто 0; стиснені дані інші (zlib-ng у Python для Windows). Образ проходить до меню в PCSX2.
+* **Обкладинка** — `python3 -I tools/opl_art.py --steam ТЕКА_STEAM --fetch --opl E: --print cover.pdf`: `ART/HMPS_000.01_*.png` (`COV` 140×200, `ICO` 128×128, `BG` 640×480, `LGO`), `CFG/HMPS_000.01.cfg` і PDF на дві сторінки A4. Картинки — з кешу Steam або з його сервера (`raw_dump/steam_art`, поза git), без них малюється власна обкладинка. Не вийшло — збірка однаково успішна, з попередженням. Знаків Sony в репозиторії й архіві немає: смуга згори — звичайний текст, а свої `front.png` і `spine.png` беруться з `raw_dump/logos` (у збирача — тека `logos` поруч).
 * Шлях до програми — лише латинськими літерами (GCC для Windows інакше не знаходить своїх файлів): збирач каже про це сам.
 
 ## 7. Локалізація

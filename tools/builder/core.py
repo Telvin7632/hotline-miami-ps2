@@ -20,6 +20,7 @@ WAD = "HotlineMiami_GL.wad"
 SHA256 = {EXE: "252b78b10d42e657255a2320879cd6fb24bee0cac1c25d691471c23e644e8399",
           WAD: "a88f69054258c82d00868086fe3ab69ddb6231de6e766914feebb207f8d73b63"}
 SONGS = 23
+ISO_NAME = "HMPS_000.01.Hotline Miami.iso"   # назва для OPL: код гри на початку
 GAME_DIR = os.path.join("steamapps", "common", "hotline_miami")
 JOB_RAM = 700 << 20   # одна компіляція займає до ≈ 400 МБ (objects_0.c)
 WINDOWS = os.name == "nt"
@@ -80,10 +81,10 @@ def find_game():
     return ""
 
 
-def find_steam_client(game):
-    """Тека Steam із кешем значків досягнень (не обов'язкова)"""
+def find_steam_client(game, cache=os.path.join("achievementscache", "219150")):
+    """Тека Steam із кешем значків досягнень або картинок бібліотеки (не обов'язкова)"""
     for d in steam_dirs() + [os.path.dirname(os.path.dirname(os.path.dirname(game)))]:
-        if os.path.isdir(os.path.join(d, "appcache", "achievementscache", "219150")):
+        if os.path.isdir(os.path.join(d, "appcache", cache)):
             return d
     return ""
 
@@ -124,6 +125,7 @@ class Builder:
         self.python = python or [sys.executable, "--run"]
         self._stop = threading.Event()
         self._procs, self._lock = set(), threading.Lock()
+        self.warnings = []   # ключі текстів app.py: гру зібрано, але не вийшло щось додаткове
         tc = os.path.join(self.home, "toolchain")
         self.tc = os.path.relpath(tc, self.root).replace("\\", "/")   # відносний: пробіли в шляху не потрапляють у команди
         self.env = dict(os.environ, PS2DEV=tc, PS2SDK=os.path.join(tc, "ps2sdk"), PATH=os.path.join(tc, "ee", "bin") + os.pathsep + os.environ.get("PATH", ""),
@@ -316,11 +318,27 @@ class Builder:
             raise BuildError("write", str(e)) from e
         return folder
 
-    def build(self, iso=None, usb=None):
+    def art(self, opl=None, cover=None):
+        """Обкладинка, фон і опис для Open PS2 Loader (opl — корінь флешки), обкладинка для друку (cover — PDF). Не вийшло — образ однаково готовий"""
+        client, logos = find_steam_client(self.game, "librarycache"), os.path.join(self.home, "logos")
+        try:
+            self.script("tools/opl_art.py", *(["--steam", client] if client else []), "--fetch", *(["--logos", logos] if os.path.isdir(logos) else []),
+                        *(["--opl", opl] if opl else []), *(["--print", cover] if cover else []))
+        except BuildError as e:
+            self.log("обкладинки немає: " + e.detail[-300:])
+            self.warnings.append("w_art")
+            return []
+        return [os.path.join(opl, d) for d in ("ART", "CFG") if opl] + ([cover] if cover else [])
+
+    def build(self, iso=None, usb=None, opl=None, cover=None):
+        """iso — файл образу; opl — корінь флешки для Open PS2 Loader: образ стає в DVD, поруч ART і CFG; cover — PDF для друку"""
         t = time.time()
+        self.warnings = []
         for f in (self.check, self.extract, self.generate, self.audio, self.compile):
             f()
-        out = [f(p) for f, p in ((self.iso, iso), (self.usb, usb)) if p]
+        out = [f(p) for f, p in ((self.iso, iso), (self.iso, opl and os.path.join(opl, "DVD", ISO_NAME)), (self.usb, usb)) if p]
+        if opl or cover:
+            out += self.art(opl, cover)
         self.log(f"готово за {time.time() - t:.0f} с: {', '.join(out)}")
         self.progress("done", 1.0, 1.0)
         return out
