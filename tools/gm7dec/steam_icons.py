@@ -88,7 +88,7 @@ def fetch(raw: str = RAW, timeout: float = 15.0) -> int:
         with urllib.request.urlopen(URL % h, timeout=timeout) as r:
             data = r.read(1 << 20)
         if hashlib.sha1(data).hexdigest() != h:
-            raise ValueError(f"значок {h}: інший вміст")
+            raise ValueError(f"icon {h}: different contents")
         with open(os.path.join(raw, h + ".jpg"), "wb") as f:
             f.write(data)
     return len(missing(raw))
@@ -98,7 +98,7 @@ def pixel_art(path: str):
     from PIL import Image
     im = Image.open(path).convert("RGB")
     if im.size != (2 * SIZE, 2 * SIZE):
-        raise ValueError(f"{path}: {im.size}, очікувалось 64×64")
+        raise ValueError(f"{path}: {im.size}, expected 64×64")
     im = im.resize((SIZE, SIZE), Image.BOX)
     return im.quantize(COLORS, method=Image.MEDIANCUT, kmeans=8, dither=Image.NONE).convert("RGBA")
 
@@ -117,11 +117,11 @@ def export(out_dir: str, raw: str = RAW) -> int:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--steam", help="тека Steam-клієнта; без неї й без --fetch — лише крок 2")
-    ap.add_argument("--fetch", action="store_true", help="чого бракує — з сервера Steam")
+    ap.add_argument("--steam", help="folder of the Steam client; without it and without --fetch only step 2 runs")
+    ap.add_argument("--fetch", action="store_true", help="download what is missing from Steam's public server")
     a = ap.parse_args()
     if a.steam and collect(a.steam) and not a.fetch:
-        raise SystemExit("у кеші Steam є не всі значки — відкрийте в Steam список досягнень гри або додайте --fetch")
+        raise SystemExit("some icons are not in the Steam cache: open the game's achievement list in Steam or add --fetch")
     if a.fetch:
         fetch()
-    print("[steam_icons] значків:", export(os.path.join(ROOT, "build", "extracted", "steam_icons")))
+    print("[steam_icons] icons:", export(os.path.join(ROOT, "build", "extracted", "steam_icons")))

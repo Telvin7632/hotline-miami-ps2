@@ -66,7 +66,7 @@ def build(out, elf, data, songs):
     mus = [(iso_name("music/" + os.path.basename(p)).split("\\")[1], p) for p in sorted(songs)]
     names = [n for n, _ in mus]
     if len(set(names)) != len(names):
-        raise SystemExit(f"make_iso: однакові імена 8.3: {sorted(n for n in set(names) if names.count(n) > 1)}")
+        raise SystemExit(f"make_iso: equal 8.3 names: {sorted(n for n in set(names) if names.count(n) > 1)}")
     lba_pt_l, lba_pt_m, lba_root = 257, 258, 261   # як на DVD ігор: з таблицями в секторах 18–20 ROM-драйвер DVD файлів не знаходить (PCSX2, BIOS 2.00)
 
     def size_of(src):
@@ -112,7 +112,7 @@ def build(out, elf, data, songs):
                     while left:
                         d = g.read(min(left, 1 << 20))
                         if not d:
-                            raise SystemExit(f"make_iso: {src} змінився під час копіювання")
+                            raise SystemExit(f"make_iso: {src} changed while it was being copied")
                         f.write(d)
                         left -= len(d)
         f.truncate(total * SEC)
@@ -141,7 +141,7 @@ def listing(path):
         f.seek(16 * SEC)
         pvd = f.read(SEC)
         if pvd[1:6] != b"CD001":
-            raise SystemExit(f"{path}: не ISO 9660")
+            raise SystemExit(f"{path}: not ISO 9660")
         lba, size = struct.unpack_from("<I4xI", pvd, 156 + 2)
         for name, at, sz, is_dir in read_dir(f, lba, size):
             if is_dir:
@@ -155,10 +155,10 @@ def listing(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--elf", default=os.path.join(ROOT, "build/ps2/hm_packed.elf"),
-                    help="типово — стиснута release (make packed); art.bin мусить бути від тієї самої збірки")
-    ap.add_argument("--game", default=os.path.join(ROOT, "build/game"), help="тека з sfx.bin, art.bin і music/")
+                    help="the compressed release by default (make packed); art.bin must come from the same build")
+    ap.add_argument("--game", default=os.path.join(ROOT, "build/game"), help="folder with sfx.bin, art.bin and music/")
     ap.add_argument("--out", default=os.path.join(ROOT, "build/hotline_ps2.iso"))
-    ap.add_argument("--no-music", action="store_true", help="без музики (малий образ для перевірок)")
+    ap.add_argument("--no-music", action="store_true", help="without music (a small image for checks)")
     ap.add_argument("--list", metavar="ISO")
     a = ap.parse_args()
     if a.list:
@@ -168,9 +168,9 @@ def main():
     mdir = os.path.join(a.game, "music")
     songs = [] if a.no_music or not os.path.isdir(mdir) else [os.path.join(mdir, n) for n in os.listdir(mdir) if n.endswith(".hms")]
     if not songs and not a.no_music:
-        print("make_iso: музики немає — образ буде без неї", file=sys.stderr)
+        print("make_iso: there is no music, the image will be without it", file=sys.stderr)
     n = build(a.out, a.elf, [os.path.join(a.game, n) for n in ("sfx.bin", "art.bin")], songs)
-    print(f"{a.out}: {n / 1048576:.1f} МБ, пісень {len(songs)}")
+    print(f"{a.out}: {n / 1048576:.1f} MB, songs {len(songs)}")
     return 0
 
 

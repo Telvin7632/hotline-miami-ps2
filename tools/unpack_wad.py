@@ -6,7 +6,7 @@ def unpack_wad(wad_path, out_dir):
     with open(wad_path, 'rb') as f:
         # Перші 4 байти — зміщення даних, наступні 4 байти — кількість файлів
         data_offset, file_count = struct.unpack('<II', f.read(8))
-        print(f"Початок даних: {data_offset} байт | Файлів у WAD: {file_count}")
+        print(f"Data starts at byte {data_offset}, files in the WAD: {file_count}")
 
         entries = []
         for _ in range(file_count):
@@ -21,17 +21,17 @@ def unpack_wad(wad_path, out_dir):
             rel = os.path.normpath(name.replace('\\', '/').lstrip('/'))
             full_path = os.path.realpath(os.path.join(root, rel))
             if rel.startswith('..') or os.path.commonpath([root, full_path]) != root:
-                print(f"пропущено небезпечний шлях: {name!r}")
+                print(f"skipped an unsafe path: {name!r}")
                 continue
             os.makedirs(os.path.dirname(full_path), exist_ok=True)
             f.seek(data_offset + offset)
             with open(full_path, 'wb') as out_f:
                 out_f.write(f.read(size))
 
-    print(f"Успішно розпаковано {file_count} файлів у: {out_dir}")
+    print(f"Unpacked {file_count} files into {out_dir}")
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        print("Використання: python3 tools/unpack_wad.py <шлях_до_HotlineMiami_GL.wad>")
+        print("Usage: python3 -I tools/unpack_wad.py <path to HotlineMiami_GL.wad>")
         sys.exit(1)
     unpack_wad(sys.argv[1], "raw_dump/wad_assets")

@@ -91,7 +91,7 @@ def pack_sfx(tool, out_dir, model):
         if path:
             sounds.append({"name": name, "index": count + k, "file": path, "volume": volume, "kind": 0, "pan": 0, "effects": 0})
         else:
-            print(f"[pack_audio] увага: немає {name}.wav порту (extract_all без --wad) — захоплення цілі без звуку")
+            print(f"[pack_audio] warning: the port's {name}.wav is missing (extract_all without --wad), locking on has no sound")
     count += len(overlay_assets.SOUNDS)
     use = usage([s["name"] for s in sounds])
     table = [(0, 0, 0)] * count
@@ -104,19 +104,19 @@ def pack_sfx(tool, out_dir, model):
         table[s["index"]] = (n, rate, mb)
         once, loop = use[s["name"]]
         if s["kind"] != 0 or s["pan"] != 0:
-            sys.exit(f"pack_audio: {s['name']}: kind {s['kind']}, pan {s['pan']} — у моделі лише звичайні звуки без панорами")
+            sys.exit(f"pack_audio: {s['name']}: kind {s['kind']}, pan {s['pan']} : the model has only ordinary sounds without panning")
         if once or loop:
             lines.append(f"{s['index']} {mb} {fx} {int(once)} {int(loop)} {path}\n")
         else:
-            print(f"[pack_audio] {s['name']}: гра не запускає — не в банку")
+            print(f"[pack_audio] {s['name']}: never started by the game, not in the bank")
     lst = os.path.join(out_dir, "sfx.lst")
     with open(lst, "w", encoding="utf-8", newline="\n") as f:
         f.writelines(lines)
     size = int(subprocess.run([tool, "sfx" if model == "exe" else "sfx-updated", lst, os.path.join(out_dir, "sfx.tmp")], check=True, capture_output=True, text=True).stdout)
     os.replace(os.path.join(out_dir, "sfx.tmp"), os.path.join(out_dir, "sfx.bin"))   # не в самому файлі: у теках збірок — жорсткі посилання на нього
-    print(f"[pack_audio] банк ({model}): {len(lines)} звуків, {size / 1024:.0f} КБ з {SPU_BANK_MAX / 1024:.0f} КБ SPU2")
+    print(f"[pack_audio] bank ({model}): {len(lines)} sounds, {size / 1024:.0f} KB of {SPU_BANK_MAX / 1024:.0f} KB of the SPU2")
     if size > SPU_BANK_MAX:
-        sys.exit("pack_audio: банк не вміщається в пам'ять SPU2")
+        sys.exit("pack_audio: the bank does not fit into the SPU2 memory")
     with open(os.path.join(out_dir, "gm_sounds.inc"), "w", encoding="utf-8", newline="\n") as f:
         f.write("/* gm_sounds.inc — АВТОГЕН tools/gmlc/pack_audio.py. НЕ РЕДАГУВАТИ. { відліків, частота, соті дБ } */\n")
         f.writelines(f"{{ {n}, {r}, {m} }},\n" for n, r, m in table)
@@ -124,7 +124,7 @@ def pack_sfx(tool, out_dir, model):
 
 def pack_song(tool, src, dst):
     if os.path.exists(dst) and os.path.getmtime(dst) >= max(os.path.getmtime(src), os.path.getmtime(tool)):
-        return f"{os.path.basename(dst)}: без змін"
+        return f"{os.path.basename(dst)}: unchanged"
     tmp = dst + ".tmp"
     with open(src, "rb") as f:
         enc = subprocess.run([tool, "song", tmp], stdin=f, capture_output=True, text=True)
@@ -132,13 +132,13 @@ def pack_song(tool, src, dst):
         raise RuntimeError(f"{src}: hm_audio {enc.returncode} {enc.stderr}")
     os.replace(tmp, dst)
     blocks, samples, vol = map(int, enc.stdout.split())
-    return f"{os.path.basename(dst)}: {samples / 44100:.1f} с, {blocks / 1024:.1f} МБ, vol100 {vol}{' ' + enc.stderr.strip() if enc.stderr else ''}"
+    return f"{os.path.basename(dst)}: {samples / 44100:.1f} s, {blocks / 1024:.1f} MB, vol100 {vol}{' ' + enc.stderr.strip() if enc.stderr else ''}"
 
 
 def pack_music(tool, music_dir, out_dir, jobs):
     oggs = sorted(glob.glob(os.path.join(music_dir, "*.ogg")))
     if not oggs:
-        print(f"[pack_audio] увага: немає {music_dir}/*.ogg — гра буде без музики (скопіюйте *.ogg з теки Steam)")
+        print(f"[pack_audio] warning: no {music_dir}/*.ogg, the game will have no music (copy *.ogg from the Steam folder)")
         return
     dst = os.path.join(out_dir, "music")
     os.makedirs(dst, exist_ok=True)
@@ -151,7 +151,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-o", default=os.path.join(ROOT, "build", "game"))
     ap.add_argument("--music", default=os.path.join(ROOT, "raw_dump", "music"))
-    ap.add_argument("--sound", choices=("updated", "exe"), default="updated", help="модель ефектів (D-88)")
+    ap.add_argument("--sound", choices=("updated", "exe"), default="updated", help="model of the sound effects (D-88)")
     ap.add_argument("--no-music", action="store_true")
     ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1))
     a = ap.parse_args()

@@ -1,4 +1,13 @@
+<p align="center"><img src="docs/images/banner.png" alt="Hotline Miami, unofficial PlayStation 2 port" width="100%"></p>
+
 # Hotline Miami for PlayStation 2
+
+<p>
+  <img src="https://img.shields.io/badge/platform-PlayStation%202-ff2896" alt="platform: PlayStation 2">
+  <img src="https://img.shields.io/badge/language-C-00b4c8" alt="written in C">
+  <img src="https://img.shields.io/badge/game-9%20languages-ffb43c" alt="the game speaks 9 languages">
+  <img src="https://img.shields.io/badge/licence-GPL--2.0--only-8a4fff" alt="licence: GPL-2.0-only">
+</p>
 
 *[Українською](README.uk.md)*
 
@@ -7,6 +16,21 @@ An unofficial, non-commercial fan port of Hotline Miami (2012) to the PlayStatio
 **There are no game files here.** You build the PS2 version from your own copy of Hotline Miami bought on Steam.
 
 This project has no connection with Dennaton Games, Devolver Digital, Abstraction Games or Sony.
+
+<table>
+  <tr>
+    <td><img src="docs/images/fight.png" alt="a fight in the office level" width="280"></td>
+    <td><img src="docs/images/club.png" alt="a fight on the dance floor" width="280"></td>
+    <td><img src="docs/images/menu.png" alt="the main menu" width="280"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/masks.png" alt="choosing a mask" width="280"></td>
+    <td><img src="docs/images/combo.png" alt="a combo and an achievement" width="280"></td>
+    <td><img src="docs/images/ukrainian.png" alt="a conversation in Ukrainian" width="280"></td>
+  </tr>
+</table>
+
+The pictures are frames of the PS2 version in its usual 480i mode.
 
 ## State
 
@@ -52,17 +76,17 @@ tools/build_all.sh                  # data, code, tests, PC and PS2 builds (--no
 ./build/pc/hm_sdl --scale 0.75      # the game in a window
 ```
 
-The console program is `build/ps2/hm_engine.elf`. Everything about running and testing it is in [docs/TOOLS.md](docs/TOOLS.md).
+The console program is `build/ps2/hm_engine.elf`. Everything about running and testing it is in [docs/en/TOOLS.md](docs/en/TOOLS.md).
 
 ## Documents
 
-The developer documents and code comments are in Ukrainian.
+Each document also exists in Ukrainian, in [docs](docs/). Comments in the code are in Ukrainian.
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is organised, memory budgets, rules
-- [docs/TOOLS.md](docs/TOOLS.md): building, tests, running on a PC, PCSX2 and the console
-- [docs/DEVIATIONS.md](docs/DEVIATIONS.md): every known difference from the original and its reason
-- [docs/PITFALLS.md](docs/PITFALLS.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md): lessons about the PS2 and measurements
-- [docs/GM7_RUNNER.md](docs/GM7_RUNNER.md), [docs/EXE_FORMAT.md](docs/EXE_FORMAT.md), [docs/UPDATED_PORT.md](docs/UPDATED_PORT.md): research notes
+- [docs/en/ARCHITECTURE.md](docs/en/ARCHITECTURE.md): how the code is organised, memory budgets, rules
+- [docs/en/TOOLS.md](docs/en/TOOLS.md): building, tests, running on a PC, PCSX2 and the console
+- [docs/en/DEVIATIONS.md](docs/en/DEVIATIONS.md): every known difference from the original and its reason
+- [docs/en/PITFALLS.md](docs/en/PITFALLS.md) and [docs/en/PERFORMANCE.md](docs/en/PERFORMANCE.md): lessons about the PS2 and measurements
+- [docs/en/GM7_RUNNER.md](docs/en/GM7_RUNNER.md), [docs/en/EXE_FORMAT.md](docs/en/EXE_FORMAT.md), [docs/en/UPDATED_PORT.md](docs/en/UPDATED_PORT.md): research notes
 
 ## Reporting problems
 

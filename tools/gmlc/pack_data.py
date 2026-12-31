@@ -42,7 +42,7 @@ def room_arrays(L, pre, i, rm, tiles=True):
     L.append(f"static const GMTileDef {pre}_tiles[{max(1, len(rm['tiles']))}] = {{")
     for t in rm["tiles"]:
         for k in ("x", "y", "background", "tile_x", "tile_y", "width", "height"):
-            assert -32768 <= t[k] <= 32767, f"тайл {t['id']} кімнати {rm['name']}: {k}={t[k]} не вміщується в short"
+            assert -32768 <= t[k] <= 32767, f"tile {t['id']} of room {rm['name']}: {k}={t[k]} does not fit into a short"
         L.append(f"    {{ {t['depth']}, {t['id']}, {t['x']}, {t['y']}, {t['background']}, {t['tile_x']}, "
                  f"{t['tile_y']}, {t['width']}, {t['height']} }},")
     if not rm["tiles"]:
@@ -92,8 +92,8 @@ def pack(out_dir):
     text_yorig = text_glyph_yorig()
     for o, img in ovl:
         if img is None:
-            print(f"[pack_data] увага: немає {overlay_assets.glyph_path(EXTRACTED, o)} "
-                  f"(extract_all без --wad) — {o['name']} порожній")
+            print(f"[pack_data] warning: {overlay_assets.glyph_path(EXTRACTED, o)} is missing "
+                  f"(extract_all without --wad), {o['name']} is empty")
     n_spr = len(ids["sprites"]) + len(ovl)
     L.append(f"const GMSpriteDef gm_sprites[{n_spr}] HM_TAB(1) = {{")
     for i, name in enumerate(ids["sprites"]):
@@ -266,7 +266,7 @@ def text_glyph_yorig() -> dict:
         if g == "letter_T":
             continue
         if m["xadvance"] != m["w"] or m["xoffset"] != 0:
-            raise ValueError(f"гліф {g}: xadvance/xoffset не відповідають ширині — розмітка рядка була б іншою")
+            raise ValueError(f"glyph {g}: xadvance/xoffset do not match its width, the layout of the line would differ")
         out[int(g)] = (meta["letter_T"]["yoffset"] - m["yoffset"]) - gm_top
     return out
 
@@ -463,8 +463,8 @@ def main():
     n = stubs(a.out)
     nt, tb = pack_textures(a.out)
     p2 = pack_textures_ps2(a.out)
-    print(f"[pack_data] → {a.out}: кімнат {r['rooms']}, маски {r['masks_bytes']} Б, заглушок вбудованих {n}, "
-          f"текстур {nt} ({tb // 1024} КБ); PS2: T8 {p2['t8']}, CT32 {p2['ct32']} ({p2['bytes'] // 1024} КБ, в ELF release — {p2['boot'] // 1024} КБ)")
+    print(f"[pack_data] → {a.out}: rooms {r['rooms']}, masks {r['masks_bytes']} B, stubs of built-in functions {n}, "
+          f"textures {nt} ({tb // 1024} KB); PS2: T8 {p2['t8']}, CT32 {p2['ct32']} ({p2['bytes'] // 1024} KB, {p2['boot'] // 1024} KB of them in a release ELF)")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@
 
 - `tools/audio/stb_vorbis.c` by Sean Barrett: public domain or MIT, the text is at the end of the file.
 
+- The screenshots in `docs/images` show Hotline Miami. Its art and text belong to their owners and are not covered by this project's licence. The logo and the banners next to them are our own (`tools/repo_art.py`).
+
 **Used as a reference**
 
 - [OpenGMK](https://github.com/OpenGMK/OpenGMK), GPL-2.0-only. Parts of the runtime in `src/gm` follow its description of how GameMaker works; the comments say where.

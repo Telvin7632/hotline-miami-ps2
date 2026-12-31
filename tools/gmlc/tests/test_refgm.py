@@ -3,8 +3,8 @@
 
     python3 -I -m unittest discover -s tools/gmlc/tests -p "test_refgm.py" -v
 
-Тут — короткі сцени (≈ 1 хв; бої з босами — теж); усі кімнати — tools/gmlc/refcmp.py. Перелік механік — docs/DEVIATIONS.md, розділ 4: які фрагменти коду
-сцени справді виконали, перевіряє test_mechanics_were_played.
+Тут — короткі сцени (≈ 1 хв; бої з босами — теж); усі кімнати — tools/gmlc/refcmp.py. Які фрагменти коду сцени
+справді виконали, перевіряє test_mechanics_were_played.
 """
 
 import os

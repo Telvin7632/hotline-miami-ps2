@@ -149,14 +149,14 @@ $(OUT)/src/platform/ps2/scenarios.o: src/platform/ps2/scenarios.S $(wildcard too
 # newlib) — ми %f не використовуємо.
 nmcheck: $(ELF)
 	@! $(EE_NM) -u $(OBJS) | grep -E '__extendsfdf2|__truncdfsf2|df3$$|df2$$|__fixsfdi|__fixunssfdi|__floatdisf|__floatundisf' \
-	  && echo "nmcheck: double-хелперів немає"
+	  && echo "nmcheck: no double helpers"
 
 
 # Записи вводу й збереження гри з консолі (--record і --save пишуть host: у теку збірки) — спершу в build/ps2link/rec/: повторити гру автора не можна.
 # Файл із тим самим ім'ям, але іншим вмістом там не затирається (резервна копія ім'я.~N~).
 clean:
 	@for f in $(wildcard build/ps2*/*.rec build/ps2*/*.dat build/ps2*/*.dat.vol); do d=build/ps2link/rec/$$(basename $$f); cmp -s $$f $$d && continue; \
-	  mkdir -p build/ps2link/rec && cp -p --backup=numbered $$f $$d && echo "clean: запис збережено: $$d" || exit 1; done
+	  mkdir -p build/ps2link/rec && cp -p --backup=numbered $$f $$d && echo "clean: recording saved: $$d" || exit 1; done
 	rm -rf build/ps2 build/ps2_debug build/ps2_crt build/ps2_crt_debug build/ps2_debug_art build/ps2_full build/ps2_iop
 
 .PHONY: all clean nmcheck sound-files packed

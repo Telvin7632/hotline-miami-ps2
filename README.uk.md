@@ -1,4 +1,13 @@
+<p align="center"><img src="docs/images/banner.png" alt="Hotline Miami, неофіційний порт для PlayStation 2" width="100%"></p>
+
 # Hotline Miami для PlayStation 2
+
+<p>
+  <img src="https://img.shields.io/badge/платформа-PlayStation%202-ff2896" alt="платформа: PlayStation 2">
+  <img src="https://img.shields.io/badge/код-C-00b4c8" alt="мова програмування: C">
+  <img src="https://img.shields.io/badge/гра-9%20мов-ffb43c" alt="у грі дев'ять мов">
+  <img src="https://img.shields.io/badge/ліцензія-GPL--2.0--only-8a4fff" alt="ліцензія: GPL-2.0-only">
+</p>
 
 *[In English](README.md)*
 
@@ -7,6 +16,21 @@
 **Файлів гри тут немає.** Версію для PS2 ти збираєш сам із власної копії Hotline Miami, купленої у Steam.
 
 Проєкт не пов'язаний із Dennaton Games, Devolver Digital, Abstraction Games чи Sony.
+
+<table>
+  <tr>
+    <td><img src="docs/images/fight.png" alt="бій у рівні з офісом" width="280"></td>
+    <td><img src="docs/images/club.png" alt="бій на танцполі" width="280"></td>
+    <td><img src="docs/images/menu.png" alt="головне меню" width="280"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/masks.png" alt="вибір маски" width="280"></td>
+    <td><img src="docs/images/combo.png" alt="комбо й досягнення" width="280"></td>
+    <td><img src="docs/images/ukrainian.png" alt="розмова українською" width="280"></td>
+  </tr>
+</table>
+
+Картинки — кадри версії для PS2 у звичайному режимі 480i.
 
 ## Стан
 
@@ -55,6 +79,8 @@ tools/build_all.sh                  # дані, код, тести, збірки
 Програма для консолі — `build/ps2/hm_engine.elf`. Усе про запуск і перевірку — [docs/TOOLS.md](docs/TOOLS.md).
 
 ## Документи
+
+Кожен документ є ще й [англійською](docs/en/).
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — будова, межі пам'яті, правила коду
 - [docs/TOOLS.md](docs/TOOLS.md) — збірка, тести, запуск на ПК, у PCSX2 і на консолі

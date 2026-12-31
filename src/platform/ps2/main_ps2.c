@@ -130,6 +130,14 @@ static int s_vs_n;
 static long s_vss_f0[4], s_vss_f1[4], s_vss_step[4];
 static char s_vss_prefix[4][80];
 static int s_vss_n;
+/* --ff разом зі знімками: біля кожного знімка кадри показуються (без показу хук не викликається), далі — знову перемотування */
+static HM_TAIL int vshot_near(long f) {
+    int k;
+    for (k = 0; k < s_vs_n; k++) if (s_vs_f[k] >= f - 3 && s_vs_f[k] <= f + 4) return 1;
+    for (k = 0; k < s_vss_n; k++)
+        if (f + 4 >= s_vss_f0[k] && f - 3 <= s_vss_f1[k] && (f + 4 - s_vss_f0[k]) % s_vss_step[k] <= 7) return 1;
+    return 0;
+}
 static void vshot_hook(unsigned fb_addr) {
     int k;
     for (k = 0; k < s_vs_n; k++)
@@ -492,6 +500,7 @@ int main(int argc, char **argv) {
             } else printf("[ps2] ERROR --vshots F0-F1/STEP:prefix\n");
         }
         else if (!strcmp(argv[a], "--opt-off") && a + 1 < argc) gm_rt_opt_off = plat_gs_opt_off = (unsigned)strtoul(argv[++a], 0, 0);   /* A/B оптимізацій тим самим ELF */
+        else if (!strcmp(argv[a], "--no-overlay")) overlay_on = 0;   /* без рядка вимірів (знімки; SELECT + R3 повертає) */
         else if (!strcmp(argv[a], "--gsprof")) plat_gs_gsprof(1);   /* час GS за категоріями (як SELECT + □) */
         else if (!strcmp(argv[a], "--abin-off")) plat_gs_abin_off = 1;   /* прохід P з бінарною альфою — як раніше */
         else if (!strcmp(argv[a], "--px-calls") && a + 1 < argc) pxc_f = atol(argv[++a]);   /* такти GS кожного виклику кадру F */
@@ -678,7 +687,8 @@ int main(int argc, char **argv) {
         }
         if (gm_state.frame == samp_from) { if (gm_ev_focus_hook) s_samp_armed = 1; else sampler_set(1); }
         if (gm_state.frame == samp_to) { s_samp_armed = 0; sampler_set(0); sampler_dump(); }
-        if (plat_gs_ff && gm_state.frame >= ff_to) { plat_gs_ff = 0; printf("[ps2] ff done f=%ld\n", gm_state.frame); }
+        if (ff_to > 0 && gm_state.frame < ff_to) plat_gs_ff = !vshot_near(gm_state.frame);
+        else if (ff_to > 0) { ff_to = -1; plat_gs_ff = 0; printf("[ps2] ff done f=%ld\n", gm_state.frame); }
         if (gm_state.frame == ds_from) {   /* --draw-stats: виклики малювання за видами й спрайтами (як hm_headless) */
             memset(gm_draw_stats_kind, 0, sizeof gm_draw_stats_kind);
             memset(gm_draw_stats_spr, 0, sizeof gm_draw_stats_spr);

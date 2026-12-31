@@ -104,7 +104,7 @@ class McSave(unittest.TestCase):
         self.assertEqual(len(d), 2048)
         magic, seq, n, crc = struct.unpack_from("<4sIII", d)
         self.assertEqual((magic, seq), (b"HMS1", 1))
-        self.assertEqual(d[16:16 + n], b"\x09saves.dat\x03\x00abc" + b"\x08icon.ver\x01\x003")
+        self.assertEqual(d[16:16 + n], b"\x09saves.dat\x03\x00abc" + b"\x08icon.ver\x01\x004")
         self.assertEqual(crc, zlib.crc32(d[4:12] + d[16:16 + n]))
 
     def test_copies_alternate(self):

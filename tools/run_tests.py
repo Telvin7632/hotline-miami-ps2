@@ -4,7 +4,10 @@
     python3 -I tools/run_tests.py [-j 8] [підрядок …]     — підрядок відбирає за «файл.Клас.метод»
 
 Набори: tools/gm7dec/tests, tools/gmlc/tests, tools/tests. Код виходу 0 — лише якщо пройшло все; вивід тих, що
-впали, друкується повністю. Довгі йдуть першими: тривалість — з минулого разу (build/test_times.json)."""
+впали, друкується повністю. Довгі йдуть першими: тривалість — з минулого разу (build/test_times.json).
+
+ПК-збірка — один раз до тестів. Багато тестів самі кличуть «make -j»: зі застарілою збіркою кілька таких make одразу запускали десятки
+компіляторів по 300 МБ, і WSL падав без пам'яті. Процесів — не більше, ніж вміщає вільна пам'ять."""
 
 import argparse
 import json
@@ -38,7 +41,7 @@ def collect():
         r = subprocess.run([sys.executable, "-I", "-c", "import sys;sys.path.insert(0,'.')\n" + code], cwd=os.path.join(ROOT, s), capture_output=True, text=True)
         line = [x for x in r.stdout.splitlines() if x.startswith("@@")]
         if r.returncode or not line:
-            sys.exit(f"{s}: набір не читається\n{r.stdout[-2000:]}{r.stderr[-2000:]}")
+            sys.exit(f"{s}: cannot read the test set\n{r.stdout[-2000:]}{r.stderr[-2000:]}")
         for name, whole in json.loads(line[0][2:]):
             key = (s, name.rsplit(".", 1)[0] if whole else name)
             if key not in out:
@@ -54,11 +57,30 @@ def run(key):
     return key, r.returncode, r.stdout + r.stderr, time.time() - t
 
 
+def fits(limit, each_mb):
+    """Скільки процесів по each_mb МБ запускати: до limit, половина вільної пам'яті — решті системи"""
+    try:
+        with open("/proc/meminfo", encoding="ascii") as f:
+            free = next(int(line.split()[1]) >> 10 for line in f if line.startswith("MemAvailable"))
+    except (OSError, StopIteration):
+        return limit
+    return max(1, min(limit, free // 2 // each_mb))
+
+
+def build():
+    if not os.path.isdir(os.path.join(ROOT, "build", "game")):
+        return
+    r = subprocess.run(["make", "-f", "Makefile.pc", f"-j{fits(os.cpu_count() or 4, 400)}"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"[tests] the PC build failed\n{r.stdout[-2000:]}{r.stderr[-4000:]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("-j", type=int, default=max(2, min(10, (os.cpu_count() or 4) - 4)))
+    ap.add_argument("-j", type=int, default=fits(max(2, min(10, (os.cpu_count() or 4) - 4)), 600))
     ap.add_argument("match", nargs="*")
     a = ap.parse_args()
+    build()
     keys = [k for k in collect() if not a.match or any(m in k[1] for m in a.match)]
     try:
         with open(TIMES, encoding="utf-8") as f:
@@ -74,13 +96,13 @@ def main():
             skipped += "skipped=" in out
             if rc:
                 bad.append(key)
-                print(f"==== НЕ ПРОЙШОВ {key[0]} {key[1]}\n{out}", flush=True)
+                print(f"==== FAILED {key[0]} {key[1]}\n{out}", flush=True)
     os.makedirs(os.path.dirname(TIMES), exist_ok=True)
     with open(TIMES, "w", encoding="utf-8") as f:
         json.dump(times, f, indent=0)
     slow = sorted(((times["/".join(k)], k[1]) for k in keys), reverse=True)[:3]
-    print(f"[tests] запусків {len(keys)}, не пройшло {len(bad)}, з пропусками {skipped}; {time.time() - t0:.0f} с, процесів {a.j}; найдовші: "
-          + ", ".join(f"{n} {t:.0f} с" for t, n in slow))
+    print(f"[tests] runs {len(keys)}, failed {len(bad)}, with skips {skipped}; {time.time() - t0:.0f} s, processes {a.j}; longest: "
+          + ", ".join(f"{n} {t:.0f} s" for t, n in slow))
     for k in bad:
         print("  -", *k)
     sys.exit(1 if bad or not keys else 0)

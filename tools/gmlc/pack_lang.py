@@ -53,7 +53,7 @@ def encode_int(s):
         else:
             k = INT_CHARS.find(ch)
             if k < 0:
-                raise ValueError(f"знака {ch!r} немає в INT_CHARS")
+                raise ValueError(f"character {ch!r} is not in INT_CHARS")
             out.append(128 + k)
     return bytes(out)
 
@@ -134,9 +134,9 @@ def uk_translation():
         try:
             out[k] = po.unshow(s.replace("\n", "#").translate(TYPO)).encode("cp1251")
         except UnicodeEncodeError as e:
-            raise SystemExit(f"[pack_lang] {p}: ключ {k}: знака {s[e.start:e.end]!r} немає в CP1251") from None
+            raise SystemExit(f"[pack_lang] {p}: key {k}: character {s[e.start:e.end]!r} is not in CP1251") from None
         if b"\0" in out[k]:
-            raise SystemExit(f"[pack_lang] {p}: ключ {k}: нульовий байт")
+            raise SystemExit(f"[pack_lang] {p}: key {k}: zero byte")
     return out
 
 
@@ -159,7 +159,7 @@ def translations(extracted):
                     tr, miss = port.translate(extracted, code, rows, pairs)
                     left = [r["key"] for r in miss if not r["text"].startswith("LANGUAGE ")]
                     if left:
-                        print(f"[pack_lang] {code}: без перекладу {len(left)}: {left[:8]}")
+                        print(f"[pack_lang] {code}: not translated {len(left)}: {left[:8]}")
                     if kind == "ja":
                         ja, _ja_font = Ja(tr.values()), ja_chars(extracted, rows, tr)
                     _all[code] = {k: (ja.encode if kind == "ja" else encode_int)(v) for k, v in tr.items()}
@@ -259,7 +259,7 @@ def fonts(extracted):
                             cs = [c if ord(c) < 127 or c in chars[n] else "" for c in ja.chars]
                             lack = [c for c in cs if c and ord(c) > 126 and str(ord(c)) not in meta[n]["glyphs"]]
                             if lack:
-                                raise SystemExit(f"[pack_lang] у {n} немає знаків {''.join(lack)}: замінити слово в lang/ja.po")
+                                raise SystemExit(f"[pack_lang] {n} lacks the characters {''.join(lack)}: use another word in lang/ja.po")
                         made[n] = port_font(meta[n], page[n], cs)
                     add(m, *made[n], kind)
     return _fonts
@@ -342,7 +342,7 @@ def write(extracted, path, n_fonts):
                 txt += t[k] + b"\0"
             off.append(at[t[k]])
         if len(txt) >= 0xFFFF:
-            raise SystemExit(f"[pack_lang] {code}: переклад завеликий")
+            raise SystemExit(f"[pack_lang] {code}: the translation is too large")
         raw = b"".join(o.to_bytes(2, "little") for o in off) + bytes(txt)
         glyphs = len(raw) if kind == "ja" else 0
         for _, g in jf if kind == "ja" else ():

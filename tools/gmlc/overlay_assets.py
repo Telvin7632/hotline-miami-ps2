@@ -53,7 +53,7 @@ def add_ach_icons(extracted: str, sprites: list) -> None:
         if not all(os.path.exists(p) for p in files):
             continue   # немає — плитки без малюнка (achieve.c)
         if any(s["index"] == k for s in sprites):
-            raise ValueError(f"спрайт {k} в exe не порожній")
+            raise ValueError(f"sprite {k} is not empty in the exe")
         sprites.append({"index": k, "name": name, "dir": "", "width": size, "height": size, "xorig": 0, "yorig": 0, "bbox_left": 0,
                         "bbox_right": size - 1, "bbox_top": 0, "bbox_bottom": size - 1, "precise": 0,
                         "frames": [{"w": size, "h": size, "file": p} for p in files]})
@@ -69,12 +69,12 @@ def add_port_sprites(extracted: str, sprites: list) -> list:
     for s in sprites:
         if s["name"] in paths:
             if len(s["frames"]) != 26:
-                raise ValueError(f"{s['name']}: кадрів {len(s['frames'])}, очікувалось 26")
+                raise ValueError(f"{s['name']}: {len(s['frames'])} frames, expected 26")
             s["frames"].append(dict(s["frames"][0], file=paths[s["name"]]))
     used = {s["index"] for s in sprites}
     for k, o in HOLES.items():
         if k in used:
-            raise ValueError(f"спрайт {k} в exe не порожній")
+            raise ValueError(f"sprite {k} is not empty in the exe")
         im = [image(extracted, o, n) for n in range(o["frames"])]
         b = [bbox(x) for x in im if x.getchannel("A").getbbox()]
         sprites.append({"index": k, "name": o["name"], "dir": "", "width": im[0].width, "height": im[0].height, "xorig": o["xorig"],

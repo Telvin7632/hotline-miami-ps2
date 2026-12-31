@@ -91,7 +91,7 @@ def font_page_rgba(phyre: bytes, w: int, h: int):
     from PIL import Image
     n = w * h * 4
     if len(phyre) < n:
-        raise ValueError("сторінка шрифту коротша за RGBA8 %dx%d" % (w, h))
+        raise ValueError("font page is shorter than RGBA8 %dx%d" % (w, h))
     return Image.frombytes("RGBA", (w, h), phyre[-n:]).transpose(Image.FLIP_TOP_BOTTOM)
 
 
@@ -135,14 +135,14 @@ def parse_atlas(phyre: bytes, size: int = ATLAS_SIZE) -> list:
     hdr = phyre[:len(phyre) - size * size * 4]
     ids = hdr.find(struct.pack("<8I", *range(8)))
     if not phyre.startswith(b"RYHP") or ids < 0:
-        raise ValueError("не атлас PhyreEngine")
+        raise ValueError("not a PhyreEngine atlas")
     m = re.compile(rb"/[ -~]+\0").search(hdr, ids)
     if not m or (m.start() - ids) % 4:
-        raise ValueError("атлас: немає імен після номерів підтекстур")
+        raise ValueError("atlas: no names after the subtexture numbers")
     idx = struct.unpack_from(f"<{(m.start() - ids) // 4}I", hdr, ids)
     n = max(idx) + 1
     if set(idx) != set(range(n)):
-        raise ValueError("атлас: номери підтекстур — не поспіль")
+        raise ValueError("atlas: subtexture numbers are not consecutive")
     names, p, end = 0, m.start(), 0
     while True:
         m = re.compile(rb"(/[ -~]+\0)\0*").match(hdr, p)
@@ -151,13 +151,13 @@ def parse_atlas(phyre: bytes, size: int = ATLAS_SIZE) -> list:
         names, p, end = names + 1, m.end(), m.end(1)
     counts = [struct.unpack_from("<I", hdr, ids - 8 - 20 * k)[0] for k in range(names)][::-1]
     if sum(counts) != len(idx):
-        raise ValueError(f"атлас: кадрів {sum(counts)}, номерів підтекстур {len(idx)}")
+        raise ValueError(f"atlas: {sum(counts)} frames, {len(idx)} subtexture numbers")
     for start in range(end, end + 16):   # нулі після останнього імені — вже поля першого запису
         e = [struct.unpack_from("<2I4f", hdr, start + 24 * i) for i in range(n)]
         if all(x[0] == x[1] == 0 and 0 <= x[2] < 1 and 0 <= x[3] < 1 and 0 < x[4] <= 1 and 0 < x[5] <= 1 for x in e):
             break
     else:
-        raise ValueError("атлас: таблицю підтекстур не знайдено")
+        raise ValueError("atlas: subtexture table not found")
     rects = [tuple(round(v * size) for v in x[2:]) for x in e]
     out, i = [], 0
     for c in counts:
@@ -183,7 +183,7 @@ def find_atlas_sprite(phyre: bytes, spr: dict, size: int = ATLAS_SIZE, other=())
         if not any(anim == a for a, _ in hit):   # та сама підтекстура під двома іменами
             hit.append((anim, fr))
     if len(hit) != 1:
-        raise ValueError(f"атлас: {spr['name']} — збігів {len(hit)}")
+        raise ValueError(f"atlas: {spr['name']}: {len(hit)} matches")
     return hit[0][1]
 
 
@@ -218,7 +218,7 @@ def saving_frames(phyre: bytes, w: int, h: int, n: int) -> list:
         if all(x[0] == x[1] == 0 and 0 <= x[2] < 1 and 0 <= x[3] < 1 and 0.01 < x[4] <= 1 and 0.01 < x[5] <= 1 for x in e):
             break
     else:
-        raise ValueError("анімація збереження: таблицю кадрів не знайдено")
+        raise ValueError("save animation: frame table not found")
     r = [(round(x * w), round(y * h), round(fw * w), round(fh * h)) for _, _, x, y, fw, fh in e]
     return [page.crop((x, y, x + fw, y + fh)).transpose(Image.FLIP_TOP_BOTTOM) for x, y, fw, fh in r]
 
@@ -274,7 +274,7 @@ def export_masks(src: "WadSource", out_dir: str, exe_sprites: str) -> list:
         exe = [_opaque(Image.open(os.path.join(exe_sprites, name, "%d.png" % k))) for k in range(n)]
         hit = [f for f in (_anim_frames(page, a) for a in same_size(anims, meta[name])) if [_opaque(x) for x in f[:n]] == exe]
         if len(hit) != 1:
-            raise ValueError(f"атлас: {name} — збігів {len(hit)}")
+            raise ValueError(f"atlas: {name}: {len(hit)} matches")
         out[name] = {n: hit[0][n]}
     name, file, size = COW_MASK
     page, anims = load(file, size)
@@ -287,7 +287,7 @@ def export_masks(src: "WadSource", out_dir: str, exe_sprites: str) -> list:
                 (m["bbox_left"], m["bbox_top"], m["bbox_right"], m["bbox_bottom"]):
             hit.append(f)
     if len(hit) != 1:
-        raise ValueError(f"атлас: {name} — збігів {len(hit)}")
+        raise ValueError(f"atlas: {name}: {len(hit)} matches")
     out[name] = dict(enumerate(hit[0]))
     file, w, h, n = COW_NOISE
     out["sprCowNoise"] = dict(enumerate(saving_frames(read_any(src, file), w, h, n)))
@@ -305,7 +305,7 @@ def parse_sounds(data: bytes) -> list:
     valid = struct.unpack_from("<I", data, 4 + 4 * n)[0]
     base = 8 + 4 * n
     if len(data) != base + 60 * valid:
-        raise ValueError("hotline_sounds.bin: розмір не збігається")
+        raise ValueError("hotline_sounds.bin: unexpected size")
     out = []
     for k in range(valid):
         gm_id, _, name, vol, _, _ = struct.unpack_from("<2i40s3i", data, base + 60 * k)
@@ -353,17 +353,17 @@ def parse_localization(data: bytes) -> dict:
             continue
         end = langs[li + 1][1] if li + 1 < len(langs) else len(data)
         if struct.unpack_from("<II", data, off) != (li, 0):
-            raise ValueError(f"hotline_localization.bin: блок {name} не розібрано")
+            raise ValueError(f"hotline_localization.bin: cannot parse the block {name}")
         q, table = off + 8, {0: ""}
         for _ in range(count - 1):
             ln = struct.unpack_from("<I", data, q)[0]
             if ln % 2 or q + 8 + ln > end:
-                raise ValueError(f"hotline_localization.bin: блок {name} не розібрано")
+                raise ValueError(f"hotline_localization.bin: cannot parse the block {name}")
             table[struct.unpack_from("<I", data, q + 4 + ln)[0]] = data[q + 4:q + 4 + ln].decode("utf-16-le")
             q += 8 + ln
         out[name] = table
     if "English" not in out:
-        raise ValueError("hotline_localization.bin: англійський блок не розібрано")
+        raise ValueError("hotline_localization.bin: cannot parse the English block")
     return out
 
 
@@ -373,7 +373,7 @@ def font_page_alpha(phyre: bytes, w: int, h: int):
     if b"RGBA8" in phyre[:4096]:
         return font_page_rgba(phyre, w, h).getchannel("A")
     if b"L8" not in phyre[:4096] or len(phyre) < w * h:
-        raise ValueError("сторінка шрифту: невідомий формат")
+        raise ValueError("font page: unknown format")
     return Image.frombytes("L", (w, h), phyre[-w * h:]).transpose(Image.FLIP_TOP_BOTTOM)
 
 

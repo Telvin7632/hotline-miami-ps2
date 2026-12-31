@@ -1,20 +1,22 @@
-# Виміри й перевірка «оптимізація без побічних змін»
+# Measuring, and checking an "optimisation without side effects"
 
-Порядок роботи й правила — `docs/PERFORMANCE.md`. Усі скрипти запускаються з кореня репозиторію.
+*[Українською](README.uk.md)*
 
-| Скрипт | Що робить |
+The procedure and the rules are in [docs/en/PERFORMANCE.md](../../docs/en/PERFORMANCE.md). All scripts run from the repository root.
+
+| Script | What it does |
 |---|---|
-| `abab.sh ТЕГ A.elf B.elf` | ABAB двох ELF на справжній PS2 (PS2Link): бій Overdose `od4`, метро, `rmHouse4Right`; журнали — `build/ps2link/ТЕГ_СЦЕНА_{A1,B1,A2,B2}.log` |
-| `[VER="18 19"] replay.sh [-e "ключі"] A.elf [B.elf …]` | короткий запис автора (типово `disco2`, бій на танцполі) на справжній PS2: `ee_avg`, fps, збіг хешів із грою автора; ≈ 80 с на прогін |
-| `stamp.py ЖУРНАЛ СЕКУНД` | коли з'явились рядки журналу від завантаження ELF — час запуску (поруч із `run_ps2link.sh`) |
-| `fights.sh A.elf B.elf` | три бої `abab.sh` по одному прогону, ≈ 8 хв |
-| `drawcmp.py СТАРЕ_ДЕРЕВО [НОВЕ]` | ПК: стан гри й кожен виклик малювання в усіх кімнатах і записах, ≈ 1 хв |
-| `scenecmp.py СТАРИЙ_hm_gssim [НОВИЙ] [сцена …]` | симулятор GS: хеші кадрів 13 сцен, ≈ 2 хв |
-| `aheadcmp.py [сцена …]` | симулятор GS: показані кадри з конвеєром кадрів (D-92) і без нього — 13 сцен і бої автора |
-| `pipe_log.py ЖУРНАЛ [F0 F1]` | журнал консолі: fps, пропущені vsync і кадри, у яких вони сталися |
-| `abcmp.py ТЕГ` | зведення журналів `abab.sh`: різниця `ee_avg` за вікнами, шум, збіг хешів стану |
-| `rtasm.sh ФАЙЛ.c ПРЕФІКС [прапорці]` | асемблер файла рантайму / платформи з прапорцями `Makefile.ps2`: `ПРЕФІКС_d.s` (DEBUG) і `ПРЕФІКС_r.s` (release) |
-| `asmcmp.py СТАРИЙ.s НОВИЙ.s` | які функції змінились (мітки нормалізовано, обгортки закріплення зіставлено з назвами GCC); `HOT` — зі списку `hot_funcs.txt` |
-| `nmcmp.py СТАРИЙ.elf НОВИЙ.elf` | зсуви символів: гарячих має бути 0, дані — на тій самій фазі за модулем 4 КБ |
-| `ramlog.py ЖУРНАЛ` | RAM за кімнатами з журналу консолі (`[ps2] stat` / `ram` / `stack`) |
-| `rooms_hash_cmp.py СТАРИЙ_hm_headless` | хеші стану в усіх кімнатах (з переходами й завантаженням чекпойнта) проти `build/pc/hm_headless` |
+| `abab.sh TAG A.elf B.elf` | ABAB of two ELFs on a real PS2 (PS2Link): the Overdose fight `od4`, the metro, `rmHouse4Right`; logs are `build/ps2link/TAG_SCENE_{A1,B1,A2,B2}.log` |
+| `[VER="18 19"] replay.sh [-e "keys"] A.elf [B.elf …]` | a short recording of play (by default `disco2`, a fight on the dance floor) on a real PS2: `ee_avg`, fps, whether the hashes match the recording; ≈ 80 s per run |
+| `stamp.py LOG SECONDS` | when the log lines appeared after loading the ELF, that is, the start time (next to `run_ps2link.sh`) |
+| `fights.sh A.elf B.elf` | the three fights of `abab.sh`, one run each, ≈ 8 min |
+| `drawcmp.py OLD_TREE [NEW]` | PC: the game state and every draw call in all rooms and recordings, ≈ 1 min |
+| `scenecmp.py OLD_hm_gssim [NEW] [scene …]` | GS simulator: frame hashes of 13 scenes, ≈ 2 min |
+| `aheadcmp.py [scene …]` | GS simulator: the frames shown with and without the frame pipeline (D-92), 13 scenes and recorded fights |
+| `pipe_log.py LOG [F0 F1]` | console log: fps, missed vsyncs and the frames where they happened |
+| `abcmp.py TAG` | summary of the `abab.sh` logs: the difference of `ee_avg` by windows, noise, matching state hashes |
+| `rtasm.sh FILE.c PREFIX [flags]` | the assembly of a runtime / platform file with the flags of `Makefile.ps2`: `PREFIX_d.s` (DEBUG) and `PREFIX_r.s` (release) |
+| `asmcmp.py OLD.s NEW.s` | which functions have changed (labels are normalised, pinning wrappers are matched with GCC's names); `HOT` means that it is in `hot_funcs.txt` |
+| `nmcmp.py OLD.elf NEW.elf` | moved symbols: 0 hot ones are allowed, data must keep their phase modulo 4 KB |
+| `ramlog.py LOG` | RAM by room from a console log (`[ps2] stat` / `ram` / `stack`) |
+| `rooms_hash_cmp.py OLD_hm_headless` | state hashes in all rooms (with room changes and loading a checkpoint) against `build/pc/hm_headless` |

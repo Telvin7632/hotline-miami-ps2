@@ -39,7 +39,7 @@
 #define MCS_RETRIES 3           /* далі — лише після наступної зміни файлів */
 #define MCS_READS 3             /* спроб прочитати копію поспіль, як і визначити карту (co_scan) */
 /* версія значка: запис «icon.ver» у копії; інша або немає — icon.sys і icon.icn переписуються з першим збереженням */
-#define MCS_ICON_VER "3"
+#define MCS_ICON_VER "4"
 
 /* Прапорці карти, а не O_* newlib: mcOpen передає їх модулю без перекладу, а O_WRONLY newlib (1) для карти — читання */
 #define MCO_READ  sceMcFileAttrReadable

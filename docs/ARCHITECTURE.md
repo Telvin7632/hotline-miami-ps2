@@ -12,7 +12,8 @@
 
 ```text
 Makefile (PS2 + nmcheck), Makefile.ps2, Makefile.pc, Makefile.win
-docs/                  user/ — посібник гравця; решта — для розробника
+docs/                  user/ — посібник гравця; en/ — англійська версія документів розробника; images/ — картинки README
+lang/                  переклади: uk.po — повний, решта — доповнення до мов порту Updated
 src/gm/                рантайм GM: value, runtime, builtins, draw, vfs, external, sound, path_core, paths, padmap*, objgrid, blobz, alloc_log
 src/platform/ps2/      main_ps2, plat_gs, texstore, soft_surf, ram_split, pad_ps2, snd_ps2, mc_save + mc_ps2 (Memory Card), perfctr, sampler; iop/ — модуль IOP зі звуком; розклад — hot_funcs.txt, cold_runtime.txt, layout_pins.txt
 src/platform/snd/      логіка звуку, спільна для IOP і ПК: голоси, буфер музики, формати файлів
@@ -23,6 +24,8 @@ tools/gmlc/            парсер, аналіз типів (typeinfer.py) і �
 tools/audio/           конвертер звуку (hm_audio.c), win/ — виміри DirectMusic і запис виходу
 tools/scenarios/       сценарії, записи вводу, звірка хешів і кадрів
 tools/perf/            ABAB на консолі, порівняння асемблера й символів
+tools/loc/             редактор перекладу, перевірка ширини рядків і написів на екрані
+tools/builder/         збирач для Windows
 tools/*.py, *.sh       збірка, запуск (PS2Link, PCSX2, Windows, USB), all_rooms, профіль
 build/, raw_dump/      поза git: похідне й копія гри
 ```
@@ -31,8 +34,10 @@ build/, raw_dump/      поза git: похідне й копія гри
 
 * **RAM (32 МБ):** купа росте знизу, тайли поверхонь — окремою областю згори (`ram_split.c`). Найменший проміжок за 78 000 кадрів гри автора — 764 КБ (відтворення запису саме займає ≈ 1 МБ). Пул текстур — 2 МБ.
 * **VRAM (4 МБ):** два фреймбуфери CT24 — 2 × 1120 КБ, решта 1856 КБ — рендер-цілі, кеш тайлів і кільце текстур. Нова постійна текстура — з розрахунком тут.
-* **Стек EE:** 128 КБ; найбільший виміряний пік — **102 192 Б у `rmSequence1`** (вільно 28 880). Тривога — менше 16 КБ вільних; переробка транспілятора чи більший стек — лише тоді (рішення автора 2026-12-16).
+* **Стек EE:** 128 КБ; найбільший виміряний пік — **102 192 Б у `rmSequence1`** (вільно 28 880). Менше 16 КБ вільних — привід збільшити стек або переробити транспілятор, не раніше.
 * **Аргументи гри через PS2Link:** ≤ 256 байтів і ≤ 15 штук.
+
+Виміри швидкості — [PERFORMANCE.md](PERFORMANCE.md), розділ 1.
 
 ## 4. Правила коду
 

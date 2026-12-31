@@ -1021,9 +1021,9 @@ def main():
     ap.add_argument("-o", "--out", default=os.path.join(ROOT, "build", "game"))
     a = ap.parse_args()
     r = generate(a.out)
-    print(f"[codegen_c] → {a.out}: скриптів {r['scripts']}, подій {r['events']}, код кімнат {r['room_cc']}, "
-          f"код інстансів {r['instance_cc']}, рядків {r['strings']}, змінних інстанса гри {r['inst_vars']}, "
-          f"глобальних {r['global_vars']}, вбудованих функцій {r['builtins']}, файлів {len(r['files'])}")
+    print(f"[codegen_c] → {a.out}: scripts {r['scripts']}, events {r['events']}, room code {r['room_cc']}, "
+          f"instance code {r['instance_cc']}, strings {r['strings']}, instance variables {r['inst_vars']}, "
+          f"global variables {r['global_vars']}, built-in functions {r['builtins']}, files {len(r['files'])}")
 
 
 if __name__ == "__main__":
