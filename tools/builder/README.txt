@@ -1,7 +1,7 @@
 Hotline Miami for PlayStation 2 - builder
 =========================================
 
-You need your own copy of Hotline Miami from Steam (Windows version, installed).
+You need your own copy of Hotline Miami from Steam or GOG (Windows version, installed).
 This program contains no game files and sends nothing anywhere. It only downloads
 the achievement icons and the pictures for the cover from Steam's public server
 if they are not in your Steam cache.
@@ -13,7 +13,7 @@ if they are not in your Steam cache.
    also get a cover and game info for Open PS2 Loader, and a case cover to print.
 
 The language is chosen in the game: OPTIONS -> LANGUAGE (English, French, Portuguese,
-Spanish, Russian, German, Polish, Japanese, Ukrainian).
+Spanish, Russian, German, Polish, Japanese, Ukrainian; no Japanese in the GOG copy).
 
 USB stick, emulator, controls, memory card and common problems: see GUIDE.en.txt.
 
@@ -21,7 +21,7 @@ USB stick, emulator, controls, memory card and common problems: see GUIDE.en.txt
 Hotline Miami для PlayStation 2 - збирач
 ========================================
 
-Потрібна власна копія Hotline Miami зі Steam (версія для Windows, встановлена).
+Потрібна власна копія Hotline Miami зі Steam або GOG (версія для Windows, встановлена).
 У програмі немає файлів гри, і вона нічого нікуди не надсилає. Лише значки досягнень
 і картинки для обкладинки завантажуються з відкритого сервера Steam, якщо їх немає
 в кеші Steam.

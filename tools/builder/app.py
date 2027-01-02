@@ -24,22 +24,24 @@ COVER_NAME = "Hotline Miami - cover.pdf"
 TEXT = {
     "uk": {
         "title": "Hotline Miami для PlayStation 2 — збирач",
-        "intro": "Збирає версію для PS2 з твоєї Steam-копії Hotline Miami. Файли гри нікуди не надсилаються.",
-        "game": "Тека гри (Steam)", "browse": "Вибрати…", "out": "З чого гратимеш?",
+        "intro": "Збирає версію для PS2 з твоєї копії Hotline Miami (Steam або GOG). Файли гри нікуди не надсилаються.",
+        "game": "Тека гри (Steam або GOG)", "browse": "Вибрати…", "out": "З чого гратимеш?",
         "usb": "Флешка — тека HM для uLaunchELF / wLaunchELF", "iso": "Образ диска (.iso) — для PCSX2, Open PS2 Loader або DVD",
         "opl": "Для Open PS2 Loader: теки DVD, ART і CFG з обкладинкою, фоном і описом гри", "cover": "Обкладинка коробки й наклейка на диск для друку (PDF)",
         "start": "Зібрати", "cancel": "Зупинити", "open": "Відкрити теку", "log": "Журнал",
-        "found": "Гру знайдено.", "notfound": "Гру не знайдено. Установи Hotline Miami у Steam або вибери теку вручну.",
+        "found": "Гру знайдено.", "notfound": "Гру не знайдено. Установи Hotline Miami зі Steam чи GOG або вибери теку вручну.",
         "badfolder": "У цій теці немає " + core.EXE + ".",
         "pick_iso": "Куди зберегти образ", "pick_usb": "Вибери флешку або теку", "pick_opl": "Вибери флешку або теку для Open PS2 Loader",
+        "w_icons": "Значки досягнень завантажити не вдалося, тож у меню ACHIEVEMENTS вони порожні. Решта готова. Щоб вони були, збери ще раз з інтернетом.",
         "w_art": "Обкладинку зробити не вдалося, решта готова. Подробиці — у журналі.",
         "check": "Перевіряю файли гри", "extract": "Дістаю дані гри", "generate": "Готую код і графіку", "audio": "Перекодовую звук і музику",
         "compile": "Компілюю", "link": "Складаю програму", "output": "Записую результат", "done": "Готово",
         "ok": "Готово:\n{}", "cancelled": "Зупинено.",
         "e_ascii": "Програма лежить у теці, шлях до якої має літери поза латиницею:\n{}\nПеренеси її, наприклад, у C:\\HotlinePS2Builder.",
         "e_no_game": "Немає файла гри:\n{}",
-        "e_version": "Це інша версія гри, ніж та, для якої зроблено збирач. У Steam: Властивості → Встановлені файли → Перевірити цілісність.",
-        "e_no_music": "У теці гри не всі файли музики (*.ogg). Перевір цілісність файлів гри у Steam.",
+        "e_version": "Це інша версія гри, ніж та, для якої зроблено збирач. У Steam: Властивості → Встановлені файли → Перевірити цілісність. "
+                     "У GOG Galaxy: Manage installation → Verify / Repair.",
+        "e_no_music": "У теці гри не всі файли музики (*.ogg). Перевір цілісність файлів гри у Steam чи GOG Galaxy.",
         "e_space": "Замало місця на диску: потрібно 4 ГБ.\n{}", "e_readonly": "У теку програми не можна записувати. Перенеси її в іншу теку.\n{}",
         "e_compile": "Помилка компіляції. Подробиці — у журналі.", "e_write": "Не вдалося записати результат.\n{}",
         "e_internal": "Внутрішня помилка. Подробиці — у журналі.", "logfile": "Журнал збережено: {}",
@@ -47,22 +49,24 @@ TEXT = {
     },
     "en": {
         "title": "Hotline Miami for PlayStation 2 — builder",
-        "intro": "Builds the PS2 version from your own Steam copy of Hotline Miami. Your game files are not sent anywhere.",
-        "game": "Game folder (Steam)", "browse": "Browse…", "out": "What will you play from?",
+        "intro": "Builds the PS2 version from your own copy of Hotline Miami (Steam or GOG). Your game files are not sent anywhere.",
+        "game": "Game folder (Steam or GOG)", "browse": "Browse…", "out": "What will you play from?",
         "usb": "USB stick: the HM folder for uLaunchELF / wLaunchELF", "iso": "Disc image (.iso) for PCSX2, Open PS2 Loader or a DVD",
         "opl": "For Open PS2 Loader: DVD, ART and CFG folders with cover, background and game info", "cover": "Case cover and disc label to print (PDF)",
         "start": "Build", "cancel": "Stop", "open": "Open folder", "log": "Log",
-        "found": "Game found.", "notfound": "Game not found. Install Hotline Miami in Steam or pick the folder yourself.",
+        "found": "Game found.", "notfound": "Game not found. Install Hotline Miami from Steam or GOG, or pick the folder yourself.",
         "badfolder": "There is no " + core.EXE + " in this folder.",
         "pick_iso": "Save the disc image as", "pick_usb": "Pick a USB stick or a folder", "pick_opl": "Pick a USB stick or a folder for Open PS2 Loader",
+        "w_icons": "The achievement icons could not be downloaded, so they are empty in the ACHIEVEMENTS menu. Everything else is ready. To get them, build again with an internet connection.",
         "w_art": "The cover could not be made; everything else is ready. See the log for details.",
         "check": "Checking the game files", "extract": "Extracting game data", "generate": "Preparing code and graphics", "audio": "Converting sound and music",
         "compile": "Compiling", "link": "Linking", "output": "Writing the result", "done": "Done",
         "ok": "Done:\n{}", "cancelled": "Stopped.",
         "e_ascii": "The path to this program has non-Latin letters:\n{}\nMove it, for example, to C:\\HotlinePS2Builder.",
         "e_no_game": "A game file is missing:\n{}",
-        "e_version": "This is not the game version the builder was made for. In Steam: Properties → Installed Files → Verify integrity.",
-        "e_no_music": "Some music files (*.ogg) are missing from the game folder. Verify the game files in Steam.",
+        "e_version": "This is not the game version the builder was made for. In Steam: Properties → Installed Files → Verify integrity. "
+                     "In GOG Galaxy: Manage installation → Verify / Repair.",
+        "e_no_music": "Some music files (*.ogg) are missing from the game folder. Verify the game files in Steam or GOG Galaxy.",
         "e_space": "Not enough disk space: 4 GB needed.\n{}", "e_readonly": "The program folder is read-only. Move it to another folder.\n{}",
         "e_compile": "Compilation failed. See the log for details.", "e_write": "Could not write the result.\n{}",
         "e_internal": "Internal error. See the log for details.", "logfile": "Log saved: {}",
@@ -151,7 +155,7 @@ def gui():
         except (AttributeError, OSError):
             pass
     root = tk.Tk()
-    root.title(t["title"])
+    root.title(f"{t['title']} {core.VERSION}")
     ico = os.path.join(HOME, "engine", "bin", "builder.ico")
     if core.WINDOWS and os.path.isfile(ico):
         root.iconbitmap(ico)

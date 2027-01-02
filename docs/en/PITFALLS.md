@@ -147,6 +147,7 @@ Mistakes that have already cost time. One item is one lesson: what happened and 
 
 **State hashes**
 
+* **The changes from Updated work only with `--layout ps`.** The default layout of `hm_headless` and `hm_gssim` is `exe`, which does not have them, and `refcmp.py` also plays by the rules of the exe. That is why no lift moved in version 1.0 while all checks passed. A change from the port needs a check with `--layout ps`; exits and ends of levels are in `test_exits.py`, the whole game is in `test_story.py`. What a new version of the rules `hm_upd(N)` changed is shown by `python3 -I tools/ver_diff.py OLD NEW`: every difference must be explained by an intended change.
 * When comparing runs, set the same `--seed` (or any keys on the PS2, then the seed is 0) and `--layout ps` for console recordings: without it a recording silently does nothing and the hashes "match".
 * `--hash` takes only one range, the last one.
 * The hash in `hm_gssim` and on the console contains surface numbers, and those depend on video memory. `hm_headless` decides whether the game itself has changed.

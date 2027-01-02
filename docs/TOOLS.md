@@ -22,7 +22,8 @@ make -f Makefile.win -j8                               # → build/win/hm_sdl.ex
 ```
 
 * **WAD порту Updated** (для `--wad`, лише довідник): `python3 -I tools/unpack_wad.py ШЛЯХ/HotlineMiami_GL.wad` → `raw_dump/wad_assets/` (запускати з кореня).
-* **Музика** — `*.ogg` з теки Steam, скопійовані в `raw_dump/music/`; для перекодування потрібен `ffmpeg`. Без них `gen` попередить, і гра буде без музики. Лише звук: `python3 -I tools/gmlc/pack_audio.py` → `build/game/{sfx.bin,music/,gm_sounds.inc}`; `--sound exe` — ефекти за моделлю старого exe замість Updated (D-88).
+* **Видання GOG** дає ту саму гру: `tools/gm7dec/editions.py` зводить його дані до Steam ([EXE_FORMAT.md](EXE_FORMAT.md)). Для тесту обох копій поклади `HotlineMiami_Original.exe` і `HotlineMiami_GL.wad` з GOG у `raw_dump/gog/`.
+* **Музика** — `*.ogg` з теки гри, скопійовані в `raw_dump/music/`; для перекодування потрібен `ffmpeg`. Без них `gen` попередить, і гра буде без музики. Лише звук: `python3 -I tools/gmlc/pack_audio.py` → `build/game/{sfx.bin,music/,gm_sounds.inc}`; `--sound exe` — ефекти за моделлю старого exe замість Updated (D-88).
 * **Звук на консолі** читається з теки ELF: `Makefile.ps2` кладе туди `sfx.bin` і `music/` (жорсткі посилання на `build/game`). ELF, скопійований деінде без них, працює без звуку.
 * `make` у корені — обгортка над `Makefile.ps2` з `nmcheck`; `CRT=1` — збірка 240p (D-78).
 * `tools/run_ps2link.sh` не редагувати, поки через нього йде гра: bash дочитує скрипт із диска, і завершення (копія запису) падає.
@@ -73,6 +74,9 @@ tools/run_win.sh --scale 0.75 --record rec1.txt                     # Windows-з
 | `--press A@340,LX=32767@900-930` | сценарний ввід; `LY=32767` — вгору |
 | `--goto F:КІМНАТА` / `F:#ІНДЕКС` | перехід на кадрі F (у `hm_gssim` і на PS2 — до 4 разів); індекс — для однойменних `room0` / `room1` |
 | `--carry F:КІМНАТА` | перехід через вихід, зі станом гравця, як у грі |
+| `--leave F:КІМНАТА` | вийти самому: ворогів немає, гравець у виході, далі вирішує лише гра; `F:@car` — кінець рівня біля машини. Тест — `test_exits.py` |
+| `--story` | пройти гру самому: від меню до титрів, фіналу Байкера й назад у меню (≈ 57 000 кадрів, з `--autoA 20`). Тест — `test_story.py`; є і в `hm_gssim`, і в збірці HM_DEBUG |
+| `--rec-ver N`, `--dump-vars F` | правила запису вводу версії N; усі змінні всіх інстансів у кадрі F |
 | `--gset ІМ'Я=ЗНАЧЕННЯ` | глобальна змінна перед переходом (`@кімната` — індекс) |
 | `--layout ps\|exe` | розкладка геймпада |
 | `--logo` / `--no-logo` | заставка Abstraction Games (D-94, +128 кадрів до меню). У `hm_sdl` і на PS2 вона є типово, але не з `--goto`, `--press`, `--scenario`, `--autoA`, `--carry`, `--restart-at`, `--room`, `--shot`; у `hm_headless` і `hm_gssim` — лише з `--logo`; `--replay` вирішує за рядком `L` запису |
@@ -164,7 +168,7 @@ tools/run_ps2link.sh --elf build/ps2boot/usbtime.elf --until '\[usbtime\] done' 
 
 ## 6. Збирач для Windows
 
-`HotlinePS2Builder.exe` — для гравця без Python, WSL і командного рядка: знаходить гру у Steam, звіряє SHA-256 exe і WAD, витягує дані, компілює гру й пише теку `HM` для флешки або `.iso` (за бажанням — з обкладинкою). На ПК із 16 потоками — 57 с, архів 72 МБ. Файлів гри в ньому немає.
+`HotlinePS2Builder.exe` — для гравця без Python, WSL і командного рядка: знаходить гру зі Steam або GOG, звіряє SHA-256 exe і WAD (`core.py: EDITIONS`), витягує дані, компілює гру й пише теку `HM` для флешки або `.iso` (за бажанням — з обкладинкою). На ПК із 16 потоками — 57 с, архів 72 МБ. Файлів гри в ньому немає.
 
 ```bash
 tools/builder/make_dist.sh            # у WSL → D:\ps2\hm_builder\HotlinePS2Builder.zip і stage\HotlinePS2Builder (HM_BUILDER_DL — інша тека)

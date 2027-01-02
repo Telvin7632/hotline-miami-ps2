@@ -24,13 +24,15 @@ import all_rooms  # noqa: E402
                      and os.path.isfile(os.path.join(ROOT, "build", "game", "gm_data.c")),
                      "gcc/make or build/game missing")
 class TestAllRooms(unittest.TestCase):
+    layout = "exe"
+
     @classmethod
     def setUpClass(cls):
         r = subprocess.run(["make", "-f", "Makefile.pc", f"-j{os.cpu_count() or 4}", "build/pc/hm_headless"], cwd=ROOT,
                            capture_output=True, text=True)
         if r.returncode != 0:
             raise RuntimeError(r.stdout[-3000:] + r.stderr[-3000:])
-        cls.results = all_rooms.run_all()
+        cls.results = all_rooms.run_all(layout=cls.layout)
 
     def test_every_room_runs(self):
         self.assertEqual(len(self.results), 152)
@@ -69,6 +71,11 @@ class TestAllRooms(unittest.TestCase):
         seen = {(r["room"], e[2], e[3]) for r in self.results for e in r["errors"]}
         unused = sorted(k for k in all_rooms.allowed_keys() if k not in seen)
         self.assertEqual(unused, [])
+
+
+class TestAllRoomsUpdated(TestAllRooms):
+    """Ті самі кімнати з усім, що додала версія Updated, — так грає консоль. До 1.0.1 тут перевірялись лише правила exe."""
+    layout = "ps"
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@
 
 An unofficial, non-commercial fan port of Hotline Miami (2012) to the PlayStation 2, written in C with PS2SDK and gsKit.
 
-**There are no game files here.** You build the PS2 version from your own copy of Hotline Miami bought on Steam.
+**There are no game files here.** You build the PS2 version from your own copy of Hotline Miami bought on Steam or GOG.
 
 This project has no connection with Dennaton Games, Devolver Digital, Abstraction Games or Sony.
 
@@ -39,7 +39,7 @@ The author has played the game on a real console from the start to the credits. 
 - all levels, the epilogue and both bonus levels;
 - the controls and gameplay changes of the updated Steam version;
 - music, sound, vibration, saving to a memory card, achievements inside the game;
-- nine languages: English, French, Portuguese, Spanish, Russian, German, Polish, Japanese, Ukrainian;
+- nine languages: English, French, Portuguese, Spanish, Russian, German, Polish, Japanese, Ukrainian (the GOG copy has no Japanese);
 - 480i, or 240p for tube TVs.
 
 The game targets 60 frames per second. On a real console it averages 59, measured over 4.5 hours of play.
@@ -75,9 +75,9 @@ The complete list, with the reason for every difference: [docs/en/DEVIATIONS.md]
 
 ## How to play
 
-There is a [builder for Windows](https://github.com/Telvin7632/hotline-miami-ps2/releases) that needs no programming tools. It takes your Steam copy and makes a folder for a USB stick or a disc image. The guide covers everything from building to common problems: [docs/user/GUIDE.en.md](docs/user/GUIDE.en.md).
+There is a [builder for Windows](https://github.com/Telvin7632/hotline-miami-ps2/releases) that needs no programming tools. It takes your copy from Steam or GOG and makes a folder for a USB stick or a disc image. The guide covers everything from building to common problems: [docs/user/GUIDE.en.md](docs/user/GUIDE.en.md).
 
-You need Hotline Miami from Steam (Windows version) and either a PS2 that can run homebrew or the PCSX2 emulator.
+You need Hotline Miami from Steam or GOG (Windows version) and either a PS2 that can run homebrew or the PCSX2 emulator.
 
 Please do not publish or share built games or disc images: they contain the game.
 
@@ -97,9 +97,10 @@ You need Linux or WSL, Python 3 with Pillow, GCC, SDL2 and ffmpeg. For the conso
 
 ```bash
 mkdir -p raw_dump/music
-cp "<Steam>/steamapps/common/hotline_miami/HotlineMiami_Original.exe" raw_dump/
-cp "<Steam>/steamapps/common/hotline_miami/"*.ogg raw_dump/music/
-python3 -I tools/unpack_wad.py "<Steam>/steamapps/common/hotline_miami/HotlineMiami_GL.wad"
+GAME="<Steam>/steamapps/common/hotline_miami"     # or the folder of the GOG copy
+cp "$GAME/HotlineMiami_Original.exe" raw_dump/
+cp "$GAME/"*.ogg raw_dump/music/
+python3 -I tools/unpack_wad.py "$GAME/HotlineMiami_GL.wad"
 python3 -I tools/gm7dec/steam_icons.py --fetch   # achievement icons, from Steam's public server
 tools/build_all.sh                  # data, code, tests, PC and PS2 builds (--no-ps2: PC only)
 ./build/pc/hm_sdl --scale 0.75      # the game in a window

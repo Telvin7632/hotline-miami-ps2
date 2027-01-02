@@ -338,7 +338,7 @@ def case_page(pics):
               "480i, or 240p for tube TVs", "Memory card saves, DualShock 2 vibration"):
         d.rectangle((m, y + size * 0.35, m + size * 0.45, y + size * 0.8), fill=R.PINK)
         y = text(d, (m + size, y), s, size, side - 2 * m - size) + round(0.8 * MM)
-    text(d, (m, h - round(20 * MM)), "Unofficial, non-commercial fan port for PlayStation 2. Made by its owner from a Steam copy of the game; not for sale or sharing. "
+    text(d, (m, h - round(20 * MM)), "Unofficial, non-commercial fan port for PlayStation 2. Made by its owner from their own copy of the game; not for sale or sharing. "
          "Hotline Miami belongs to Dennaton Games and Devolver Digital.", round(2.3 * MM), side - 2 * m, (190, 170, 200))
     # корінець: назва згори вниз
     d.rectangle((side, 0, side + sp, h), fill=R.NIGHT)

@@ -22,7 +22,8 @@ make -f Makefile.win -j8                               # → build/win/hm_sdl.ex
 ```
 
 * **The WAD of the Updated port** (for `--wad`, reference only): `python3 -I tools/unpack_wad.py PATH/HotlineMiami_GL.wad` → `raw_dump/wad_assets/` (run it from the root).
-* **Music** is the `*.ogg` files of the Steam folder copied to `raw_dump/music/`; converting them needs `ffmpeg`. Without them `gen` prints a warning and the game has no music. Sound only: `python3 -I tools/gmlc/pack_audio.py` → `build/game/{sfx.bin,music/,gm_sounds.inc}`; `--sound exe` gives effects modelled on the old exe instead of Updated (D-88).
+* **The GOG edition** gives the same game: `tools/gm7dec/editions.py` brings its data to the Steam form ([EXE_FORMAT.md](EXE_FORMAT.md)). To test both copies, put `HotlineMiami_Original.exe` and `HotlineMiami_GL.wad` from GOG into `raw_dump/gog/`.
+* **Music** is the `*.ogg` files of the game folder copied to `raw_dump/music/`; converting them needs `ffmpeg`. Without them `gen` prints a warning and the game has no music. Sound only: `python3 -I tools/gmlc/pack_audio.py` → `build/game/{sfx.bin,music/,gm_sounds.inc}`; `--sound exe` gives effects modelled on the old exe instead of Updated (D-88).
 * **Sound on the console** is read from the folder of the ELF: `Makefile.ps2` puts `sfx.bin` and `music/` there (hard links to `build/game`). An ELF copied elsewhere without them runs without sound.
 * `make` in the root is a wrapper around `Makefile.ps2` with `nmcheck`; `CRT=1` is a 240p build (D-78).
 * Do not edit `tools/run_ps2link.sh` while a game runs through it: bash reads the script from disk as it goes, and the ending (copying the recording) fails.
@@ -73,6 +74,9 @@ Controls: `hm_sdl`, Windows and PS2 use PlayStation (D-71); `hm_headless` and `h
 | `--press A@340,LX=32767@900-930` | scripted input; `LY=32767` is up |
 | `--goto F:ROOM` / `F:#INDEX` | jump on frame F (up to 4 times in `hm_gssim` and on the PS2); an index is for the rooms with the same name, `room0` / `room1` |
 | `--carry F:ROOM` | go through an exit with the player's state, as in the game |
+| `--leave F:ROOM` | leave without help: no enemies, the player stands in the exit, the rest is up to the game; `F:@car` is the end of a level at the car. The test is `test_exits.py` |
+| `--story` | play the game by itself: from the menu to the credits, the Biker's ending and back to the menu (≈ 57,000 frames, with `--autoA 20`). The test is `test_story.py`; `hm_gssim` and the HM_DEBUG build have it too |
+| `--rec-ver N`, `--dump-vars F` | the rules of input recordings of version N; every variable of every instance in frame F |
 | `--gset NAME=VALUE` | a global variable before the jump (`@room` is an index) |
 | `--layout ps\|exe` | pad controls |
 | `--logo` / `--no-logo` | the Abstraction Games logo (D-94, +128 frames before the menu). In `hm_sdl` and on the PS2 it is on by default, but not with `--goto`, `--press`, `--scenario`, `--autoA`, `--carry`, `--restart-at`, `--room`, `--shot`; in `hm_headless` and `hm_gssim` only with `--logo`; `--replay` follows the `L` line of the recording |
@@ -164,7 +168,7 @@ A start without keys (`tools/run_ps2link.sh --elf … ` without `--args`, USB, r
 
 ## 6. Builder for Windows
 
-`HotlinePS2Builder.exe` is for a player without Python, WSL and a command line: it finds the game in Steam, checks the SHA-256 of the exe and the WAD, extracts the data, compiles the game and writes an `HM` folder for a USB stick or an `.iso` (with a cover if wanted). On a PC with 16 threads it takes 57 s; the archive is 72 MB. There are no game files in it.
+`HotlinePS2Builder.exe` is for a player without Python, WSL and a command line: it finds the game from Steam or GOG, checks the SHA-256 of the exe and the WAD (`core.py: EDITIONS`), extracts the data, compiles the game and writes an `HM` folder for a USB stick or an `.iso` (with a cover if wanted). On a PC with 16 threads it takes 57 s; the archive is 72 MB. There are no game files in it.
 
 ```bash
 tools/builder/make_dist.sh            # in WSL → D:\ps2\hm_builder\HotlinePS2Builder.zip and stage\HotlinePS2Builder (HM_BUILDER_DL is another folder)

@@ -2,10 +2,10 @@
 """Витягнення всіх канонічних даних з HotlineMiami_Original.exe (GameMaker 7.0).
 
 Використання:
-    python3 -I tools/gm7dec/extract_all.py <Steam-тека hotline_miami або шлях до exe>
+    python3 -I tools/gm7dec/extract_all.py <тека гри зі Steam чи GOG або шлях до exe>
             [-o build/extracted] [--no-images] [--stream] [--wad <HotlineMiami_GL.wad або тека GL>]
 
-Якщо source — Steam-тека з HotlineMiami_GL.wad, звірка з WAD-портом (wad_map.json) виконується автоматично.
+Якщо source — тека з HotlineMiami_GL.wad, звірка з WAD-портом (wad_map.json) виконується автоматично.
 """
 
 import argparse
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gm7dec.exe import parse_exe  # noqa: E402
 from gm7dec.export import export_all  # noqa: E402
 from gm7dec.sections import parse_stream  # noqa: E402
-from gm7dec import steam_icons  # noqa: E402
+from gm7dec import editions, steam_icons  # noqa: E402
 from gm7dec.wad import LANGUAGES, WadSource, compare, export_font_glyphs, export_lang_fonts, export_masks, export_port_sounds, export_port_sprites, export_saving_icon, parse_localization, port_rooms  # noqa: E402
 
 EXE_NAME = "HotlineMiami_Original.exe"
@@ -39,7 +39,7 @@ def resolve_exe(path: str) -> str:
 def main() -> None:
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("source", help="the game's Steam folder or the path to HotlineMiami_Original.exe")
+    ap.add_argument("source", help="the game's folder (Steam or GOG) or the path to HotlineMiami_Original.exe")
     ap.add_argument("-o", "--out", default=os.path.join(root, "build", "extracted"))
     ap.add_argument("--no-images", action="store_true", help="do not write PNGs of sprites, backgrounds and fonts")
     ap.add_argument("--stream", action="store_true", help="also write the decrypted stream gm7_stream.bin")
@@ -52,10 +52,11 @@ def main() -> None:
         exe_bytes = f.read()
     info = parse_exe(exe_bytes)
     game = parse_stream(info["stream"])
+    edition = editions.normalise(game)
     manifest = export_all(info, game, a.out, exe_path, exe_bytes,
                           images=not a.no_images, write_stream=a.stream)
     c = manifest["counts"]
-    print(f"[gm7dec] {exe_path} -> {a.out} in {time.time() - t0:.1f} s")
+    print(f"[gm7dec] {exe_path} ({edition} edition) -> {a.out} in {time.time() - t0:.1f} s")
     for k, v in c.items():
         print(f"  {k:12s} {v['used']:5d} / {v['slots']} slots")
     print(f"  stream sha256 {manifest['stream']['sha256']}")
@@ -88,6 +89,7 @@ def main() -> None:
         print("  WAD port sounds: " + ", ".join(export_port_sounds(WadSource(wad), os.path.join(a.out, "wad_sounds"))))
         # англійські рядки порту — для текстів Updated (підказки зі значками кнопок, D-73)
         loc = parse_localization(WadSource(wad).read("hotline_localization.bin"))
+        editions.normalise_lines(loc)
         with open(os.path.join(a.out, "wad_strings_en.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump({str(k): v for k, v in sorted(loc["English"].items())}, f, ensure_ascii=False, indent=0)
         # решта мов порту і їхні шрифти (R8.9)

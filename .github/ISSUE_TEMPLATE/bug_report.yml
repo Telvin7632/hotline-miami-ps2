@@ -22,4 +22,4 @@ body:
     id: setup
     attributes:
       label: Setup / Умови
-      description: Version of this port, language, 480i or 240p, USB stick or disc image. / Версія порту, мова, 480i чи 240p, флешка чи образ.
+      description: Version of this port, Steam or GOG copy, language, 480i or 240p, USB stick or disc image. / Версія порту, копія зі Steam чи GOG, мова, 480i чи 240p, флешка чи образ.

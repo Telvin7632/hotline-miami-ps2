@@ -69,6 +69,21 @@ static int s_trace_all;   /* --trace-all: усі інстанси об'єкта 
 static long s_trace_from = 0, s_trace_to = -1;
 
 static long s_dump_at = -1;
+static long s_dump_vars_at = -1;   /* --dump-vars F: усі змінні всіх інстансів і глобальні — для порівняння двох прогонів (tools/ver_diff.py) */
+static void put_value(const char *n, GMValue v) { if (v.s) printf(" %s=\"%s\"", n, v.s); else printf(" %s=%.9g", n, (double)v.r); }
+static void dump_vars(void) {
+    int k, j;
+    GMInstance *in;
+    if (gm_state.frame != s_dump_vars_at) return;
+    for (k = 0; (in = gm_instance_nth(k)) != 0; k++) {
+        printf("[vars] %s id=%d", gm_objects[in->object].name, in->id);
+        for (j = 0; j < GM_INST_VAR_COUNT; j++)
+            if (j < GM_INST_BUILTIN_COUNT || !GM_IS_UNSET(in->vars[j - GM_INST_BUILTIN_COUNT])) put_value(gm_inst_var_names[j], gm_iget(in, j));
+        printf("\n");
+    }
+    for (k = GM_GLOBAL_BUILTIN_COUNT; k < GM_GLOBAL_VAR_COUNT; k++)
+        if (gm_global_is_set(k)) { printf("[vars] global"); put_value(gm_global_var_names[k], gm_gget(k)); printf("\n"); }
+}
 static void dump(void) {
     int k, n, sel;
     if (gm_state.frame != s_dump_at) return;
@@ -154,7 +169,7 @@ static void apply_input(long f) {
     memset(&pad, 0, sizeof pad);
     pad.connected = 1;
     si_apply(f, &pad);
-    if (s_autoA && f > 0 && (f % s_autoA) < 2) pad.buttons |= 0x1000;
+    if ((s_autoA && f > 0 && (f % s_autoA) < 2) || dc_story_hold()) pad.buttons |= 0x1000;
     gm_pad = pad;
 }
 
@@ -436,6 +451,9 @@ int main(int argc, char **argv) {
             if (c) { goto_f = atol(argv[a]); strncpy(goto_room, c + 1, 63); }
         }
         else if (!strcmp(argv[a], "--carry") && a + 1 < argc) dc_parse(argv[++a]);   /* --carry 400:rmTrainstationDownstairs */
+        else if (!strcmp(argv[a], "--leave") && a + 1 < argc) dc_parse_leave(argv[++a]);   /* те саме без допомоги інструмента (debug_carry.c) */
+        else if (!strcmp(argv[a], "--story")) dc_story();   /* від меню до титрів без ворогів (debug_carry.c) */
+        else if (!strcmp(argv[a], "--rec-ver") && a + 1 < argc) gm_rec_ver = atoi(argv[++a]);   /* поведінка запису вводу версії N (hm_rec, hm_upd) */
         else if (!strcmp(argv[a], "--trace") && a + 1 < argc) s_trace_obj = argv[++a];
         else if (!strcmp(argv[a], "--trace-all")) s_trace_all = 1;
         else if (!strcmp(argv[a], "--seed") && a + 1 < argc) seed = (unsigned)strtoul(argv[++a], 0, 10);   /* R1.8.8 */
@@ -452,6 +470,7 @@ int main(int argc, char **argv) {
         }
         else if (!strcmp(argv[a], "--obj-log") && a + 1 < argc) ol_parse(argv[++a]);   /* debug_objlog.c */
         else if (!strcmp(argv[a], "--dump") && a + 1 < argc) s_dump_at = atol(argv[++a]);
+        else if (!strcmp(argv[a], "--dump-vars") && a + 1 < argc) s_dump_vars_at = atol(argv[++a]);
         else if (!strcmp(argv[a], "--path-stat")) s_path_stat = 1;
         else if (!strcmp(argv[a], "--mem-stat") && a + 1 < argc) mem_stat_f = atol(argv[++a]);   /* бюджет RAM (R1.8.6) */
         /* R1.8.6: game_save перед кадром F (хеш стану в цю мить) і game_load на кадрі F (діє в кінці кадру; хеш після —
@@ -556,6 +575,7 @@ int main(int argc, char **argv) {
                    gm_state.frame, gm_rooms[gm_state.room].name, ni, nc, gm_str_live_bytes(), ns);
         }
         dump();
+        dump_vars();
         if (gm_state.pending_room == -2) { printf("[pc] game_end\n"); break; }
     }
     if (s_path_stat)

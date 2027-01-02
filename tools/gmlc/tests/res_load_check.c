@@ -83,7 +83,7 @@ static void reset(void) {
 int main(int argc, char **argv) {
     FILE *f = fopen(argv[1], "rb");
     long n;
-    int k, sw = 0, lang = -1, broken, nofile;
+    int k, sw = 0, lang = -1, broken, nofile, kinds = ART_LANGS;
     (void)argc;
     setenv("ART", argv[1], 1);
     fseek(f, 0, SEEK_END); n = ftell(f); rewind(f);
@@ -92,22 +92,23 @@ int main(int argc, char **argv) {
     fclose(f);
     memcpy(&t_raw, s_file + 4, sizeof t_raw);
     t_art = (unsigned char *)malloc(t_info.size); memset(t_art, 0xA5, t_info.size);
+    while (kinds > 1 && t_info.lang[kinds] == t_info.lang[kinds - 1]) kinds--;   /* видання GOG: японської немає, її набір порожній, і гра його не просить */
     srand(7);
     res_load_start("mass:x.elf");
-    res_load_lang(2);   /* мова з карти: набір — раніше за решту */
-    while (s_r.have != 2) co_run();
+    res_load_lang(kinds - 1);   /* мова з карти: набір — раніше за решту */
+    while (s_r.have != kinds - 1) co_run();
     if (s_r.got > 0 || s_banks > 1) bad("language fonts are late", s_r.got);
     for (k = 0; k < 4000; k++) {
         unsigned long at, len;
         int t = rand() % 100;
-        if (t < 6) { lang = rand() % 4 - 1; if (!res_load_lang(lang)) bad("lang", (unsigned long)lang); sw++; }
+        if (t < 6) { lang = rand() % (kinds + 1) - 1; if (!res_load_lang(lang)) bad("lang", (unsigned long)lang); sw++; }
         else if (t < 40) { int j = rand() % (k < 400 ? 3 : 40); while (j--) co_run(); }
         else if (t < 70) { len = 1 + (unsigned long)rand() % 60000; at = (unsigned long)rand() % (t_info.size - len); if (k > 60 || at < 400000) check(at, len, 1); }
         else {
-            int q = rand() % ART_LANGS;
+            int q = rand() % kinds;
             unsigned long room = t_info.lang[q + 1] - t_info.lang[q];
             len = 1 + (unsigned long)rand() % 30000; at = t_info.lang[q] + (unsigned long)rand() % (room - len);
-            if (k == 0) lang = 2;
+            if (k == 0) lang = kinds - 1;
             check(at, len, q == s_r.kind);
         }
     }

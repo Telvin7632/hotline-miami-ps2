@@ -60,7 +60,7 @@ class TestArtFiles(unittest.TestCase):
             lo, hi = (0, split + segs[0]) if lang is None else (split + segs[pack_lang.KINDS.index(lang)], split + segs[pack_lang.KINDS.index(lang) + 1])
             self.assertTrue(lo <= off and off + zs <= hi, (kind, index, lang))
             seen.add(lang)
-        self.assertEqual(seen, {None, *pack_lang.KINDS})
+        self.assertEqual(seen, {None, *kind_of.values()})   # у виданні GOG немає японської
 
     def test_boot_textures_come_first(self):
         """кожна назва зі списку є в грі, і саме ці записи лежать перед межею"""

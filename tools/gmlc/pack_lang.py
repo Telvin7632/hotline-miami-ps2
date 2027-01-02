@@ -154,8 +154,10 @@ def translations(extracted):
         if os.path.exists(os.path.join(extracted, "wad_lang.json")) and not os.environ.get("HM_LANG_PO"):
             from loc import extract
             rows, pairs = extract.collect(True)
+            with open(os.path.join(extracted, "wad_lang.json"), encoding="utf-8") as f:
+                have = json.load(f).keys()   # у виданні GOG немає японської
             for code, _, kind in LANGS:
-                if kind in PORT_FONTS:
+                if kind in PORT_FONTS and code in have:
                     tr, miss = port.translate(extracted, code, rows, pairs)
                     left = [r["key"] for r in miss if not r["text"].startswith("LANGUAGE ")]
                     if left:

@@ -192,6 +192,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[a], "--hash-every") && a + 1 < argc) hash_every = atol(argv[++a]);
         else if (!strcmp(argv[a], "--replay") && a + 1 < argc) { if (!ir_replay_open(argv[++a])) return 1; }   /* запис з PS2 / hm_sdl */
         else if (!strcmp(argv[a], "--carry") && a + 1 < argc) dc_parse(argv[++a]);   /* debug_carry.c, як hm_headless */
+        else if (!strcmp(argv[a], "--leave") && a + 1 < argc) dc_parse_leave(argv[++a]);
+        else if (!strcmp(argv[a], "--story")) dc_story();
         else if (!strcmp(argv[a], "--obj-log") && a + 1 < argc) ol_parse(argv[++a]);   /* debug_objlog.c */
         else if (!strcmp(argv[a], "--gset") && a + 1 < argc && ngset < 8) gset[ngset++] = argv[++a];
         else if (!strcmp(argv[a], "--restart-at") && a + 1 < argc) { if (nrestart < 4) restart_f[nrestart++] = atol(argv[a + 1]); a++; }
@@ -267,7 +269,7 @@ int main(int argc, char **argv) {
         memset(&gm_pad, 0, sizeof gm_pad);
         gm_pad.connected = 1;
         si_apply(f, &gm_pad);
-        if (autoA && f > 0 && (f % autoA) < 2) gm_pad.buttons |= 0x1000;
+        if ((autoA && f > 0 && (f % autoA) < 2) || dc_story_hold()) gm_pad.buttons |= 0x1000;
         if (lang_at >= 0 && f >= lang_at && gm_lang != lang_to) gm_lang_set(lang_to);
         if (s_tl && gm_lang != s_tl_lang) gm_lang_set(s_tl_lang);   /* --text-log: у записі могли перемкнути мову */
         dc_frame();

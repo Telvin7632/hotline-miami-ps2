@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -85,11 +86,37 @@ class TestCore(unittest.TestCase):
         with self.assertRaises(core.BuildError) as e:
             b.check()
         self.assertEqual(e.exception.code, "no_game")
-        for n in core.SHA256:
+        for n in (core.EXE, core.WAD):
             self.write("game/" + n, b"x")
         with self.assertRaises(core.BuildError) as e:
             b.check()
         self.assertEqual(e.exception.code, "version")
+
+    def test_editions(self):
+        """Steam або GOG; exe одного видання з WAD іншого — ні"""
+        b = self.builder()
+        for n in (core.EXE, core.WAD):
+            self.write("game/" + n, b"x")
+        with unittest.mock.patch.object(core, "FREE_NEED", 0):
+            for exe, wad, want in (("Steam", "Steam", "Steam"), ("GOG", "GOG", "GOG"), ("Steam", "GOG", None), ("GOG", "Steam", None)):
+                sums = {core.EXE: core.EDITIONS[exe][core.EXE], core.WAD: core.EDITIONS[wad][core.WAD]}
+                with unittest.mock.patch.object(core, "sha256", lambda p, step: sums[os.path.basename(p)]):
+                    if want:
+                        b.check()
+                        self.assertEqual(b.edition, want)
+                    else:
+                        with self.assertRaises(core.BuildError) as e:
+                            b.check()
+                        self.assertEqual(e.exception.code, "version")
+
+    def test_game_is_found_in_steam_then_gog(self):
+        steam, gog = os.path.join(self.tmp, "Steam"), os.path.join(self.tmp, "GOG Games", "Hotline Miami")
+        with unittest.mock.patch.object(core, "steam_dirs", lambda: [steam]), unittest.mock.patch.object(core, "gog_dirs", lambda: [gog]):
+            self.assertEqual(core.find_game(), "")
+            self.write("GOG Games/Hotline Miami/" + core.EXE)
+            self.assertEqual(core.find_game(), gog)
+            self.write("Steam/steamapps/common/hotline_miami/" + core.EXE)
+            self.assertEqual(core.find_game(), os.path.join(steam, core.GAME_DIR))
 
     def test_failed_and_cancelled_commands(self):
         b = self.builder()
@@ -143,13 +170,25 @@ class TestCore(unittest.TestCase):
         self.assertEqual(b.warnings, ["w_art"])
         self.assertIn(app.TEXT["en"]["w_art"], app.summary(app.TEXT["en"], [iso], b.warnings))
 
+    def test_no_icons_is_a_warning(self):
+        b, ran = self.builder(), []
+
+        def offline(name, *args, **kw):
+            ran.append(name)
+            if "steam_icons" in name:
+                raise core.BuildError("internal", "URLError")
+        b.script = offline
+        b.extract()
+        self.assertEqual(b.warnings, ["w_icons"])
+        self.assertEqual(ran[-1], "tools/gm7dec/extract_all.py")   # збірка йде далі
+
     def test_every_error_has_a_text(self):
         with open(os.path.join(ROOT, "tools/builder/core.py"), encoding="utf-8") as f:
             src = f.read()
         codes = set(re.findall(r'BuildError\("(\w+)"', src)) | {"compile", "internal", "write"}
         for lang, t in app.TEXT.items():
             self.assertEqual(set(t), set(app.TEXT["en"]), lang)
-            self.assertLessEqual({"e_" + c for c in codes} | {n for n, _ in core.PHASES} | {"w_art"}, set(t), lang)
+            self.assertLessEqual({"e_" + c for c in codes} | {n for n, _ in core.PHASES} | {"w_art", "w_icons"}, set(t), lang)
             self.assertIn("x", app.message(t, core.BuildError("no_game", "x")))
 
 

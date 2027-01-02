@@ -13,7 +13,7 @@
 
 Неофіційний некомерційний порт Hotline Miami (2012) на PlayStation 2, мовою C, з PS2SDK і gsKit.
 
-**Файлів гри тут немає.** Версію для PS2 ти збираєш сам із власної копії Hotline Miami, купленої у Steam.
+**Файлів гри тут немає.** Версію для PS2 ти збираєш сам із власної копії Hotline Miami, купленої у Steam або GOG.
 
 Проєкт не пов'язаний із Dennaton Games, Devolver Digital, Abstraction Games чи Sony.
 
@@ -39,7 +39,7 @@
 - усі рівні, епілог і обидва бонусні рівні;
 - керування та зміни в грі з оновленої версії Steam;
 - музика, звук, вібрація, збереження на карту пам'яті, досягнення всередині гри;
-- дев'ять мов: англійська, французька, португальська, іспанська, російська, німецька, польська, японська, українська;
+- дев'ять мов: англійська, французька, португальська, іспанська, російська, німецька, польська, японська, українська (у копії з GOG японської немає);
 - 480i, а для кінескопних телевізорів — 240p.
 
 Гра розрахована на 60 кадрів на секунду. На справжній консолі в середньому 59, виміряно за 4.5 години гри.
@@ -75,9 +75,9 @@
 
 ## Як пограти
 
-Є [збирач для Windows](https://github.com/Telvin7632/hotline-miami-ps2/releases), для якого не потрібно нічого програмувати. Він бере твою копію зі Steam і робить теку для флешки або образ диска. У посібнику все від збирання до частих проблем: [docs/user/GUIDE.uk.md](docs/user/GUIDE.uk.md).
+Є [збирач для Windows](https://github.com/Telvin7632/hotline-miami-ps2/releases), для якого не потрібно нічого програмувати. Він бере твою копію зі Steam чи GOG і робить теку для флешки або образ диска. У посібнику все від збирання до частих проблем: [docs/user/GUIDE.uk.md](docs/user/GUIDE.uk.md).
 
-Потрібна Hotline Miami зі Steam (версія для Windows) і PS2, що запускає сторонні програми, або емулятор PCSX2.
+Потрібна Hotline Miami зі Steam або GOG (версія для Windows) і PS2, що запускає сторонні програми, або емулятор PCSX2.
 
 Будь ласка, не викладай і не поширюй зібрану гру чи образи диска: у них є сама гра.
 
@@ -97,9 +97,10 @@
 
 ```bash
 mkdir -p raw_dump/music
-cp "<Steam>/steamapps/common/hotline_miami/HotlineMiami_Original.exe" raw_dump/
-cp "<Steam>/steamapps/common/hotline_miami/"*.ogg raw_dump/music/
-python3 -I tools/unpack_wad.py "<Steam>/steamapps/common/hotline_miami/HotlineMiami_GL.wad"
+GAME="<Steam>/steamapps/common/hotline_miami"     # або тека копії з GOG
+cp "$GAME/HotlineMiami_Original.exe" raw_dump/
+cp "$GAME/"*.ogg raw_dump/music/
+python3 -I tools/unpack_wad.py "$GAME/HotlineMiami_GL.wad"
 python3 -I tools/gm7dec/steam_icons.py --fetch   # значки досягнень, з відкритого сервера Steam
 tools/build_all.sh                  # дані, код, тести, збірки для ПК і PS2 (--no-ps2 — лише ПК)
 ./build/pc/hm_sdl --scale 0.75      # гра у вікні

@@ -264,8 +264,10 @@ class TestScenes(unittest.TestCase):
 
     def test_line_by_line_changes(self):
         new, v21 = self.scene("misc22", rules=(1, 21))
-        self.assertEqual(new, {"mask20": 1, "mask20on": -1, "lift": 1, "calm": 0, "barrel": 1, "vomit": 0, "biker_at": 8, "after_death": 1, "calm_too": 0})
-        self.assertEqual(v21, {"mask20": -1, "mask20on": -1, "lift": 0, "calm": 1, "barrel": 0, "vomit": 1, "biker_at": 11, "after_death": 0, "calm_too": 0})
+        self.assertEqual(new, {"mask20": 1, "mask20on": -1, "lift": 0, "calm": 0, "barrel": 1, "vomit": 0, "biker_at": 8, "after_death": 1, "calm_too": 0,
+                               "lift_alone": 1})
+        self.assertEqual(v21, {"mask20": -1, "mask20on": -1, "lift": 0, "calm": 1, "barrel": 0, "vomit": 1, "biker_at": 11, "after_death": 0, "calm_too": 0,
+                               "lift_alone": 0})
 
     def test_bonus_levels_lead_to_the_score(self):
         for room, n in (("rmHighballer", 21), ("rmEurogamer", 22)):

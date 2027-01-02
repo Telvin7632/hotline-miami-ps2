@@ -6,8 +6,8 @@ You build the PS2 version yourself, from your own copy of the game. The builder 
 
 ## What you need
 
-- **Hotline Miami from Steam**, the Windows version, installed. The builder checks two files, `HotlineMiami_Original.exe` and `HotlineMiami_GL.wad`. A modified game or another version will not pass the check. Copies from other stores have not been tried.
-- **A 64-bit Windows PC** with 4 GB of free disk space.
+- **Hotline Miami from Steam or GOG**, the Windows version, installed. The builder checks two files, `HotlineMiami_Original.exe` and `HotlineMiami_GL.wad`. A modified game or another version will not pass the check. The GOG copy has no Japanese; everything else is the same.
+- **A PC with 64-bit Windows 10 or 11** and 4 GB of free disk space.
 - **One of these to play on:**
   - a PlayStation 2 that can run homebrew (for example, with Free McBoot) and a USB stick with 1.2 GB of free space;
   - the PCSX2 emulator with a BIOS from your own console.
@@ -18,7 +18,7 @@ You build the PS2 version yourself, from your own copy of the game. The builder 
 
 1. Unpack the whole archive, for example to `C:\HotlinePS2Builder`. The path must contain Latin letters only.
 2. Run `HotlinePS2Builder.exe`. If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**: the program is not signed, so Windows does not know it.
-3. The game folder is found automatically. If it is not, pick it yourself: in Steam, right-click the game, then **Manage**, **Browse local files**.
+3. The game folder is found automatically. If it is not, pick it yourself: in Steam, right-click the game, then **Manage**, **Browse local files**. In GOG Galaxy, open the game, then **Manage installation**, **Show folder**.
 4. Choose what you will play from:
    - **USB stick**: the `HM` folder for uLaunchELF / wLaunchELF;
    - **Disc image (.iso)**: for PCSX2, Open PS2 Loader or a DVD. You can add to it:
@@ -69,7 +69,7 @@ In menus: D-pad or left stick to move, Cross to select, Circle to go back. The f
 
 ## Settings in the game (OPTIONS)
 
-- **LANGUAGE**: English, French, Portuguese, Spanish, Russian, German, Polish, Japanese, Ukrainian.
+- **LANGUAGE**: English, French, Portuguese, Spanish, Russian, German, Polish, Japanese (not in the GOG copy), Ukrainian.
 - **RESOLUTION**: 480I for any TV, 240P for old tube TVs. Some modern TVs do not show 240p. If the screen goes black, restart the game and hold **Select** while it starts: 480i comes back.
 - **VOLUME**: music volume, stereo or mono.
 - **MEMORY CARD**: which slot to save to.
@@ -84,7 +84,7 @@ The save is the folder `HOTLINE_PS2` on the memory card. Newer versions of the p
 
 **Does it work on a PAL console?** Yes, but the picture is always 60 Hz, as in the original game. The TV must accept a 60 Hz signal; almost all of them do. If the picture is black and white, use a component or RGB cable.
 
-**The builder says this is a different version of the game.** In Steam: **Properties**, **Installed Files**, **Verify integrity of game files**. If you have mods, remove them first.
+**The builder says this is a different version of the game.** In Steam: **Properties**, **Installed Files**, **Verify integrity of game files**. In GOG Galaxy: **Manage installation**, **Verify / Repair**. If you have mods, remove them first.
 
 **The builder says the path has non-Latin letters.** Move the whole folder to `C:\HotlinePS2Builder`.
 

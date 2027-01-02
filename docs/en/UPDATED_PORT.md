@@ -240,7 +240,7 @@ Smaller changes found by comparing line by line; `hm_upd(22)` switches them on.
 | The metro passenger | `0x562920`, `0x565230` | also dies from a bullet and a thrown weapon |
 | Doors | `0x4dd1a0`, `0x4dfd90`, `0x4e5c60`, `0x4e8530` | are also opened by the doctor and the boss on the motorcycle |
 | After the player's death | `0x527b80`, `0x514700` | wandering enemies do not freeze |
-| Small things | `0x544db0`, `0x6814f0`, `0x6d36d0`, `0x4f7f70`, `0x6561c0`, `0x6e8d70` | a stuck dog looks for a place 8 pixels away, not 4; the waiter turns in front of a wall; the cook notices the Biker only at the counter; a lift that is off is closed; the mask falls at the start of vomiting |
+| Small things | `0x544db0`, `0x6814f0`, `0x6d36d0`, `0x4f7f70`, `0x6561c0`, `0x6e8d70` | a stuck dog looks for a place 8 pixels away, not 4; the waiter turns in front of a wall; the cook notices the Biker only at the counter; a lift in a room without the player is three walls, not a solid block; the mask falls at the start of vomiting |
 | The levels HIGHBALL and EXPOSED | `0x805aa0`, `0x814240`, `0x807cb0`, `0x81c0a0` | a score screen, a grade and a record follow them; the exe goes straight back to the menu. Here two new lines are at the end of `saves.dat`, so old saves are read as before |
 | Choosing a chapter | `0x603a30`, `0x600150` | details for the bonus levels too; no question about the intro in the hospital and on bonus levels |
 

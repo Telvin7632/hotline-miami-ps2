@@ -37,3 +37,10 @@ The room order is followed by 11,728 B of random filler.
 * Action: `ver=440, lib, id, kind, may_be_relative, is_question, applies_to_something, exe_type, fn_name, fn_code, argc, n_types, types[], applies_to, relative, n_args, args[], not`. The code is in `args[0]` for `kind=7`, as plain text. The D&D actions in HM are `action_execute_script` (a script index) and `action_if_variable` (controls the next action).
 * Sprite: `ver=542, w, h, bbox_left, bbox_right, bbox_bottom, bbox_top, transparent, smooth, preload, bbox_mode, precise, xorig, yorig, n_frames`; frame: `540, flag, w, h, zlib(BGRA, rows from top to bottom)`. Transparency is already applied (alpha is binary, 0/255). Mask: `precise=1` → pixels with `alpha>0`; `precise=0` → the bbox rectangle.
 * Room: `ver=541, caption, w, h, speed, persistent, color, draw_color, creation_code`, 8 backgrounds × 10 fields, `views_enabled`, 8 views × 14 fields, instances `(x, y, object, id, creation_code)`, tiles `(x, y, bg, tile_x, tile_y, w, h, depth, id)`.
+
+**Editions of the game** (`editions.py`, 2027-01-02). The SHA-256 above is for Steam. GOG has another exe and WAD, but the data are the same except for this:
+* `objTitle` Create: the line `global.steamon=0` works in GOG and is a comment in Steam;
+* the room order: `rmEnableSteam` is the first in Steam and the 144th in GOG;
+* the WAD has no Japanese (neither lines nor the `*_JP` fonts) and no lines from 1892 on, and two achievement descriptions (1808, 1832) differ.
+
+The extractor brings this to the Steam form: the generated game code of both copies is equal byte for byte. An unknown edition is an error.

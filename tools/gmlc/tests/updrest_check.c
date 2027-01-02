@@ -626,7 +626,9 @@ static void misc22(void) {
     kill_all("objPlayer"); kill_all("objPlayerBikerHouse");
     e = make("objEnemy", 300, 300, "sprEWalkM16"); gm_iset(e, GMV_speed, gm_num(1)); set(e, "alert", 1);
     event(e, 0, 3, 0);
-    printf("after_death=%d calm_too=%d\n", (int)gm_iget(e, GMV_speed).r, (int)get(e, "alert"));
+    printf("after_death=%d calm_too=%d ", (int)gm_iget(e, GMV_speed).r, (int)get(e, "alert"));
+    e = make("objElevator", -600, -600, 0); event(e, 0, 3, 0);   /* гравця немає (0x4f80eb); з гравцем — «lift» вище й test_exits.py */
+    printf("lift_alone=%d\n", (int)gm_iget(e, GMV_mask_index).r == spr("sprElevatorMask"));
 }
 
 /* бонусний рівень: куди везе машина і який це номер рівня; екран очок і збереження — test_exposed.py */

@@ -4,6 +4,7 @@
 Шлях до exe: змінна середовища HM_EXE або raw_dump/HotlineMiami_Original.exe.
 """
 
+import copy
 import hashlib
 import os
 import subprocess
@@ -15,13 +16,15 @@ TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 ROOT = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 
+from gm7dec import editions  # noqa: E402
 from gm7dec.crypto import swap_table, reverse_table  # noqa: E402
 from gm7dec.exe import parse_exe  # noqa: E402
 from gm7dec.sections import parse_stream  # noqa: E402
 
 EXE = os.environ.get("HM_EXE", os.path.join(ROOT, "raw_dump", "HotlineMiami_Original.exe"))
-# SHA-256 Steam legacy-збірки, на якій встановлено формат.
-EXPECTED_STREAM_SHA256 = "958d2ec29234d8813bafebcec6963f5e007d1564d79818f4d60e27c09fba383a"
+# SHA-256 розшифрованого потоку → (seed, його початок): Steam — legacy-збірка, на якій встановлено формат, і GOG
+STREAMS = {"958d2ec29234d8813bafebcec6963f5e007d1564d79818f4d60e27c09fba383a": (7907, 0x5028),
+           "e391ce6931ff8fddd76c7cbd4cffdf380a7ef784392e1580157586de5606f284": (26154, 10180)}
 
 
 def by_name(items, name):
@@ -38,12 +41,11 @@ class TestGM7Dec(unittest.TestCase):
         with open(EXE, "rb") as f:
             cls.info = parse_exe(f.read())
         cls.game = parse_stream(cls.info["stream"])
+        editions.normalise(cls.game)
 
     # --- R0.1 -------------------------------------------------------------
     def test_outer_decryption(self):
-        self.assertEqual(self.info["seed"], 7907)
-        self.assertEqual(self.info["stream_start"], 0x5028)
-        self.assertEqual(hashlib.sha256(self.info["stream"]).hexdigest(), EXPECTED_STREAM_SHA256)
+        self.assertEqual(STREAMS.get(hashlib.sha256(self.info["stream"]).hexdigest()), (self.info["seed"], self.info["stream_start"]))
 
     def test_settings_land_on_dll(self):
         self.assertEqual(self.info["dll_name"], "D3DX8.dll")
@@ -204,24 +206,25 @@ class TestWadMap(unittest.TestCase):
         with open(EXE, "rb") as f:
             game = parse_stream(parse_exe(f.read())["stream"])
         cls.cmp = compare(game, WadSource(WAD_SRC))
+        cls.gog = not any(x["index"] == 875 for x in cls.cmp["objects"]["port_only"])   # старіший WAD: об'єкта 875 і двох спрайтів ще немає
 
     def test_objects_share_index_space(self):
         o = self.cmp["objects"]
         self.assertEqual(o["same"], 847)
         # єдина правка порту в метаданих об'єктів: depth objLetter -2 -> -4
         self.assertEqual(o["differ"], [{"index": 798, "name": "objLetter", "exe_vs_wad": {"depth": [-2, -4]}}])
-        self.assertEqual(sorted(x["index"] for x in o["port_only"]), [870, 871, 872, 873, 874, 875])
+        self.assertEqual(sorted(x["index"] for x in o["port_only"]), [870, 871, 872, 873, 874] + [875] * (not self.gog))
 
     def test_sprites(self):
         s = self.cmp["sprites"]
-        self.assertEqual((s["same"], len(s["differ"]), len(s["port_only"])), (1370, 55, 30))
+        self.assertEqual((s["same"], len(s["differ"]), len(s["port_only"])), (1370, 55, 28 if self.gog else 30))
 
     def test_rooms_port_changes(self):
         r = self.cmp["rooms"]
-        self.assertEqual((r["same"], len(r["differ"]), r["port_only"]), (137, 15, [169, 171, 173, 174]))
+        self.assertEqual((r["same"], len(r["differ"]), r["port_only"]), (138 if self.gog else 137, 14 if self.gog else 15, [169, 171, 173, 174]))
         names = {d["name"] for d in r["differ"]}
         self.assertIn("rmOfficeEntrance", names)      # порт: висота 480 -> 528
-        self.assertIn("rmTrainstationEntrance", names)  # порт: доданий об'єкт #875
+        self.assertEqual("rmTrainstationEntrance" in names, not self.gog)  # порт: доданий об'єкт #875
         self.assertIn("rmArcadeDownstairs", names)      # порт: +1 тайл
 
 
@@ -290,6 +293,54 @@ class TestExtractAll(unittest.TestCase):
             if os.path.isdir(ready):
                 diff = subprocess.run(["diff", "-rq", d, ready], capture_output=True, text=True).stdout
                 self.assertEqual(diff, "")
+
+
+GOG_DIR = os.environ.get("HM_GOG", os.path.join(ROOT, "raw_dump", "gog"))   # HotlineMiami_Original.exe і HotlineMiami_GL.wad видання GOG
+
+
+class TestEditions(unittest.TestCase):
+    """editions.py: дані видання GOG зводяться до Steam."""
+
+    def game(self, order, line):
+        ev = {"type": 0, "number": 0, "actions": [{"args": ["//x\r\n" + line + "\r\nglobal.xbox=0\r\n"]}]}
+        return {"rooms": [None, {"name": "rmTitle", "index": 1}, {"name": "rmEnableSteam", "index": 2}, {"name": "rmA", "index": 3}],
+                "objects": [None, {"name": "objTitle", "events": [ev]}], "room_order": list(order)}
+
+    def test_synthetic(self):
+        steam = self.game((2, 1, 3), "//global.steamon=0")
+        g = copy.deepcopy(steam)
+        self.assertEqual(editions.normalise(g), "Steam")
+        self.assertEqual(g, steam)
+        g = self.game((1, 2, 3), "global.steamon=0")
+        self.assertEqual(editions.normalise(g), "GOG")
+        self.assertEqual(g, steam)
+
+    def test_unknown_edition_is_an_error(self):
+        for order, line in (((1, 2, 3), "//global.steamon=0"), ((2, 1, 3), "global.steamon=0"), ((1, 3), "global.steamon=0")):
+            with self.assertRaises(editions.EditionError):
+                editions.normalise(self.game(order, line))
+
+    def test_lines(self):
+        loc = {"English": {1: "a", 1808: "Kill two with the same brick", 1832: "Kill three"}, "French": {1808: "x", 1832: "y"}}
+        self.assertTrue(editions.normalise_lines(loc))
+        self.assertEqual(loc["English"], {1: "a", **editions.LINES["English"]})
+        self.assertEqual(loc["French"], editions.LINES["French"])
+        self.assertEqual(set(loc), {"English", "French"})
+        self.assertFalse(editions.normalise_lines(loc))
+
+    def test_real_copies(self):
+        """Кожна копія гри, яка є, — відоме видання; є обидві — після зведення дані однакові. Не skip: build_all.sh вважає його помилкою"""
+        got = {}
+        for p in (EXE, os.path.join(GOG_DIR, "HotlineMiami_Original.exe")):
+            if os.path.isfile(p):
+                with open(p, "rb") as f:
+                    g = parse_stream(parse_exe(f.read())["stream"])
+                edition = editions.normalise(g)
+                self.assertEqual(editions.normalise(g), "Steam")   # зведені дані — вигляду Steam
+                got[edition] = {k: v for k, v in g.items() if k not in ("unknown0", "game_id", "guid", "padding_bytes", "offsets")}
+        if len(got) == 2:
+            for k in got["Steam"]:
+                self.assertTrue(got["Steam"][k] == got["GOG"][k], k)
 
 
 if __name__ == "__main__":

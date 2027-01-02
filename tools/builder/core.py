@@ -1,4 +1,4 @@
-"""Збирач для Windows (R9.1): з власної Steam-копії гри — образ диска або тека для флешки. Без Python, WSL і командного рядка.
+"""Збирач для Windows (R9.1): з власної копії гри (Steam або GOG) — образ диска або тека для флешки. Без Python, WSL і командного рядка.
 
 Лише кроки; вікно й командний рядок — app.py. Рушій (tools, src, lang, рецепт, готові hm_audio і hmsnd.irx) лежить у теці engine, компілятор —
 у toolchain поруч; усе похідне від гри — у engine/build. Скрипти з tools виконуються окремими процесами тієї самої програми (--run).
@@ -15,10 +15,15 @@ import sys
 import threading
 import time
 
+VERSION = "1.0.1"   # випуск порту: заголовок вікна, журнал, властивості .exe (make_dist.py)
 EXE = "HotlineMiami_Original.exe"
 WAD = "HotlineMiami_GL.wad"
-SHA256 = {EXE: "252b78b10d42e657255a2320879cd6fb24bee0cac1c25d691471c23e644e8399",
-          WAD: "a88f69054258c82d00868086fe3ab69ddb6231de6e766914feebb207f8d73b63"}
+# Видання, з яких збирач уміє збирати: різницю між ними знімає tools/gm7dec/editions.py. Обидва файли — з одного видання
+EDITIONS = {"Steam": {EXE: "252b78b10d42e657255a2320879cd6fb24bee0cac1c25d691471c23e644e8399",
+                      WAD: "a88f69054258c82d00868086fe3ab69ddb6231de6e766914feebb207f8d73b63"},
+            "GOG": {EXE: "7ab75c3a72245cda4e0a09cba6296622391408c1c623770e528afd3a73514f48",
+                    WAD: "5001f28936a13a43b3934f74fa3e1ab377837ae64f05c551e4bc3a9f94bf6085"}}
+GOG_KEY = r"SOFTWARE\GOG.com\Games\1207659118"
 SONGS = 23
 ISO_NAME = "HMPS_000.01.Hotline Miami.iso"   # назва для OPL: код гри на початку
 GAME_DIR = os.path.join("steamapps", "common", "hotline_miami")
@@ -73,9 +78,23 @@ def libraries(vdf):
         return []
 
 
+def gog_dirs():
+    """Тека гри, встановленої з GOG: Galaxy і звичайний інсталятор пишуть той самий ключ"""
+    out = []
+    if WINDOWS:
+        import winreg
+        for view in (winreg.KEY_WOW64_32KEY, winreg.KEY_WOW64_64KEY):
+            try:
+                with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, GOG_KEY, 0, winreg.KEY_READ | view) as k:
+                    out.append(os.path.normpath(winreg.QueryValueEx(k, "path")[0]))
+            except OSError:
+                pass
+    return out
+
+
 def find_game():
-    for d in steam_dirs():
-        p = os.path.join(d, GAME_DIR)
+    """Спершу Steam: у виданні GOG немає японської"""
+    for p in [os.path.join(d, GAME_DIR) for d in steam_dirs()] + gog_dirs():
         if os.path.isfile(os.path.join(p, EXE)):
             return p
     return ""
@@ -201,7 +220,7 @@ class Builder:
         self._phase("check")
         if not self.root.isascii():   # GCC для Windows не знаходить своїх файлів за шляхом з літерами поза ASCII
             raise BuildError("ascii", self.root)
-        files = {n: os.path.join(self.game, n) for n in SHA256}
+        files = {n: os.path.join(self.game, n) for n in (EXE, WAD)}
         for n, p in files.items():
             if not os.path.isfile(p):
                 raise BuildError("no_game", p)
@@ -217,11 +236,14 @@ class Builder:
             nonlocal done
             done += n
             self._phase("check", done / total)
+        got = {}
         for n, p in files.items():
-            h = sha256(p, step)
-            self.log(f"{n}: sha256 {h}")
-            if h != SHA256[n]:
-                raise BuildError("version", f"{p}: sha256 {h}")
+            got[n] = sha256(p, step)
+            self.log(f"{n}: sha256 {got[n]}")
+        self.edition = next((e for e, h in EDITIONS.items() if h == got), None)
+        if not self.edition:
+            raise BuildError("version", f"{self.game}: " + ", ".join(f"{n} {h}" for n, h in got.items()))
+        self.log(f"видання гри: {self.edition}")
 
     def extract(self):
         self._phase("extract")
@@ -234,6 +256,7 @@ class Builder:
             self.script("tools/gm7dec/steam_icons.py", *(["--steam", client] if client else []), "--fetch")
         except BuildError as e:   # немає мережі — досягнення без малюнків
             self.log("значків досягнень немає: " + e.detail[-300:])
+            self.warnings.append("w_icons")
         self._phase("extract", 0.2)
         self.script("tools/gm7dec/extract_all.py", os.path.join(self.game, EXE), "--wad", os.path.join(self.game, WAD))
 
@@ -334,6 +357,7 @@ class Builder:
         """iso — файл образу; opl — корінь флешки для Open PS2 Loader: образ стає в DVD, поруч ART і CFG; cover — PDF для друку"""
         t = time.time()
         self.warnings = []
+        self.log(f"HotlinePS2Builder {VERSION}")
         for f in (self.check, self.extract, self.generate, self.audio, self.compile):
             f()
         out = [f(p) for f, p in ((self.iso, iso), (self.iso, opl and os.path.join(opl, "DVD", ISO_NAME)), (self.usb, usb)) if p]

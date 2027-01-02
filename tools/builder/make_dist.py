@@ -6,6 +6,7 @@ import ast
 import fnmatch
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -120,9 +121,14 @@ gui = EXE(pyz, a.scripts, utf8, exclude_binaries=True, name="HotlinePS2Builder",
 cli = EXE(pyz, a.scripts, utf8, exclude_binaries=True, name="HotlinePS2Builder-cli", console=True, upx=False, icon={icon!r}, version={ver!r})
 coll = COLLECT(gui, cli, a.binaries, a.datas, upx=False, name="HotlinePS2Builder")
 """
-VERSION = """VSVersionInfo(ffi=FixedFileInfo(filevers=(1, 0, 0, 0), prodvers=(1, 0, 0, 0)), kids=[StringFileInfo([StringTable('040904B0', [
-StringStruct('FileDescription', 'Hotline Miami PS2 builder'), StringStruct('FileVersion', '1.0'), StringStruct('ProductName', 'HotlinePS2Builder'),
+VERSION = """VSVersionInfo(ffi=FixedFileInfo(filevers=({nums}), prodvers=({nums})), kids=[StringFileInfo([StringTable('040904B0', [
+StringStruct('FileDescription', 'Hotline Miami PS2 builder'), StringStruct('FileVersion', '{ver}'), StringStruct('ProductName', 'HotlinePS2Builder'),
 StringStruct('OriginalFilename', 'HotlinePS2Builder.exe')])]), VarFileInfo([VarStruct('Translation', [1033, 1200])])])"""
+
+
+def version():
+    with open(os.path.join(HERE, "core.py"), encoding="utf-8") as f:
+        return re.search(r'^VERSION = "([\d.]+)"', f.read(), re.M)[1]
 
 
 def freeze(stage):
@@ -131,7 +137,8 @@ def freeze(stage):
     os.makedirs(work)
     ver = os.path.join(work, "version.txt")
     with open(ver, "w", encoding="utf-8") as f:
-        f.write(VERSION)
+        v = version()
+        f.write(VERSION.replace("{nums}", ", ".join((v.split(".") + ["0"] * 4)[:4])).replace("{ver}", v))
     spec = os.path.join(work, "builder.spec")
     with open(spec, "w", encoding="utf-8") as f:
         f.write(SPEC.format(hidden=modules(os.path.join(stage, "engine")), app=os.path.join(HERE, "app.py"), path=os.path.dirname(HERE),

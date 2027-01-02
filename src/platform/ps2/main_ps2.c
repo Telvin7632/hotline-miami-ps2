@@ -506,6 +506,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[a], "--px-calls") && a + 1 < argc) pxc_f = atol(argv[++a]);   /* такти GS кожного виклику кадру F */
         else if (!strcmp(argv[a], "--kick-kb") && a + 1 < argc) plat_gs_part_kick((unsigned)atoi(argv[++a]));   /* черга частинами, 0 — вимк. */
         else if (!strcmp(argv[a], "--carry") && a + 1 < argc) dc_parse(argv[++a]);   /* перехід на поверх (debug_carry.c) */
+        else if (!strcmp(argv[a], "--leave") && a + 1 < argc) dc_parse_leave(argv[++a]);   /* вийти без допомоги інструмента */
+        else if (!strcmp(argv[a], "--story")) dc_story();   /* вся гра від меню до титрів */
         else if (!strcmp(argv[a], "--obj-log") && a + 1 < argc) ol_parse(argv[++a]);   /* debug_objlog.c */
         else if (!strcmp(argv[a], "--gset") && a + 1 < argc && ngset < 8) gset[ngset++] = argv[++a];   /* після кадру F — лише показ */
         else if (!strcmp(argv[a], "--goto") && a + 1 < argc) {
@@ -617,7 +619,7 @@ int main(int argc, char **argv) {
             memset(&gm_pad, 0, sizeof gm_pad);
             gm_pad.connected = 1;
             si_apply(gm_state.frame, &gm_pad);
-            if (autoA && gm_state.frame > 0 && (gm_state.frame % autoA) < 2) gm_pad.buttons |= 0x1000;
+            if ((autoA && gm_state.frame > 0 && (gm_state.frame % autoA) < 2) || dc_story_hold()) gm_pad.buttons |= 0x1000;
         }
         dc_frame();
         {

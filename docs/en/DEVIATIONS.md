@@ -75,7 +75,7 @@ The next free number is **D-107**. The numbers of removed entries (D-79, D-81) a
 | ID | In this port | Why | Where |
 |---|---|---|---|
 | D-101 | Ukrainian. Only the display is translated: comparisons, saves and numbers stay English. Long names take two rows; the score screen omits the word "РІВЕНЬ" (level) | the game does not have it. The width of the letters on chapter cards affects the random numbers, so the language is recorded with the input | `lang.c`, `lang/uk.po`, `test_loc.py` |
-| D-105 | The seven languages of Updated come from the user's copy of the game. Ours are ≈ 40 texts that the port does not have and 19 replacements where a line does not fit on 4:3 or is wrong. Texts are placed for the visible 320 pixels of 399. The date before the apartment is drawn on a clean screen every time | otherwise the half-transparent letter edges of the port add up to solid ones | `lang/*.po`, `pack_lang.py`, `hud_anchor.py`, `test_loc.py` |
+| D-105 | The seven languages of Updated come from the user's copy of the game; the GOG edition has no Japanese, so neither has the game built from it. Ours are ≈ 40 texts that the port does not have and 19 replacements where a line does not fit on 4:3 or is wrong. Texts are placed for the visible 320 pixels of 399. The date before the apartment is drawn on a clean screen every time | otherwise the half-transparent letter edges of the port add up to solid ones | `lang/*.po`, `pack_lang.py`, `hud_anchor.py`, `test_loc.py` |
 
 ## 7. Fixed
 

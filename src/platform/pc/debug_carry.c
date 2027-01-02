@@ -18,6 +18,7 @@
 #define MAX_CARRY 8
 static long s_carry_f[MAX_CARRY];
 static char s_carry_room[MAX_CARRY][64];
+static int s_carry_leave[MAX_CARRY];
 static int s_ncarry;
 int dc_room_by_name(const char *n) {   /* ім'я або #індекс (у грі є однойменні кімнати: room0, room1) */
     int j;
@@ -95,7 +96,70 @@ static void lift_hold(void) {
         set_var(eff, "nextroom", gm_num((gm_real)s_lift_target));
     }
 }
-static void carry(int target) {
+/* --leave F:кімната — вийти так, як гравець: ворогів і решти, що тримає виходи зачиненими (objTransitioner, objTeleporter, objElevator Step),
+ * немає, гравець стоїть у виході, а далі вирішує лише гра — ні подій, ні присвоєнь інструмента. --carry сам відправляє ліфт, тож зламаного
+ * ліфта не помічає: так 1.0 вийшла з ліфтами, що не рушали (tools/gmlc/tests/test_exits.py). F:@car — кінець рівня: усе зачищено
+ * (global.done = 1), гравець біля машини чи мотоцикла. */
+#define LEAVE_WAIT 10     /* кадрів між зникненням ворогів і гравцем у виході: вихід встигає відчинитись */
+#define LEAVE_CLEAR 400   /* стільки кадрів прибирати й тих, хто з'являється потім: боси приходять, коли ворогів не лишилось */
+static int s_leave_from = -1, s_leave_room, s_leave_exit, s_leave_done;
+static void leave_clear(void) {
+    static const char *const gone[] = { "objEnemy", "objKnockedOut", "objBoss", "objFiles", "objMiscEnemy", "objBossgun", "objEHideM16", "objESubwayStatic" };
+    static const char *const dead[] = { "objFatmanEating", "objFatmanTelephone", "objFatmanShit" };   /* ліфти готелю дивляться на спрайт */
+    GMIter it;
+    GMInstance *in;
+    unsigned k;
+    for (k = 0; k < sizeof gone / sizeof gone[0]; k++) {
+        gm_iter_identity(&it, dc_obj_by_name(gone[k]));   /* з нащадками: objEnemyPatrol, objPolice, боси */
+        while ((in = gm_iter_next(&it)) != 0) gm_instance_destroy(in);
+    }
+    for (k = 0; k < sizeof dead / sizeof dead[0]; k++) {
+        gm_iter_object(&it, dc_obj_by_name(dead[k]));
+        while ((in = gm_iter_next(&it)) != 0) gm_iset(in, GMV_sprite_index, gm_num(-1));
+    }
+}
+static void leave_enter(void) {
+    GMInstance *pl = controlled_player(), *ex = gm_instance_by_id(s_leave_exit);
+    if (!pl || !ex) return;
+    if (ex->object == dc_obj_by_name("objElevator") || ex->object == dc_obj_by_name("objHospitalElevator")) {   /* початок координат — середина кабіни */
+        gm_iset(pl, GMV_x, gm_num(ex->x));
+        gm_iset(pl, GMV_y, gm_num(ex->y));
+    } else {
+        gm_iset(pl, GMV_x, gm_num((gm_iget(ex, GMV_bbox_left).r + gm_iget(ex, GMV_bbox_right).r) / 2));
+        gm_iset(pl, GMV_y, gm_num((gm_iget(ex, GMV_bbox_top).r + gm_iget(ex, GMV_bbox_bottom).r) / 2));
+    }
+}
+static void leave_frame(void) {
+    long n = gm_state.frame - s_leave_from;
+    if (s_leave_from < 0) return;
+    if (gm_state.room != s_leave_room || n > LEAVE_CLEAR) { s_leave_from = -1; return; }
+    leave_clear();
+    if (s_leave_done) {   /* щокадру, і без фургона з босом, що чекає зачищеного офісу (objBoss3Spawn) */
+        GMIter it;
+        GMInstance *in;
+        int v;
+        gm_iter_identity(&it, dc_obj_by_name("objBoss3Spawn"));
+        while ((in = gm_iter_next(&it)) != 0) gm_instance_destroy(in);
+        for (v = 0; v < GM_GLOBAL_VAR_COUNT; v++) if (gm_global_var_names[v] && !strcmp(gm_global_var_names[v], "done")) gm_gset(v, gm_num(1));
+    }
+    if (n == LEAVE_WAIT) leave_enter();
+}
+static void leave_start(GMInstance *ex) {
+    printf("[pc] leave via %s\n", ex ? gm_objects[ex->object].name : "- (no player or exit)");
+    if (!ex) return;
+    s_leave_done = 0;
+    s_leave_from = (int)gm_state.frame; s_leave_room = gm_state.room; s_leave_exit = ex->id;
+}
+static void leave_car(void) {
+    static const char *const cars[] = { "objPlayerCarEnter", "objMCBike" };
+    GMIter it;
+    GMInstance *ex = 0;
+    unsigned k;
+    for (k = 0; k < 2 && !ex; k++) { gm_iter_identity(&it, dc_obj_by_name(cars[k])); ex = gm_iter_next(&it); }
+    leave_start(controlled_player() ? ex : 0);
+    s_leave_done = 1;
+}
+static void carry(int target, int alone) {
     GMIter it;
     GMInstance *pl = controlled_player(), *in, *exit_in = 0;
     int v, vnext = -1, ev;
@@ -110,6 +174,7 @@ static void carry(int target) {
     printf("[pc] carry: %s via %s\n", target >= 0 ? gm_rooms[target].name : "?",
            exit_in ? gm_objects[exit_in->object].name : "- (no player or exit)");
     if (!exit_in) return;
+    if (alone) { leave_start(exit_in); return; }
     gm_iset(pl, GMV_x, gm_num(exit_in->x));
     gm_iset(pl, GMV_y, gm_num(exit_in->y));
     /* виходи з подією колізії з гравцем (objTransitioner, objTeleporter): відкрити й виконати подію; ліфти
@@ -127,14 +192,99 @@ static void carry(int target) {
 }
 
 
-void dc_parse(const char *spec) {
+/* --story — пройти гру від меню до титрів: на кожному поверсі — вихід на ще не бачений поверх, далі машина, а немає її — назад, звідки
+ * прийшли. Розмови, екрани очок і заставки проходить --autoA. Кімната, де гра стоїть STORY_STUCK кадрів, — глухий кут: у журнал. */
+#define STORY_WAIT 200     /* меню масок і прибуття — позаду */
+#define STORY_STUCK 6000
+static int s_story, s_story_car, s_story_room = -1, s_story_seen[1024], s_story_from[1024];
+static int s_story_step;
+static long s_story_since, s_story_try, s_story_dead;
+/* сцени, де далі ведуть не двері, а місце: туди гравець стає сам */
+static const struct { const char *room; short x, y; } s_place[] = {
+    { "rmSequence12b", 225, 200 },        /* objAssassinSitUzi: ближче за 100 пікселів */
+    { "rmSequence12c", 225, 280 }, { "rmSequence12c", 352, 200 }, { "rmSequence12c", 352, 56 },   /* objDreamPlayer: розмова, коридор, ліжко */
+    { "rmHospitalEntrance", 24, 308 },    /* objDizzy: x < 32 */
+    { "rmHideout", 324, 176 }, { "rmHideout", 344, 130 }, { "rmHideout", 624, 250 },   /* objJanitor: розмова; другий; драбина */
+    { "rmMansionBalcony", 240, 222 },     /* objOldman: y < 224, далі сцена йде сама */
+};
+static GMInstance *story_exit(int back) {
+    GMIter it;
+    GMInstance *in;
+    int next = var_by_name("nextroom"), eff = dc_obj_by_name("objEffector"), house = dc_obj_by_name("objEffectorHouse");
+    gm_iter_draw(&it);
+    while ((in = gm_iter_next(&it)) != 0) {
+        int t = (int)get_var(in, "nextroom").r;
+        if (next < 0 || GM_IS_UNSET(in->vars[next - GM_INST_BUILTIN_COUNT]) || in->object == eff || in->object == house || in->object == dc_obj_by_name("objEffectorHospital")) continue;
+        if (t > 0 && t < gm_room_count && t != gm_state.room && (back == 2 || (back ? t == s_story_from[gm_state.room] : !s_story_seen[t]))) return in;
+    }
+    return 0;
+}
+static void story_frame(void) {
+    int r = gm_state.room, k;
+    long n;
+    if (!s_story) return;
+    if (r != s_story_room) {
+        int car = s_story_car;
+        if (car) for (k = 0; k < gm_room_count; k++) s_story_seen[k] = 0;   /* рівень скінчився */
+        if (!s_story_seen[r]) s_story_from[r] = car ? -1 : s_story_room;
+        s_story_seen[r] = 1;
+        s_story_room = r; s_story_since = s_story_try = gm_state.frame; s_story_car = s_story_step = 0;
+    }
+    n = gm_state.frame - s_story_since;
+    if (n == STORY_STUCK) printf("[pc] story: stuck in %s\n", gm_rooms[r].name);
+    if (!controlled_player()) { s_story_dead = gm_state.frame; return; }
+    /* вороги доти живі (ліфт на чистому поверсі одразу везе назад), тож гравець може й загинути; вийти за 36 кадрів після рестарту — рух,
+     * якого в грі не буває: двері ще зачинені */
+    if (gm_state.frame - s_story_try < STORY_WAIT || gm_state.frame - s_story_dead < 60) return;
+    s_story_try = gm_state.frame + LEAVE_CLEAR;   /* не вийшло — ще раз */
+    {
+        GMInstance *ex = story_exit(0), *pl = controlled_player();
+        GMIter it;
+        int places, step_left;
+        for (k = 0, places = 0; k < (int)(sizeof s_place / sizeof s_place[0]); k++) places += !strcmp(gm_rooms[r].name, s_place[k].room);
+        step_left = s_story_step;
+        for (k = 0; k < (int)(sizeof s_place / sizeof s_place[0]); k++) if (!strcmp(gm_rooms[r].name, s_place[k].room) && --step_left < 0) {
+            s_story_step++;
+            gm_iset(pl, GMV_x, gm_num(s_place[k].x));
+            gm_iset(pl, GMV_y, gm_num(s_place[k].y));
+            printf("[pc] story: place %d %d\n", s_place[k].x, s_place[k].y);
+            return;
+        }
+        if (places) return;   /* усі місця пройдено: чекаємо на сцену */
+        if (ex) {
+            leave_start(ex);
+            s_leave_done = strstr(gm_rooms[r].name, "Sequence") != 0;   /* удома: дзвінок уже прослухано — машина внизу їде на рівень (objPlayerCarEnter Room Start) */
+            return;
+        }
+        for (k = 0; k < 2; k++) {
+            gm_iter_identity(&it, dc_obj_by_name(k ? "objMCBike" : "objPlayerCarEnter"));
+            if (gm_iter_next(&it)) { leave_car(); s_story_car = 1; return; }
+        }
+        if ((ex = story_exit(1)) != 0 || (ex = story_exit(2)) != 0) { leave_start(ex); s_leave_done = 1; }   /* останній поверх зачищено — рівень пройдено */
+    }
+}
+void dc_story(void) { s_story = 1; }
+int dc_story_hold(void) {   /* сцени без гравця й туторіал пропускаються утриманням × (D-73) */
+    long n = gm_state.frame - s_story_since;
+    return s_story && n % 1200 >= 900 && n % 1200 < 960;
+}
+
+static void parse(const char *spec, int alone) {
     const char *c = strchr(spec, ':');
     if (!c || s_ncarry >= MAX_CARRY) return;
+    s_carry_leave[s_ncarry] = alone;
     s_carry_f[s_ncarry] = atol(spec);
     strncpy(s_carry_room[s_ncarry++], c + 1, 63);
 }
+void dc_parse(const char *spec) { parse(spec, 0); }
+void dc_parse_leave(const char *spec) { parse(spec, 1); }
 void dc_frame(void) {
     int c;
-    for (c = 0; c < s_ncarry; c++) if (gm_state.frame == s_carry_f[c]) carry(dc_room_by_name(s_carry_room[c]));
+    for (c = 0; c < s_ncarry; c++) if (gm_state.frame == s_carry_f[c]) {
+        if (s_carry_leave[c] && !strcmp(s_carry_room[c], "@car")) leave_car();
+        else carry(dc_room_by_name(s_carry_room[c]), s_carry_leave[c]);
+    }
+    story_frame();
+    leave_frame();
     lift_hold();
 }

@@ -1,6 +1,7 @@
 *.o
 *.elf
 raw_dump/wad_assets/
+raw_dump/gog/
 raw_dump/steam_ach/
 raw_dump/steam_art/
 raw_dump/logos/

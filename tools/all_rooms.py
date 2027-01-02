@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Прогін усіх кімнат гри в build/pc/hm_headless (R1.8.4): без падінь, без зависань, помилки рантайму — лише дозволені.
 
-    python3 -I tools/all_rooms.py [--frames 900] [--jobs 16] [--room ІМ'Я ...] [--show]
+    python3 -I tools/all_rooms.py [--frames 900] [--jobs 16] [--room ІМ'Я ...] [--layout exe] [--show]
 
 Кімнати-«поверхи» не мають власного гравця: у грі гравець приходить persistent-інстансом через вихід попереднього
 поверху (objTransitioner / objTeleporter / …, змінна nextroom). Для них будується ланцюжок від найближчої кімнати з
@@ -226,8 +226,8 @@ def chains():
     return {r: best.get(r, [r]) for r in rooms}
 
 
-def command(chain, frames):
-    args = [EXE, str(frames), "--quiet", "--autoA", "20", "--goto", f"{GOTO_FRAME}:#{chain[0]}"]
+def command(chain, frames, layout="exe"):
+    args = [EXE, str(frames), "--quiet", "--layout", layout, "--autoA", "20", "--goto", f"{GOTO_FRAME}:#{chain[0]}"]
     for k, r in enumerate(chain[1:], 1):
         args += ["--carry", f"{GOTO_FRAME + 60 + (k - 1) * CARRY_GAP}:#{r}"]
     return args
@@ -236,11 +236,11 @@ def command(chain, frames):
 ERR_RE = re.compile(r"^\[gm\] ERROR \(frame (\d+), room (\w+), ([\w-]+) ev [\d/]+\): (.*)$")
 
 
-def run_room(room, chain, frames, timeout=120):
+def run_room(room, chain, frames, timeout=120, layout="exe"):
     """room, chain — індекси кімнат; у результаті — імена з індексом для однойменних."""
     frames = frames + (len(chain) - 1) * CARRY_GAP
     try:
-        p = subprocess.run(command(chain, frames), cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(command(chain, frames, layout), cwd=ROOT, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return {"room": label(room), "chain": [label(c) for c in chain], "status": "timeout", "errors": [], "final": None}
     errors = []
@@ -268,11 +268,11 @@ def label(idx):
     return n if _NAMES.count(n) == 1 else f"{n}#{idx}"
 
 
-def run_all(frames=900, jobs=os.cpu_count() or 4, only=None):
+def run_all(frames=900, jobs=os.cpu_count() or 4, only=None, layout="exe"):
     ch = chains()
     rooms = [r for r in sorted(ch) if not only or label(r) in only or room_names()[r] in only]
     with ThreadPoolExecutor(max_workers=jobs) as ex:
-        return list(ex.map(lambda r: run_room(r, ch[r], frames), rooms))
+        return list(ex.map(lambda r: run_room(r, ch[r], frames, layout=layout), rooms))
 
 
 def unexpected(res):
@@ -287,12 +287,13 @@ def main():
     ap.add_argument("--frames", type=int, default=900)
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--room", nargs="*")
+    ap.add_argument("--layout", choices=("exe", "ps"), default="ps", help="ps: the game as on the console, with everything from Updated; exe: the 2012 rules")
     ap.add_argument("--show", action="store_true", help="зведення всіх помилок, зокрема дозволених")
     a = ap.parse_args()
     proof = verify_allowed()
     for p in proof:
         print("PROOF FAIL", p)
-    results = run_all(a.frames, a.jobs, set(a.room) if a.room else None)
+    results = run_all(a.frames, a.jobs, set(a.room) if a.room else None, a.layout)
     bad = len(proof)
     summary = {}
     for r in results:

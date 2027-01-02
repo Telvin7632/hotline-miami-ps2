@@ -472,7 +472,7 @@ global.sequence=rmSequence1
 # показувала ще й четверту чужу; а стік, досі нахилений угору від ходьби, у першому ж кроці перемикав вибір на нижнє запитання
 _FINAL_STICK = lambda s, w: s.rstrip() + f"\nif global.xbox=1 and {V20} {{pressup=1 pressdown=1}}\n"
 
-_ELEVATOR = "instance_number(objPlayerBikerHouse)=0 exit\nif valid=0 exit\n"
+_ELEVATOR = "instance_number(objPlayerBikerHouse)=0 exit\n"
 EVENTS = {
     ("objCEO", "Step"): _chain(_CLEAVER_LINE, _calm("if check=0 {\nalert=1\nspeed=0\n}")), ("objWorker", "Step"): _chain(_CLEAVER_LINE, _calm("if check=0 {\nalert=1\nspeed=0\n}")),
     ("objEmployee", "Step"): _chain(_CLEAVER_LINE, _calm("if check=0 or check=2{\nalert=1\nspeed=0\n}")),
@@ -490,8 +490,9 @@ EVENTS = {
     ("objEnemy", "Step"): _do(("if !instance_exists(objPlayer) {alert=0 speed=0 exit}", f"if !instance_exists(objPlayer) {{alert=0 if {V22}=0 speed=0 exit}}", 1)),
     ("objPolice", "Step"): _do(("if !instance_exists(objPlayer) {alert=0 speed=0 exit}", f"if !instance_exists(objPlayer) {{alert=0 if {V22}=0 speed=0 exit}}", 1)),
     ("objHoboKnockedOut", "Step"): _do((_HOBO_WALL, f"if {V22} {{\nvar hx,hy;\nhx=x\nhy=y\n{_HOBO_WALL}{_HOBO_TRY}}} else {{\n{_HOBO_WALL}}}\n", 1)),
-    # вимкнений ліфт (valid=0) — зачинений, а не прохідний (0x4f7f70)
-    ("objElevator", "Step"): _do((_ELEVATOR, _ELEVATOR.replace("if valid", f"if {V22} mask_index=sprElevatorMask\nif valid"), 1)),
+    # ліфт, коли гравця в кімнаті немає, — три стінки, а не суцільний блок (0x4f80eb). Лише в цій гілці: далі «гравець у кабіні» перевіряється
+    # маскою підлоги. У 1.0 маска стінок стояла завжди, і жоден ліфт не рушав (test_exits.py)
+    ("objElevator", "Step"): _do((_ELEVATOR, _ELEVATOR.replace("exit", f"{{if {V22} mask_index=sprElevatorMask exit}}"), 1)),
     # блювання: маска спадає на початку, а не наприкінці (0x6561c0)
     ("objPVomit", "Step"): _chain(lambda s, w: f"if {V22} {{if image_index>2 and global.maskon=1 global.maskon=0}}\n" + s,
                                   _do(("global.maskon=0\nmy_id.maskon=0\n", f"if {V22}=0 global.maskon=0\nmy_id.maskon=0\n", 1))),

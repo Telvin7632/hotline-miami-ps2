@@ -38,3 +38,9 @@
 * Спрайт: `ver=542, w, h, bbox_left, bbox_right, bbox_bottom, bbox_top, transparent, smooth, preload, bbox_mode, precise, xorig, yorig, n_frames`; кадр: `540, flag, w, h, zlib(BGRA, рядки зверху вниз)`. Прозорість уже застосована (альфа бінарна, 0/255). Маска: `precise=1` → пікселі з `alpha>0`; `precise=0` → прямокутник bbox.
 * Кімната: `ver=541, caption, w, h, speed, persistent, color, draw_color, creation_code`, 8 фонів × 10 полів, `views_enabled`, 8 views × 14 полів, інстанси `(x, y, object, id, creation_code)`, тайли `(x, y, bg, tile_x, tile_y, w, h, depth, id)`.
 
+**Видання гри** (`editions.py`, 2027-01-02). SHA-256 вище — для Steam. У GOG інші exe і WAD, але дані ті самі, крім такого:
+* `objTitle` Create: у GOG рядок `global.steamon=0` діє, у Steam він у коментарі;
+* порядок кімнат: `rmEnableSteam` у Steam перша, у GOG — 144-та;
+* WAD: немає японської (рядків і шрифтів `*_JP`) і рядків від 1892, два описи досягнень (1808, 1832) інші.
+
+Екстрактор зводить це до Steam: згенерований код гри з обох копій однаковий байт у байт. Невідоме видання — помилка.
